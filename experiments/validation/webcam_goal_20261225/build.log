@@ -1,0 +1,68 @@
+running egg_info
+creating ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info
+writing ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/PKG-INFO
+writing dependency_links to ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/dependency_links.txt
+writing entry points to ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/entry_points.txt
+writing requirements to ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/requires.txt
+writing top-level names to ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/top_level.txt
+writing manifest file '../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/SOURCES.txt'
+reading manifest file '../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/SOURCES.txt'
+writing manifest file '../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /tmp/cobot3_webcam_build/mini_project/build
+creating /tmp/cobot3_webcam_build/mini_project/build/lib
+creating /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/nav_follow_car.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/webcam_goal.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/__init__.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/webcam_object_detect.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/object_depth.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/follow_car.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/component_loader.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+copying mini_project/map_xy.py -> /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project
+running install
+running install_lib
+creating /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/nav_follow_car.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/webcam_goal.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/__init__.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/webcam_object_detect.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/object_depth.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/follow_car.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/component_loader.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+copying /tmp/cobot3_webcam_build/mini_project/build/lib/mini_project/map_xy.py -> /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/nav_follow_car.py to nav_follow_car.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/webcam_goal.py to webcam_goal.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/__init__.py to __init__.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/webcam_object_detect.py to webcam_object_detect.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/object_depth.py to object_depth.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/follow_car.py to follow_car.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/component_loader.py to component_loader.cpython-312.pyc
+byte-compiling /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project/map_xy.py to map_xy.cpython-312.pyc
+running install_data
+creating /tmp/cobot3_webcam_install/mini_project/share/ament_index
+creating /tmp/cobot3_webcam_install/mini_project/share/ament_index/resource_index
+creating /tmp/cobot3_webcam_install/mini_project/share/ament_index/resource_index/packages
+copying resource/mini_project -> /tmp/cobot3_webcam_install/mini_project/share/ament_index/resource_index/packages
+copying package.xml -> /tmp/cobot3_webcam_install/mini_project/share/mini_project
+creating /tmp/cobot3_webcam_install/mini_project/share/mini_project/config
+copying config/webcam_map.yaml -> /tmp/cobot3_webcam_install/mini_project/share/mini_project/config
+creating /tmp/cobot3_webcam_install/mini_project/share/mini_project/behavior_trees
+copying behavior_trees/follow_car.xml -> /tmp/cobot3_webcam_install/mini_project/share/mini_project/behavior_trees
+creating /tmp/cobot3_webcam_install/mini_project/share/mini_project/launch
+copying launch/navigation.launch.py -> /tmp/cobot3_webcam_install/mini_project/share/mini_project/launch
+creating /tmp/cobot3_webcam_install/mini_project/share/mini_project/models
+copying models/best.pt -> /tmp/cobot3_webcam_install/mini_project/share/mini_project/models
+copying models/webcam_best.pt -> /tmp/cobot3_webcam_install/mini_project/share/mini_project/models
+running install_egg_info
+Copying ../../../../../tmp/cobot3_webcam_build/mini_project/mini_project.egg-info to /tmp/cobot3_webcam_install/mini_project/lib/python3.12/site-packages/mini_project-0.0.1-py3.12.egg-info
+running install_scripts
+Installing follow_car script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing map_xy script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing nav_follow_car script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing object_depth script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing prepare_robot script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing webcam_object_detect script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+Installing webcam_target script to /tmp/cobot3_webcam_install/mini_project/lib/mini_project
+writing list of installed files to '/tmp/cobot3_webcam_build/mini_project/install.log'
