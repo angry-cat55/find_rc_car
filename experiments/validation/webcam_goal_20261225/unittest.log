@@ -1,0 +1,8 @@
+test_blocked_goal_finds_free_cell_and_keeps_distance (test_webcam_goal.WebcamGoalTest.test_blocked_goal_finds_free_cell_and_keeps_distance) ... ok
+test_bounds_and_rotated_map (test_webcam_goal.WebcamGoalTest.test_bounds_and_rotated_map) ... ok
+test_no_free_cell (test_webcam_goal.WebcamGoalTest.test_no_free_cell) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

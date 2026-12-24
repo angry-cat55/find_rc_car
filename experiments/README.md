@@ -16,3 +16,9 @@
 | 실물 주행·실제 센서 정확도 | 교육장 지도와 실기 필요 | NOT RUN |
 
 CSV의 시간은 Gazebo 초, 위치는 m, 방향은 rad입니다. rc_true 열은 시뮬레이션 정답이며 유실 중 예측기에는 전달되지 않습니다. 마지막 두 열은 터틀봇 명령입니다. 3.134초 HOLD, 3.734초 PREDICTION CV, 4.600초 고정 추적 복귀, 6.400초 전방 추적 전환을 관측했습니다. 회전 예측은 합성 테스트로만 확인했습니다.
+
+## 2026-12-25 · webcam_goal
+
+기준 커밋 `a3ccbe2` 위의 로컬 변경이다. 합성 지도 단위 테스트 `PYTHONPATH=src/mini_project python3 -m unittest discover -s src/mini_project/test -v`는 3개 통과했다. 회전된 지도 안팎, 막힌 접근점의 대체, 빈 칸이 없는 경우를 검사했다. [원본 로그](validation/webcam_goal_20261225/unittest.log).
+
+ROS 2 Jazzy에서 별도 임시 빌드 경로로 `colcon build --packages-select mini_project` 빌드에 성공했다. [빌드 로그](validation/webcam_goal_20261225/build.log). 실제 맵, 웹캠, 로봇 및 Nav2 통합 주행은 장비가 없어 NOT RUN이다. 팀 공유 저장소에는 아직 업로드하지 않았다.

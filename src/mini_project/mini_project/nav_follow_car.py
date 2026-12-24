@@ -18,6 +18,7 @@ from rclpy.time import Time
 import tf2_geometry_msgs  # PointStamped를 TF로 변환할 수 있게 등록한다.
 from tf2_ros import Buffer, TransformException, TransformListener
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
+from mini_project.webcam_goal import map_cell, nearby_free_goal  # 웹캠 위치와 접근 지점을 지도에서 확인한다.
 
 
 def wait_state(node, name):
@@ -153,19 +154,6 @@ def yaw_degrees(rotation):
     """TF의 회전에서 지도 위 로봇 방향을 구한다."""
     x, y, z, w = rotation.x, rotation.y, rotation.z, rotation.w
     return math.degrees(math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z)))
-
-
-def is_free_map_point(grid, x, y):
-    """지도 경계 안에 있는 빈 바닥인지 확인한다."""
-    if grid is None or grid.info.resolution <= 0:
-        return False
-    info = grid.info
-    dx, dy = x - info.origin.position.x, y - info.origin.position.y
-    yaw = math.radians(yaw_degrees(info.origin.orientation))
-    col = math.floor((math.cos(yaw) * dx + math.sin(yaw) * dy) / info.resolution)
-    row = math.floor((-math.sin(yaw) * dx + math.cos(yaw) * dy) / info.resolution)
-    return (0 <= col < info.width and 0 <= row < info.height
-            and grid.data[row * info.width + col] == 0)
 
 
 class NavFollowCar(TurtleBot4Navigator):
@@ -324,8 +312,8 @@ class NavFollowCar(TurtleBot4Navigator):
             self.cancel_goal()
             return
         robot = transform.translation
-        if using_webcam and not is_free_map_point(self.static_map, car.x, car.y):
-            self.get_logger().warning('웹캠 목표가 지도에서 빈 바닥으로 확인되지 않았습니다.',
+        if using_webcam and map_cell(self.static_map, car.x, car.y) is None:
+            self.get_logger().warning('웹캠 좌표가 지도 밖이거나 지도를 아직 받지 못했습니다.',
                                       throttle_duration_sec=5.0)
             self.cancel_goal()
             return
@@ -339,11 +327,18 @@ class NavFollowCar(TurtleBot4Navigator):
             self.cancel_goal()
             self.get_logger().info('RC카 앞 정차 거리 안에 있습니다.', throttle_duration_sec=5.0)
             return
-        if using_webcam and not is_free_map_point(self.static_map, *goal[:2]):
-            self.get_logger().warning(f'웹캠 접근 지점 x={goal[0]:.2f}, y={goal[1]:.2f}이 지도에서 빈 바닥이 아닙니다.',
-                                      throttle_duration_sec=5.0)
-            self.cancel_goal()  # 계산한 접근 지점 자체가 벽이나 미확인 영역이면 보내지 않는다.
-            return
+        if using_webcam:
+            original_goal = goal  # 기본 접근점이 막히면 주변 빈 칸을 찾는다.
+            minimum = min(self.stop_distance, math.hypot(car.x - robot.x, car.y - robot.y))
+            goal = nearby_free_goal(self.static_map, goal, (car.x, car.y), min_car_distance=minimum)
+            if goal is None:
+                self.get_logger().warning('웹캠 접근 지점 주변에서 빈 바닥을 찾지 못했습니다.',
+                                          throttle_duration_sec=5.0)
+                self.cancel_goal()  # 빈 칸이 없으면 이동을 요청하지 않는다.
+                return
+            if goal != original_goal:
+                self.get_logger().info(f'주변 빈 바닥으로 접근합니다. x={goal[0]:.2f}, y={goal[1]:.2f}',
+                                       throttle_duration_sec=5.0)
         interval = 0.5 if using_webcam else 0.2
         min_distance = 0.15 if using_webcam else 0.05
         if now - self.last_sent < interval:
