@@ -1,0 +1,12 @@
+<!-- RC카 추적 전용 경로 계획. 이동 목표가 바뀌면 초당 최대 5회 경로를 다시 계산한다. -->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence>
+      <RateController hz="5.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <!-- 기존 Nav2 제어기가 경로를 따라가며 장애물을 확인한다. -->
+      <FollowPath path="{path}" controller_id="FollowPath"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,44 @@
+# 터틀봇 RC카 미니프로젝트
+
+## 저장한 맵으로 Nav2 준비하기
+
+```bash
+cd ~/cobot3
+source install/setup.bash
+ros2 launch mini_project navigation.launch.py
+```
+
+이 명령은 `/robot6`의 맵 서버, AMCL, Nav2, RViz를 켠다. 전에 SLAM으로 저장한 `~/rokey_ws/maps/first_map.yaml`과 그 안에 적힌 `first_map.pgm`을 쓴다.
+
+1. 로봇을 켜고 실제 시작 위치와 방향을 확인한다.
+2. RViz의 **2D Pose Estimate**로 맵 위에 실제 위치와 방향을 알려준다. LiDAR 점이 맵 벽과 맞는지 확인한다.
+3. 다른 터미널에서 `ros2 lifecycle get /robot6/bt_navigator`를 실행해 `active`인지 확인한다.
+
+RViz 없이 띄울 때는 명령 끝에 `rviz:=false`를 붙인다. 이 경우에도 다른 ROS 노드 등에서 AMCL에 초기 위치와 방향을 알려주는 과정은 필요하다. 다른 맵을 쓰려면 `map:=/절대경로/맵.yaml`을 붙인다.
+
+위 명령의 기본 모드는 지도와 Nav2를 켠다. 도킹·언도킹과 RC카 추적을 같이 하려면 아래 추적 모드를 사용한다.
+
+## 언도킹 후 RC카 따라가기
+
+```bash
+cd ~/cobot3
+source install/setup.bash
+ros2 launch mini_project navigation.launch.py follow:=true
+```
+
+1. 로봇을 켜고 도크 주변과 이동 공간을 비운다. 기존에 켠 localization, Nav2, RViz, `follow_car`는 종료한다.
+2. launch를 실행하면 맵과 RViz를 켜고, 도크 밖이면 도킹한 뒤 언도킹한다. 맵에서 출발 위치는 실습과 같이 `(0, 0, 180°)`로 설정한다.
+3. AMCL이 로봇 위치를 잡으면 Nav2와 카메라 탐지를 시작한다. 터미널에 **Nav2가 준비됐습니다**가 나오면 터틀봇 카메라 앞에 RC카를 둔다.
+4. 카메라 창에서 탐지 박스를, RViz에서 맵과 이동 경로를 확인한다. RC카 앞 기본 0.75m에 정차하고, RC카가 움직이면 새 목표를 보낸다. 카메라에서 놓치면 진행 중인 목표를 취소하고 기다린다.
+
+RViz에서 직접 초기 위치를 맞추면서 시험하려면 `auto_initial_pose:=false`를 붙인다. 언도킹이 끝났다는 로그가 나온 뒤 **2D Pose Estimate**를 사용한다. 자동 초기 위치가 다르면 `initial_x:=...`, `initial_y:=...`, `initial_yaw_deg:=...`로 바꿀 수 있다. `stop_distance:=0.9`처럼 정차 거리도 바꿀 수 있다.
+
+이 모드는 OAK-D의 RGB 영상에 깊이 영상이 픽셀 단위로 정렬되어 있다는 전제에서 RC카 위치를 계산한다. dummy 회피와 유실 후 탐색은 아직 연결하지 않았다. 기존 `follow_car`는 속도를 직접 보내므로 Nav2 추적 모드와 동시에 실행하지 않는다.
+
+## 참고할 수업 코드
+
+수업 자료는 워크스페이스의 [dummy/to_students-main](../../dummy/to_students-main)에 있다.
+
+- `day2/2_4_d_yolov8_obj_det_wc.py`와 `day2/2_4_i_yolov8_obj_det_track.py`에서 웹캠 탐지와 YOLO 추적 API 사용법을 볼 수 있다.
+- `day3/3_3_d_depth_to_nav_goal_ts.py`에서 실제 RGB-D 영상의 시간 맞추기와 지도 좌표로 바꾸는 흐름을 볼 수 있다.
+- `src/ros_exercise_3/ros_exercise_3/3_1_a_nav_to_pose.py`에서 `TurtleBot4Navigator`로 목표 위치를 만들고 이동을 요청하는 방법을 볼 수 있다. 이 예제를 실행하면 도킹·언도킹과 고정 좌표 이동까지 수행한다.

@@ -1,0 +1,18 @@
+/build/
+/install/
+/log/
+/dummy/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+/sim/maze.sdf
+/experiments/runs/
+*.bag
+*.db3
+*.mcap
+# 교육장 실습 자료는 로컬에서 참고한다.
+/src/ros_exercise_2/
+/src/ros_exercise_3/
+/src/test/
+/src/web_image/

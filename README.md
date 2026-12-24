@@ -1,0 +1,71 @@
+# 터틀봇 RC카 추적
+
+[실물 ROS 2 패키지](src/mini_project) · [팀원 예측 모듈 안내](sim/README.md) · [검증 기록](experiments/README.md) · [원본 플로우차트](docs/readme_assets/flowchart.png)
+
+## Gazebo에서 조종하기
+
+Ubuntu 24.04, ROS 2 Jazzy, Gazebo Sim 8 환경에서 아래 명령을 실행합니다. Python 3의 gz.transport13, gz.msgs10, NumPy, Tkinter, Pillow(ImageTk)가 필요합니다.
+
+```bash
+cd ~/cobot3
+./sim/run.sh
+```
+
+Gazebo 서버와 조종 창이 함께 열립니다. 조종 창을 클릭하고 **W/S**로 전진·후진, **A/D**로 좌우 회전하세요. 키를 놓거나 Space를 누르면 RC카가 멈춥니다. Esc로 종료하고 다시 실행하면 초기 배치로 돌아옵니다. 흰색 표시가 RC카 앞쪽입니다.
+
+![조종 창](experiments/validation/control.png)
+
+- 위쪽은 관찰자용 전체 지도입니다. 파란 점은 RC카, 빨간 점은 터틀봇, 초록 점은 고정 웹캠입니다. 하늘색 선은 현재 주행 경로입니다. 아래에는 전방 영상과 고정 웹캠 영상이 나옵니다.
+- 처음에는 조작 없이 두면 터틀봇이 아래 통로로 돌아서 접근합니다. 가시거리 안에서 중심 간 0.75m를 기준으로 정차합니다.
+- 유실을 재현하려면 시작 후 RC카를 W로 약 1초 움직이고, W를 유지하면서 **L**을 1초 정도 누르세요. L은 영상 표시를 유지한 채 두 카메라의 관측만 차단합니다. 놓으면 다시 영상 판정을 사용합니다. 짧은 미탐지는 HOLD, 이동 이력이 충분하면 PREDICTION, 예측 경로가 없거나 소진되면 SEARCH로 전환합니다.
+- Gazebo 3D 창도 보려면 `./sim/run.sh --gui`로 실행하세요. 키 입력은 조종 창에서 받습니다. 실물 명령은 보내지 않습니다.
+
+## 지도와 검증 범위
+
+![팀 구역 스케치](docs/readme_assets/sketch.png)
+
+[maze.py](sim/maze.py)에서 원본 픽셀을 임시로 80px/m로 환산해 실행마다 maze.sdf와 5cm 격자를 만듭니다. 노란 구역은 약 4.44 × 3.98m입니다. 검은 벽은 높이 30cm, 가정 두께 5cm입니다. 노란 선에는 충돌이 없으며 터틀봇 경로만 구역 안으로 제한합니다. 고정 렌즈는 약 86.5cm 높이에서 왼쪽 RC카 출발점을 봅니다. 실측 지도와 독립된 좌표계입니다.
+
+[drive.py](sim/drive.py)는 파란 차체가 영상에 보이면 Gazebo의 해당 시각 위치를 관측으로 사용합니다. 양쪽 모두 놓치면 팀원의 LostPath에 None을 전달합니다. 관찰자 지도와 CSV에는 검증용 정답 위치가 계속 남습니다. 예측기는 직진(CV)과 회전(CTRV)을 구분합니다. 탐색은 임시로 정한 세 지점을 순회하고 회전합니다. 차체는 평면 속도 제어용 단순 모델입니다. 실제 조향·바퀴 물리, YOLO·RGB-D 측정 오차, Nav2, dummy 회피는 이 실험 범위에 포함되지 않습니다.
+
+실물에서는 교육장 first_map.yaml과 연결된 지도 이미지가 필요합니다. 웹캠과 전방 추적을 함께 켜는 옵션은 `follow:=true webcam:=true`입니다. 아래 그림은 팀 설계이며 실물 유실 예측 및 탐색은 아직 연결되지 않았습니다.
+
+## 팀 플로우차트
+
+```mermaid
+flowchart TD
+    START([시작])
+    A{"터틀봇 캠에 RC카가<br/>보이는가?"}
+    B{"웹캠에 RC카가<br/>보이는가?"}
+    C{"RC카의 마지막<br/>이동 경로가 예상되는가?"}
+    D{"RC카가 정지되어<br/>있는가?"}
+    APPROACH["RC카 근처까지 접근한다."]
+    TRACK["RC카를 추적한다."]
+    TF["TF 좌표 변환을 통해<br/>RC카가 있는 곳으로 이동한다."]
+    CTRV["CTRV 모델로 움직임을 예측해<br/>예상 경로로 이동한다."]
+    SCAN["계산된 웨이포인트로 이동하여<br/>스캔을 진행한다."]
+    STOP([정차])
+    START --> A
+    A -->|Yes| APPROACH
+    A -->|No| B
+    APPROACH --> D
+    D -->|Yes| STOP
+    D -->|No| TRACK
+    TRACK --> A
+    B -->|Yes| TF
+    B -->|No| C
+    TF --> A
+    C -->|Yes| CTRV
+    C -->|No| SCAN
+    CTRV --> A
+    SCAN --> A
+    classDef start fill:#22C773,stroke:#22C773,color:#000
+    classDef stop fill:#A5E582,stroke:#A5E582,color:#000
+    classDef decision fill:#E89BF3,stroke:#E89BF3,color:#000
+    classDef action fill:#A6EDC9,stroke:#A6EDC9,color:#000
+    class START start
+    class STOP stop
+    class A,B,C,D decision
+    class APPROACH,TRACK,TF,CTRV,SCAN action
+    linkStyle default stroke:#153F32,stroke-width:1.5px
+```

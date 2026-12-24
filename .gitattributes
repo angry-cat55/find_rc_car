@@ -1,0 +1,2 @@
+# CSV 원본의 줄바꿈까지 그대로 보존한다.
+*.csv -text whitespace=cr-at-eol
