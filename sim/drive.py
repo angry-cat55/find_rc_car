@@ -18,8 +18,10 @@ from gz.msgs10.twist_pb2 import Twist  # 차량 속도 명령 메시지
 
 from dummy_memory import SimDummyMemory, overlay_dummies  # 전방 카메라 기반 더미 단기 기억과 격자 반영
 from maze import BORDER, CAM, DUMMY, DUMMY_SPOTS, LINES, grid_map, point  # 미로 치수와 초기 배치
+from pick_waypoint import CONFIG_PATH as WAYPOINT_PATH, load_waypoint, nearest_safe_xy  # 지정한 단일 탐색 웨이포인트
 from rc_prediction import LostPath  # 팀원의 유실 후 경로 예측 모듈
 from vision import Vision  # 카메라 영상과 깊이로 RC카와 더미 위치를 계산한다.
+import yaml  # 우클릭으로 바꾼 웨이포인트를 파일에도 즉시 반영한다.
 
 
 def stamp(msg):
@@ -52,13 +54,13 @@ class Chase:
         self.vision_error = None  # 영상 처리 실패는 정상 미검출과 구별한다.
         self.stop_worker = threading.Event()  # 종료 시 백그라운드 스레드를 멈추는 신호
         self.base_grid = grid_map()  # 정적 벽만 들어 있는 기본 격자(안전 여유 0.75배 적용됨)
+        self.waypoint = load_waypoint(self.base_grid)  # 완전 유실 시 이동해 좌우 스캔할 단일 웨이포인트
+        self.scan_dir = 1  # 벽을 등진 기준 각도에서 왼쪽(+1)과 오른쪽(-1) 중 어느 쪽으로 돌지 기억한다.
         self.predictor = LostPath()  # 유실 시 CV/CTRV 예측기
         self.last = -1.  # 마지막으로 처리한 영상 시각
         self.updated = 0.  # 마지막 정상 제어 갱신 시각
         self.status = 'Waiting for cameras'  # 화면 오른쪽 위에 표시할 상태 문자열
         self.route = []  # 현재 계산된 터틀봇 주행 경로 점 목록
-        self.index = 0  # SEARCH 모드에서 순회할 웨이포인트 번호
-        self.scan_until = 0.  # 웨이포인트 도착 후 한 바퀴 스캔이 끝나는 시각
         self.node.subscribe(Pose_V, '/world/maze/dynamic_pose/info', self.pose)  # 실시간 모델 위치 구독
         for key in ('fixed', 'front'):
             self.node.subscribe(Frame, '/'+key+'/image', lambda m, k=key: self.frames.update({k: m}))
@@ -82,6 +84,18 @@ class Chase:
     def clear_dummy(self):
         """C 키를 누르면 더미를 미로 밖으로 치워 시야 내 소멸 동작을 시험한다."""
         self.move_dummy(-3.0, -3.0)  # 카메라와 미로 바깥으로 이동
+
+    def save_waypoint(self, x, y, yaw_deg=None):
+        """지도 우클릭·드래그로 바꾼 탐색 웨이포인트와 기준 방향을 메모리에 반영하고 파일에 저장한다."""
+        sx, sy = nearest_safe_xy(self.base_grid, x, y)  # 벽 충돌이 없는 안전 위치로 보정
+        self.waypoint['x'] = round(sx, 3)  # 새 가로 좌표 저장
+        self.waypoint['y'] = round(sy, 3)  # 새 세로 좌표 저장
+        if yaw_deg is not None:  # 드래그로 방향까지 지정했으면
+            self.waypoint['yaw_deg'] = round(float(yaw_deg), 1)  # 기준 시선 각도 갱신
+        WAYPOINT_PATH.write_text(
+            yaml.safe_dump(self.waypoint, sort_keys=False, allow_unicode=True),
+            encoding='utf-8',
+        )  # 다음 실행에서도 그대로 유지되도록 YAML에 기록한다.
 
     def process_images(self):
         """두 카메라의 컬러·깊이 영상과 촬영 당시 로봇 자세를 맞춰 물체를 탐지한다."""
@@ -166,22 +180,26 @@ class Chase:
         self.route = []
         if out.state == 'TRACKING':
             goal = xy  # 두 카메라 중 전방을 우선한다.
-            self.scan_until = 0.
+            self.scan_dir = 1  # 다음에 유실될 때는 다시 왼쪽부터 좌우 스캔을 시작한다.
         elif out.state == 'PREDICTION':
             goal = out.path[0][:2]  # 팀 모듈이 고른 다음 후보까지 이동한다.
             self.status += '  ' + out.forecast.model
         elif out.state == 'SEARCH' or out.reason in ('no_history', 'expired'):
-            # 칸막이 아래와 양쪽 통로를 번갈아 살핀다.
-            spots = [point(582, 477), point(493, 330), point(671, 330)]
-            goal = spots[self.index]
-            self.status = 'SEARCH  '+str(self.index+1)
-            if math.dist(bot[:2], goal) < .13:
-                if not self.scan_until:
-                    self.scan_until = t+math.tau/1.2  # 도착하면 한 바퀴 돌며 살핀다.
-                if t >= self.scan_until:
-                    self.index = (self.index+1) % len(spots)
-                    self.scan_until = 0.
-                return 0., 1.2
+            # 예상 경로로도 찾지 못하면 사용자가 지정한 단일 웨이포인트로 가서 좌우 스캔한다.
+            goal = (self.waypoint['x'], self.waypoint['y'])
+            if math.dist(bot[:2], goal) < .14:  # 지정한 벽 앞 웨이포인트에 도착했으면
+                self.status = 'SEARCH  SCAN' + (f'  DUMMY:{len(self.active_dummies)}' if self.active_dummies else '')
+                center_yaw = math.radians(self.waypoint['yaw_deg'])  # 벽을 등지고 바라볼 기준 각도(rad)
+                sweep_rad = math.radians(self.waypoint['sweep_deg'])  # 좌우로 회전할 반각(rad)
+                target_yaw = center_yaw + self.scan_dir * sweep_rad  # 이번 방향의 목표 회전각
+                err = math.remainder(target_yaw - bot[2], math.tau)  # 목표 각도까지 남은 회전량
+                if abs(err) < .05:  # 한쪽 끝 각도에 거의 도달하면 반대쪽으로 방향을 바꾼다.
+                    self.scan_dir *= -1  # 좌(+1) <-> 우(-1) 반전
+                    target_yaw = center_yaw + self.scan_dir * sweep_rad  # 반대쪽 끝 목표 각도
+                    err = math.remainder(target_yaw - bot[2], math.tau)  # 새 회전 오차 계산
+                # 카메라 영상이 흔들리지 않도록 부드러운 속도(최대 0.65 rad/s)로 좌우 회전만 수행한다.
+                return 0., max(-.65, min(.65, 2.4 * err))
+            self.status = 'SEARCH  MOVE' + (f'  DUMMY:{len(self.active_dummies)}' if self.active_dummies else '')
         else:
             self.status += '  ' + out.reason
             return 0., 0.
@@ -250,14 +268,34 @@ def main():
         else:
             keys.add(key)
 
+    right_drag = {'active': False}  # 우클릭 드래그로 웨이포인트 방향을 바꾸는 중인지 표시
+
     def on_map_click(event):
-        """위쪽 지도 영역을 클릭하면 그 위치로 검은 dummy 블록을 즉시 옮긴다."""
+        """위쪽 지도 영역을 좌클릭하면 그 위치로 검은 dummy 블록을 즉시 옮긴다."""
         if event.y <= 315:  # 아래쪽 카메라 화면 클릭은 무시하고 위쪽 지도 클릭만 반영한다.
             chase.move_dummy(*world_from_screen(event.x, event.y))
+
+    def on_right_press(event):
+        """위쪽 지도를 우클릭하면 완전 유실 탐색 웨이포인트를 그 자리로 옮긴다."""
+        if event.y <= 315:
+            chase.save_waypoint(*world_from_screen(event.x, event.y))
+            right_drag['active'] = True
+
+    def on_right_drag(event):
+        """우클릭한 채 드래그하면 탐색 웨이포인트의 기준 시선 방향을 갱신한다."""
+        if right_drag['active'] and event.y <= 330:
+            wx, wy = chase.waypoint['x'], chase.waypoint['y']
+            px, py = screen(wx, wy)
+            if math.hypot(event.x - px, event.y - py) >= 8:
+                deg = math.degrees(math.atan2(py - event.y, event.x - px))
+                chase.save_waypoint(wx, wy, yaw_deg=deg)
 
     win.bind('<KeyPress>', on_key_press)
     win.bind('<KeyRelease>', lambda e: keys.discard(e.keysym.lower()))
     win.bind('<Button-1>', on_map_click)
+    win.bind('<ButtonPress-3>', on_right_press)
+    win.bind('<B3-Motion>', on_right_drag)
+    win.bind('<ButtonRelease-3>', lambda _e: right_drag.update({'active': False}))
     win.bind('<FocusOut>', lambda e: keys.clear())
     win.bind('<Escape>', lambda e: win.destroy())
     photos = {}
@@ -269,7 +307,7 @@ def main():
         canvas.create_text(x, 327, fill='white', text=label)
     canvas.create_text(
         410, 14, fill='#8cdfff',
-        text='W/S Drive  A/D Turn  Space Brake  L Loss  M/Click Move dummy  C Clear dummy  Esc Exit',
+        text='W/S/A/D Drive  L Loss  L-Click/M Move dummy  C Clear  R-Click+Drag Set scan waypoint  Esc Exit',
     )
 
     def tick():
@@ -280,6 +318,22 @@ def main():
         canvas.delete('live')
         if chase.poses:
             _, rc, bot = chase.poses[-1]
+            # 0. 지정된 완전 유실 탐색 웨이포인트와 좌우 스캔 범위(보라색 부채꼴 + 화살표)를 표시한다.
+            wpx, wpy = screen(chase.waypoint['x'], chase.waypoint['y'])
+            wp_yaw = chase.waypoint['yaw_deg']
+            wp_sweep = chase.waypoint['sweep_deg']
+            fan_r = 26
+            canvas.create_arc(
+                wpx-fan_r, wpy-fan_r, wpx+fan_r, wpy+fan_r,
+                start=wp_yaw-wp_sweep, extent=wp_sweep*2,
+                outline='#d980fa', width=2, tags='live',
+            )
+            wp_rad = math.radians(wp_yaw)
+            canvas.create_line(
+                wpx, wpy, wpx+18*math.cos(wp_rad), wpy-18*math.sin(wp_rad),
+                fill='#e89bf3', width=2, tags='live',
+            )
+            canvas.create_oval(wpx-4, wpy-4, wpx+4, wpy+4, fill='#d980fa', outline='white', tags='live')
             # 1. 로봇이 카메라로 기억 중인 더미의 회피 반경(주황 점선 원)을 지도에 표시한다.
             for dx, dy in chase.active_dummies:
                 sx, sy = screen(dx, dy)

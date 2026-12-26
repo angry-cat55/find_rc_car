@@ -165,6 +165,12 @@ def generate_launch_description():
                 namespace=namespace, output='screen', remappings=tf_remaps,
             ),  # 전방 카메라의 dummy를 단기 기억으로 관리해 local_costmap과 RViz에 보낸다.
             Node(
+                package='mini_project', executable='pick_waypoint', name='waypoint_picker',
+                namespace=namespace, output='screen', remappings=tf_remaps,
+                arguments=['--auto-only'],
+                condition=IfCondition(LaunchConfiguration('pick_waypoint')),
+            ),  # 아직 실물 탐색 웨이포인트를 안 찍었으면 SLAM 지도 클릭 창을 자동으로 띄운다.
+            Node(
                 package='mini_project', executable='nav_follow_car', name='nav_follow_car',
                 namespace=namespace, output='screen', remappings=tf_remaps,
                 parameters=[{
@@ -198,6 +204,8 @@ def generate_launch_description():
         DeclareLaunchArgument('auto_initial_pose', default_value='true', choices=['true', 'false'],
                               description='false면 RViz에서 2D Pose Estimate를 입력할 때까지 기다림'),
         DeclareLaunchArgument('stop_distance', default_value='0.75', description='RC카 앞 정차 거리(m)'),
+        DeclareLaunchArgument('pick_waypoint', default_value='true', choices=['true', 'false'],
+                              description='미설정 시 완전 유실 탐색 웨이포인트 SLAM 클릭 창을 띄울지 선택'),
         start_localization(),
         start_nav2(condition=UnlessCondition(follow)),  # 기존 지도 확인 모드
         # 위치 추정이 먼저 통신을 시작하도록 RViz와 준비 노드의 실행을 나눈다.
