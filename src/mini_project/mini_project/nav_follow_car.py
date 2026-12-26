@@ -249,9 +249,12 @@ class NavFollowCar(TurtleBot4Navigator):
             status = self.goal_handle.status
             if self.result_future.done() and self.isTaskComplete():
                 status = self.status  # 결과가 들어왔으면 최종 결과를 사용한다.
+            finished_mode = self.active_mode  # 방금 끝난 동작 종류를 기억한다.
             self.active_goal = False
             self.active_mode = 'idle'
             self.cancel_requested = False
+            if finished_mode == 'quick_pan':  # 단발 시야 이탈 빠른 회전이 끝났는데도 못 찾았으면
+                self.search.finish_quick_pan()  # 다음 주기부터 곧바로 CV/CTRV 예상 경로 이동으로 넘긴다.
             if self.cancel_future is not None and not self.cancel_future.done():
                 self.cancel_future.cancel()
             self.cancel_future = None
@@ -330,8 +333,26 @@ class NavFollowCar(TurtleBot4Navigator):
         robot_pose_rad = (robot.x, robot.y, math.radians(robot_yaw_deg))  # 예측기에 넣을 (x, y, rad)
 
         if car is None:
-            # 플로우차트 C -> CTRV/CV 예상 경로 이동 -> 실패 시 지정 웨이포인트 좌우 스캔을 수행한다.
+            # 0단계(좌우 화각 이탈 빠른 회전) -> 1단계(CV/CTRV 예상 경로) -> 2단계(지정 웨이포인트 좌우 스캔) 순서로 대응한다.
             action, target_data, detail = self.search.step_lost(now, robot_pose_rad)
+            if action == 'QUICK_PAN':
+                if self.active_goal and self.active_mode != 'quick_pan':
+                    self.cancel_goal()  # 직전 전진 주행을 즉시 멈추고 제자리 빠른 회전으로 전환한다.
+                    return
+                if self.active_goal:
+                    return  # 이미 단발 빠른 회전(Spin)이 돌고 있으면 완료 또는 재발견까지 유지한다.
+                if not self.spin_client.server_is_ready():
+                    return
+                self.last_sent = now
+                self.last_goal = None
+                # 터틀봇4 최대 회전 속도(1.0 rad/s)로 빠져나간 쪽 최대 45도만 짧게 확인한다.
+                if self.spin(spin_dist=float(target_data), time_allowance=2):
+                    self.active_goal = True
+                    self.active_mode = 'quick_pan'
+                    self.get_logger().info(
+                        f'좌우 화각 이탈 감지({detail}): 예상 경로 이동 전 {math.degrees(float(target_data)):.0f}도 빠른 회전으로 재탐색합니다.'
+                    )
+                return
             if action == 'HOLD':
                 return  # 0.6초 이내의 아주 짧은 깜빡임은 직전 동작을 유지한다.
             if action == 'WAIT':
@@ -343,8 +364,8 @@ class NavFollowCar(TurtleBot4Navigator):
                 )
                 return
             if action in ('PREDICT', 'WAYPOINT_MOVE'):
-                if self.active_goal and self.active_mode == 'waypoint_scan':
-                    self.cancel_goal()  # 제자리 스캔(Spin) 중이었다면 먼저 회전을 멈춘 뒤 이동한다.
+                if self.active_goal and self.active_mode in ('waypoint_scan', 'quick_pan'):
+                    self.cancel_goal()  # 제자리 회전(Spin) 중이었다면 먼저 회전을 멈춘 뒤 이동한다.
                     return
                 goal = target_data  # (목표 x, 목표 y, 목표 yaw_deg)
                 if now - self.last_sent < 0.4:
@@ -389,14 +410,14 @@ class NavFollowCar(TurtleBot4Navigator):
                 return
             return
 
-        # 카메라(전방 또는 웹캠)에서 새 프레임으로 RC카가 확인되면 예측기 이력에 한 번만 기록한다.
+        # 카메라(전방 또는 웹캠)에서 새 프레임으로 RC카가 확인되면 예측기·방위각 이력에 한 번만 기록한다.
         obs_stamp = Time.from_msg(self.webcam_target.header.stamp).nanoseconds if using_webcam else self.latest_stamp
         if obs_stamp != self.last_recorded_stamp:
             self.last_recorded_stamp = obs_stamp
-            self.search.observe_car(now, (car.x, car.y), robot_pose_rad)
+            self.search.observe_car(now, (car.x, car.y), robot_pose_rad, using_webcam=using_webcam)
 
-        if self.active_goal and self.active_mode == 'waypoint_scan':
-            self.cancel_goal()  # 좌우 스캔 중 RC카를 발견하면 즉시 회전을 멈추고 다음 주기에 추적한다.
+        if self.active_goal and self.active_mode in ('waypoint_scan', 'quick_pan'):
+            self.cancel_goal()  # 빠른 회전 또는 스캔 중 RC카를 발견하면 즉시 회전을 멈추고 추적으로 복귀한다.
             return
 
         if using_webcam and map_cell(self.static_map, car.x, car.y) is None:

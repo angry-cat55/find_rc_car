@@ -1,0 +1,39 @@
+=== mini_project unit tests ===
+test_clears_quickly_in_fov_and_keeps_ttl_outside_fov (test_dummy_tracker.DummyTrackerTest.test_clears_quickly_in_fov_and_keeps_ttl_outside_fov)
+정면 시야 안에서 치워지면 0.9초 뒤 즉시 지우고, 회피로 시야 밖으로 나가면 TTL(10초) 동안 유지해야 한다. ... ok
+test_nav2_config_scales_inflation_and_inserts_dummy_layer (test_dummy_tracker.DummyTrackerTest.test_nav2_config_scales_inflation_and_inserts_dummy_layer)
+Nav2 설정의 안전 반경이 0.75배(0.45 -> 0.34m)가 되고 inflation 앞에 dummy_layer가 들어가야 한다. ... ok
+test_range_and_rc_car_overlap_filters (test_dummy_tracker.DummyTrackerTest.test_range_and_rc_car_overlap_filters)
+유효 거리(0.25~2.0m) 밖이거나 RC카 위치와 겹치는 점은 장애물에서 제외해야 한다. ... ok
+test_requires_two_hits_and_merges_jitter (test_dummy_tracker.DummyTrackerTest.test_requires_two_hits_and_merges_jitter)
+1프레임 단발 오탐은 무시하고, 2프레임 연속 관측 시 하나로 묶어 확정해야 한다. ... ok
+test_central_occlusion_skips_quick_pan (test_fov_recovery.FovExitRecoveryTest.test_central_occlusion_skips_quick_pan)
+화면 정중앙에서 곧장 멀어지다 가려진 경우에는 제자리 고개 돌리기(QUICK_PAN)를 하지 않아야 한다. ... ok
+test_lateral_fast_exit_triggers_quick_pan_before_ctrv_and_falls_back (test_fov_recovery.FovExitRecoveryTest.test_lateral_fast_exit_triggers_quick_pan_before_ctrv_and_falls_back)
+RC카가 로봇 시선 왼쪽으로 빠르게 가로질러 사라지면 먼저 좌측 QUICK_PAN을 하고, 못 찾으면 PREDICT로 넘어가야 한다. ... ok
+test_prediction_then_waypoint_move_and_left_right_scan (test_search_manager.SearchManagerTest.test_prediction_then_waypoint_move_and_left_right_scan)
+이동 중 놓치면 예상 경로를 먼저 따라가고, 그 뒤 지정 웨이포인트로 가서 ±15도 좌우 스캔해야 한다. ... ok
+test_blocked_goal_finds_free_cell_and_keeps_distance (test_webcam_goal.WebcamGoalTest.test_blocked_goal_finds_free_cell_and_keeps_distance) ... ok
+test_bounds_and_rotated_map (test_webcam_goal.WebcamGoalTest.test_bounds_and_rotated_map) ... ok
+test_no_free_cell (test_webcam_goal.WebcamGoalTest.test_no_free_cell) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK
+=== sim unit tests ===
+test_fault_and_age (test_lost.TestLost.test_fault_and_age) ... ok
+test_reacquire (test_lost.TestLost.test_reacquire) ... ok
+test_stop (test_lost.TestLost.test_stop) ... ok
+test_straight (test_lost.TestLost.test_straight) ... ok
+test_turns (test_lost.TestLost.test_turns) ... ok
+test_wall (test_lost.TestLost.test_wall) ... ok
+test_center_depth_and_robot_rotation (tests.test_vision.VisionTest.test_center_depth_and_robot_rotation) ... ok
+test_depth_ignores_invalid_samples (tests.test_vision.VisionTest.test_depth_ignores_invalid_samples) ... ok
+test_detects_black_dummy_and_updates_avoidance_grid (tests.test_vision.VisionTest.test_detects_black_dummy_and_updates_avoidance_grid) ... ok
+test_fov_exit_quick_pan_vs_central_loss (tests.test_vision.VisionTest.test_fov_exit_quick_pan_vs_central_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.023s
+
+OK
