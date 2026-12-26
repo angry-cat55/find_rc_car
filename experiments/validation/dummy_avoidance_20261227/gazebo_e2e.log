@@ -1,0 +1,14 @@
+X Error of failed request:  BadWindow (invalid Window parameter)
+  Major opcode of failed request:  25 (X_SendEvent)
+  Resource id in failed request:  0x200012
+  Serial number of failed request:  27
+  Current serial number in output stream:  27
+Tracking CSV: /home/dbwlghks321/cobot3/experiments/runs/sim_20261227_050130_252532.csv
+[AVOID_DETECTED] sim_s=6.734, bot=(2.23,1.70), state=front  TRACKING  DUMMY:1
+[PARKED_AFTER_AVOID] sim_s=10.334, dist_to_rc=0.844m
+[MIN_DIST_TO_DUMMY] 0.332m (collision threshold ~0.25m)
+[MOVED_DUMMY] clicked map->(0.98, 3.48)
+[RELOCATED_CONFIRMED] sim_s=10.734, active_dummies=2
+[FOV_CLEARED_FAST] sim_s=12.0, active_dummies=2->1 in 1.07s (< 10s TTL)
+[TTL_ALL_EXPIRED] sim_s=17.0, active_dummies=0
+GAZEBO_DUMMY_E2E_PASS: sim_20261227_050130_252532.csv

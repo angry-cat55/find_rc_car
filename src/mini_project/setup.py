@@ -25,6 +25,7 @@ setup(
     license='Apache-2.0',
     entry_points={'console_scripts': [
         'object_depth = mini_project.object_depth:main',  # 물체 찾기
+        'dummy_obstacle = mini_project.dummy_obstacle:main',  # 더미 단기 기억 및 코스트맵 점군 발행
         'prepare_robot = mini_project.nav_follow_car:prepare_robot',  # 도킹·언도킹과 위치 추정 준비
         'nav_follow_car = mini_project.nav_follow_car:main',  # Nav2로 RC카 따라가기
         'map_xy = mini_project.map_xy:main',  # 현재 지도 좌표를 한 번 출력

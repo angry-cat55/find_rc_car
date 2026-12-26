@@ -19,6 +19,7 @@ from launch_ros.parameter_descriptions import ParameterFile, ParameterValue  # Y
 from nav2_common.launch import RewrittenYaml  # YAML 설정을 로봇 이름 아래에 둔다.
 
 from mini_project.component_loader import ConfirmComponents
+from mini_project.nav2_config import build_nav2_config_file  # Inflation 0.75배 축소와 더미 레이어를 합친다.
 
 
 def generate_launch_description():
@@ -51,6 +52,14 @@ def generate_launch_description():
     def config_file(filename):
         return ParameterFile(RewrittenYaml(
             source_file=str(turtlebot_nav / 'config' / filename),
+            root_key=namespace, param_rewrites={}, convert_types=True,
+        ))
+
+    def nav2_config_file():
+        # 원본 TurtleBot4 nav2.yaml을 유지한 채 안전 반경 0.75배 축소와 더미 레이어만 덧붙인다.
+        merged_yaml = build_nav2_config_file(turtlebot_nav / 'config' / 'nav2.yaml', inflation_scale=0.75)
+        return ParameterFile(RewrittenYaml(
+            source_file=merged_yaml,
             root_key=namespace, param_rewrites={}, convert_types=True,
         ))
 
@@ -99,7 +108,7 @@ def generate_launch_description():
         ], ['map_server', 'amcl'], config)
 
     def start_nav2(on_loaded=None, condition=None):
-        config = config_file('nav2.yaml')
+        config = nav2_config_file()  # 더미 전용 레이어와 줄어든 안전 반경이 반영된 설정을 읽는다.
         # TurtleBot4 navigation_launch.py의 노드와 플러그인 조합을 사용한다.
         specs = [
             ('nav2_controller', 'nav2_controller::ControllerServer', 'controller_server'),
@@ -121,8 +130,13 @@ def generate_launch_description():
             for package, plugin, name in specs
         ]
         scan = PathJoinSubstitution(['/', namespace, 'scan'])
-        scan_remaps = [(PathJoinSubstitution(['/', namespace, costmap, 'scan']), scan)
-                       for costmap in ('global_costmap', 'local_costmap')]
+        dummy_points = PathJoinSubstitution(['/', namespace, 'dummy/points'])  # 더미 장애물 점군 토픽
+        scan_remaps = [
+            *[(PathJoinSubstitution(['/', namespace, costmap, 'scan']), scan)
+              for costmap in ('global_costmap', 'local_costmap')],
+            # local_costmap 내부 노드가 같은 로봇 네임스페이스의 dummy/points를 받도록 연결한다.
+            (PathJoinSubstitution(['/', namespace, 'local_costmap/dummy/points']), dummy_points),
+        ]
         # 내부 비용 지도가 전체 YAML을 읽도록 컨테이너에도 같은 설정을 넘긴다.
         return managed_container('nav2_container', 'lifecycle_manager_navigation',
                                  components, [name for _, _, name in specs], config,
@@ -146,6 +160,10 @@ def generate_launch_description():
                     'show_window': ParameterValue(LaunchConfiguration('rviz'), value_type=bool),
                 }],  # 전방 카메라를 읽고 탐지 박스가 그려진 영상을 보여준다.
             ),
+            Node(
+                package='mini_project', executable='dummy_obstacle', name='dummy_obstacle',
+                namespace=namespace, output='screen', remappings=tf_remaps,
+            ),  # 전방 카메라의 dummy를 단기 기억으로 관리해 local_costmap과 RViz에 보낸다.
             Node(
                 package='mini_project', executable='nav_follow_car', name='nav_follow_car',
                 namespace=namespace, output='screen', remappings=tf_remaps,

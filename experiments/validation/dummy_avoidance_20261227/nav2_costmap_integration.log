@@ -1,0 +1,3 @@
+[MARKED] marker_cubes=1, center_cost(1.0,0.0)=100, near_inflation_cost(1.0,0.25)=99, outside_0.34_cost(1.0,0.50)=0
+[CLEARED] marker_cubes=0, center_cost_after_removal(1.0,0.0)=0
+NAV2_COSTMAP_INTEGRATION_PASS

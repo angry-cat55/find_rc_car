@@ -15,6 +15,9 @@ def point(u, v):
 RC = point(498, 294)
 BOT = point(671, 294)
 CAM = point(422, 459)
+DUMMY = point(542, 382)  # 터틀봇 초기 접근 경로 위에 놓인 검은색 더미 블록의 시작 위치다.
+# M 키를 누를 때마다 순환하며 시험할 더미 위치 후보들(마지막은 화면 밖 치우기 위치)이다.
+DUMMY_SPOTS = [point(542, 382), point(505, 345), point(618, 430), (-3.0, -3.0)]
 BORDER = [(397, 236), (752, 236), (752, 554), (397, 554), (397, 236)]
 LINES = [
     [(67, 52), (390, 52), (390, 229), (1090, 229), (1090, 562), (67, 562), (67, 52)],
@@ -46,7 +49,8 @@ def grid_map():
             hit = any(abs(x-u)*2 <= w+res and abs(y-v)*2 <= h+res
                       for u, v, w, h in WALLS)  # 벽이 조금이라도 걸친 칸을 막는다.
             data.append(100 if hit else 0)
-    return StaticGrid(width, height, res, (ox, oy, 0.), data, clearance=.22)
+    # 기존 안전 여유(0.22m)를 요청에 맞춰 약 0.75배(0.17m)로 줄여 좁은 통로와 더미 옆 우회를 원활하게 한다.
+    return StaticGrid(width, height, res, (ox, oy, 0.), data, clearance=.17)
 
 
 def box(name, xyz, size, color, solid=False):
@@ -76,8 +80,18 @@ def vehicle(name, pos, robot=False):
     else:
         for i, dx in enumerate((-.075, .075)):
             for j, dy in enumerate((-.083, .083)):
-                body += box(f'tire{i}{j}', (dx, dy, -.018), (.07, .025, .065), '.03 .03 .03')
+                # 검은색 dummy 블록과 색상이 섞이지 않도록 타이어는 짙은 회색 고무 색으로 둔다.
+                body += box(f'tire{i}{j}', (dx, dy, -.018), (.07, .025, .065), '.20 .20 .22')
     return f"""<model name="{name}"><pose>{x} {y} {.095 if robot else .055} 0 0 {-pi/2}</pose>
+    <link name="base">{body}</link><plugin filename="gz-sim-velocity-control-system"
+    name="gz::sim::systems::VelocityControl"/></model>"""
+
+
+def dummy_block(pos):
+    # 주행 중 마우스 클릭이나 키보드로 위치를 옮길 수 있는 검은색 dummy 장애물 블록이다.
+    x, y = pos  # 시작 평면 위치(m)
+    body = box('dummy_body', (0, 0, 0), (.18, .18, .14), '.04 .04 .05', True)  # RC카와 비슷한 크기의 검은 블록
+    return f"""<model name="dummy"><pose>{x} {y} .07 0 0 0</pose>
     <link name="base">{body}</link><plugin filename="gz-sim-velocity-control-system"
     name="gz::sim::systems::VelocityControl"/></model>"""
 
@@ -91,17 +105,19 @@ def world():
         scene += box(f'zone{i}', (x, y, .002), (w, h, .004), '1 .78 .02')
     x, y = CAM
     dx, dy = RC[0]-x, RC[1]-y
-    scene += box('stand', (x, y, .41), (.04, .04, .82), '.08 .09 .09')
+    # 고정 웹캠 기둥도 검은 dummy 블록과 구분되도록 금속 회색으로 표시한다.
+    scene += box('stand', (x, y, .41), (.04, .04, .82), '.26 .28 .30')
     scene += box('webcam', (x, y, .82), (.12, .09, .06), '.02 .85 .21')
     scene += camera('fixed', f'{x+.04} {y+.09} .865 0 {atan2(.865, hypot(dx-.04,dy-.09))} {atan2(dy,dx)}', .85)
     return f"""<sdf version="1.9"><world name="maze"><gravity>0 0 0</gravity>
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
     <scene><ambient>0.8 0.8 0.8 1</ambient></scene>
     <light name="sun" type="directional"><direction>0.3 0.4 -1</direction><diffuse>.6 .6 .6 1</diffuse></light>
     <model name="maze_walls"><static>true</static><link name="walls">{scene}</link></model>
-    {vehicle('rc', RC)}{vehicle('turtlebot', BOT, True)}
+    {vehicle('rc', RC)}{vehicle('turtlebot', BOT, True)}{dummy_block(DUMMY)}
     </world></sdf>"""
 
 
