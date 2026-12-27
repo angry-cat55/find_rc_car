@@ -12,7 +12,7 @@ from ament_index_python.packages import get_package_share_path
 
 import cv2  # 영상에 그림을 그리고 창을 띄우는 도구
 from cv_bridge import CvBridge, CvBridgeError  # ROS 영상을 OpenCV 영상으로 바꾸는 도구
-from geometry_msgs.msg import PointStamped  # 숫자 세 개(x, y, z)와 시간을 담는 메시지
+from geometry_msgs.msg import PointStamped, Pose, PoseArray  # 3차원 점과 여러 더미 위치 목록 메시지
 import numpy as np  # 숫자를 한꺼번에 계산하는 도구
 import rclpy  # ROS 2를 파이썬에서 쓰는 도구
 from rclpy.executors import ExternalShutdownException  # 밖에서 ROS를 껐다는 신호
@@ -78,6 +78,9 @@ class ObjectDepth(Node):
         # RC카의 위치. 오래된 값은 필요 없으므로 가장 새로운 1개만 보관한다.
         self.target_pub = self.create_publisher(PointStamped, '/object_depth/target', 1)
         self.target_3d_pub = self.create_publisher(PointStamped, 'object_depth/target_3d', 1)
+        # 같은 프레임에서 찾은 모든 dummy 블록의 카메라 3D 좌표를 보낸다.
+        self.dummies_pub = self.create_publisher(PoseArray, 'object_depth/dummies_3d', 1)
+        self.dummy_class = self.declare_parameter('dummy_class', 'dummy').value  # 회피할 장애물 이름
 
         self.get_logger().info(f'모델: {model_path}')
         self.get_logger().info(f'컬러 영상: {rgb_topic}')
@@ -172,12 +175,13 @@ class ObjectDepth(Node):
         # 2. 물체를 찾는다.
         objects = self.find_objects(image, depth)
 
-        # 3. 오래된 영상이 아니면 RC카의 위치를 보낸다.
+        # 3. 오래된 영상이 아니면 RC카와 dummy의 3D 위치를 각각 보낸다.
         if time.monotonic() - received_at <= self.max_target_age:
             point = self.send_target(objects, image.shape[:2], rgb_msg.header)
             if point is None:
                 point = PointStamped(header=rgb_msg.header)  # 깊이 0은 이 영상에서 차 위치를 잃었다는 뜻이다.
             self.target_3d_pub.publish(point)  # 차를 놓친 경우에도 바로 추적 노드에 알린다.
+            self.send_dummies(objects, image.shape[:2], rgb_msg.header)  # 더미 목록(없으면 빈 목록)도 매 프레임 알린다.
 
         # 4. 결과를 그려서 보여준다.
         self.draw_objects(image, objects, status)
@@ -202,6 +206,26 @@ class ObjectDepth(Node):
             })
         return objects
 
+    def project_box_to_3d(self, box, distance, image_shape, header):
+        """수업 3_3 예제와 같은 카메라 보정값(fx, fy, cx, cy)으로 상자 중심의 3D 좌표를 구한다."""
+        info = self.camera_info  # 수신해 둔 카메라 내부 보정 정보
+        if (info is None or not header.frame_id or info.header.frame_id != header.frame_id
+                or (info.height, info.width) != image_shape):
+            self.get_logger().warning('RGB 영상과 맞는 CameraInfo를 기다리는 중입니다.',
+                                      throttle_duration_sec=5.0)
+            return None  # 보정 정보가 아직 안 맞으면 3D 좌표를 만들지 않는다.
+        fx, fy, cx, cy = info.k[0], info.k[4], info.k[2], info.k[5]  # 초점 거리와 주점 좌표 추출
+        if not all(np.isfinite((fx, fy, cx, cy))) or min(fx, fy) <= 0:
+            self.get_logger().warning('카메라 보정값이 유효하지 않습니다.', throttle_duration_sec=5.0)
+            return None  # 잘못된 보정값이면 계산을 건너뛴다.
+        x1, y1, x2, y2 = box  # 탐지 상자의 네 모서리 픽셀
+        u = (x1 + x2) / 2.0  # 상자 가로 중심 픽셀
+        v = (y1 + y2) / 2.0  # 상자 세로 중심 픽셀
+        z = float(distance)  # 카메라 앞쪽 거리(m)
+        x = (u - cx) * z / fx  # 카메라 오른쪽 방향 거리(m)
+        y = (v - cy) * z / fy  # 카메라 아래쪽 방향 거리(m)
+        return (x, y, z)  # 카메라 광학 좌표계 기준 3차원 위치를 돌려준다.
+
     def send_target(self, objects, image_shape, header):
         """기존 추적용 방향·거리와 Nav2용 카메라 3D 좌표를 각각 보낸다."""
         cars = [item for item in objects if item['name'] == self.target_class]
@@ -223,30 +247,37 @@ class ObjectDepth(Node):
         msg.point.z = car['distance']  # 카메라에서 RC카까지의 거리(m)
         self.target_pub.publish(msg)
 
-        # RGB와 정렬된 깊이 영상으로 구한 거리를 RGB 카메라 보정값과 함께 쓴다.
-        info = self.camera_info
-        if (info is None or not header.frame_id or info.header.frame_id != header.frame_id
-                or (info.height, info.width) != image_shape):
-            self.get_logger().warning('RGB 영상과 맞는 CameraInfo를 기다리는 중입니다.',
-                                      throttle_duration_sec=5.0)
+        xyz = self.project_box_to_3d(car['box'], car['distance'], image_shape, header)  # 카메라 3D 좌표 계산
+        if xyz is None:  # CameraInfo가 아직 없으면 종료한다.
             return
-        fx, fy, cx, cy = info.k[0], info.k[4], info.k[2], info.k[5]
-        if not all(np.isfinite((fx, fy, cx, cy))) or min(fx, fy) <= 0:
-            self.get_logger().warning('카메라 보정값이 유효하지 않습니다.', throttle_duration_sec=5.0)
-            return
-        point = PointStamped()
+        point = PointStamped()  # 추적 노드로 보낼 3차원 점 메시지
         point.header = header  # 영상을 찍은 시각과 카메라 좌표계 이름을 함께 보낸다.
-        point.point.z = car['distance']  # 카메라 앞 방향 거리(m)
-        point.point.x = (car_center - cx) * point.point.z / fx  # 카메라 오른쪽 방향
-        point.point.y = ((y1 + y2) / 2 - cy) * point.point.z / fy  # 카메라 아래 방향
+        point.point.x, point.point.y, point.point.z = xyz  # 계산한 3차원 좌표를 담는다.
         return point  # 이번 영상의 RC카 위치를 돌려준다.
+
+    def send_dummies(self, objects, image_shape, header):
+        """탐지된 모든 dummy 블록의 카메라 3D 좌표를 모아 발행한다(없으면 빈 목록 발행)."""
+        msg = PoseArray()  # 여러 개의 더미 위치를 한 번에 담을 메시지
+        msg.header = header  # 촬영 시각과 카메라 좌표계 이름을 그대로 붙인다.
+        for item in objects:  # 이번 프레임에서 찾은 물체들을 확인한다.
+            if item['name'] != self.dummy_class or item['distance'] is None:  # dummy가 아니거나 깊이가 없으면 제외
+                continue  # 유효한 거리가 있는 dummy만 처리한다.
+            xyz = self.project_box_to_3d(item['box'], item['distance'], image_shape, header)  # 3D 좌표 계산
+            if xyz is None:  # 아직 CameraInfo가 준비되지 않았으면
+                return  # 보정값이 들어온 뒤부터 발행한다.
+            pose = Pose()  # 더미 한 개의 3D 위치를 담을 그릇
+            pose.position.x, pose.position.y, pose.position.z = xyz  # 카메라 기준 (X, Y, Z) 저장
+            pose.orientation.w = 1.0  # 방향은 사용하지 않으므로 기본값으로 둔다.
+            msg.poses.append(pose)  # 목록에 추가한다.
+        self.dummies_pub.publish(msg)  # 더미가 0개일 때도 빈 목록을 보내 시야 비움 판정을 돕는다.
 
     @staticmethod
     def draw_objects(image, objects, status):
         """물체의 네모, 이름, 확실한 정도, 거리를 영상에 그린다."""
         # OpenCV 글자는 한글을 쓸 수 없어서 화면 글자만 영어로 쓴다.
         font = cv2.FONT_HERSHEY_SIMPLEX
-        green = (0, 255, 0)
+        green = (0, 255, 0)  # 추적 대상인 RC카는 초록색 상자로 그린다.
+        orange = (0, 140, 255)  # 회피 대상인 dummy 장애물은 주황색 상자로 구분한다.
         yellow = (0, 255, 255)
 
         for item in objects:
@@ -254,8 +285,9 @@ class ObjectDepth(Node):
             distance = item['distance']
             distance_text = 'no depth' if distance is None else f'{distance:.2f}m'
             text = f"{item['name']} {item['confidence']:.2f} {distance_text}"
-            cv2.rectangle(image, (x1, y1), (x2 - 1, y2 - 1), green, 2)
-            cv2.putText(image, text, (x1, max(20, y1 - 8)), font, 0.55, green, 2)
+            color = orange if item['name'] == 'dummy' else green  # 물체 종류별로 색을 다르게 표시한다.
+            cv2.rectangle(image, (x1, y1), (x2 - 1, y2 - 1), color, 2)
+            cv2.putText(image, text, (x1, max(20, y1 - 8)), font, 0.55, color, 2)
         cv2.putText(image, status, (10, 25), font, 0.6, yellow, 2)
 
     def show_result(self, image, header):
