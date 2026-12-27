@@ -7,7 +7,7 @@ import time  # 영상이 끊겼는지와 목표 전송 간격을 잰다.
 import rclpy
 from action_msgs.msg import GoalStatus  # 결과 응답이 늦을 때도 목표가 끝났는지 상태로 확인한다.
 from ament_index_python.packages import get_package_share_path  # 추적 전용 Nav2 설정을 찾는다.
-from geometry_msgs.msg import PointStamped  # 시각과 좌표계가 붙은 RC카 위치
+from geometry_msgs.msg import PointStamped, PoseStamped  # 시각과 좌표계가 붙은 RC카 및 탐색 웨이포인트 위치
 from irobot_create_msgs.msg import DockStatus  # 도킹 여부와 로봇이 확인한 시각
 from lifecycle_msgs.srv import GetState  # AMCL과 Nav2의 준비 상태를 확인한다.
 from nav_msgs.msg import OccupancyGrid  # 웹캠이 계산한 위치가 주행할 수 있는 지도에 있는지 확인한다.
@@ -18,6 +18,9 @@ from rclpy.time import Time
 import tf2_geometry_msgs  # PointStamped를 TF로 변환할 수 있게 등록한다.
 from tf2_ros import Buffer, TransformException, TransformListener
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
+from mini_project.search_manager import (
+    RealSearchManager, load_real_waypoint, yaw_from_quat,
+)  # 유실 시 CV/CTRV 예상 경로 이동과 지정 웨이포인트 좌우 스캔 관리자
 from mini_project.webcam_goal import map_cell, nearby_free_goal  # 웹캠 위치와 접근 지점을 지도에서 확인한다.
 
 
@@ -173,11 +176,18 @@ class NavFollowCar(TurtleBot4Navigator):
         self.static_map = None
         self.onboard_tracking = False  # 현재 전방 카메라가 추적을 맡고 있는지 기억한다.
         self.last_onboard_candidate = 0  # 전방 카메라에 연속해서 보일 때만 추적을 넘긴다.
-        if self.webcam_enabled:
-            map_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
+        latched_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                                  durability=DurabilityPolicy.TRANSIENT_LOCAL)
-            self.create_subscription(OccupancyGrid, 'map', self.receive_static_map, map_qos)
+        # 유실 예측(CV/CTRV)과 웨이포인트 안전 검사를 위해 SLAM 지도는 항상 받아 둔다.
+        self.create_subscription(OccupancyGrid, 'map', self.receive_static_map, latched_qos)
+        if self.webcam_enabled:
             self.create_subscription(PointStamped, 'webcam/target_map', self.receive_webcam_target, 1)
+        wp_yaml = get_package_share_path('mini_project') / 'config/search_waypoint.yaml'
+        self.search = RealSearchManager(load_real_waypoint(wp_yaml))  # 유실 예측 및 단일 웨이포인트 스캔 관리자
+        # 클릭 지정 창(pick_waypoint)에서 저장 즉시 보내는 새 웨이포인트도 실시간으로 받는다.
+        self.create_subscription(PoseStamped, 'search_waypoint', self.receive_search_waypoint, latched_qos)
+        self.last_recorded_stamp = 0  # 같은 카메라 프레임을 예측기에 중복 입력하지 않도록 기억한다.
+        self.active_mode = 'idle'  # 현재 실행 중인 동작 종류(track / predict / waypoint_move / waypoint_scan)
         self.target = None  # 새 영상에서 찾은 카메라 기준 RC카 위치
         self.last_tf_ok = -math.inf  # 마지막 좌표 변환 성공 시각
         self.latest_stamp = 0  # 뒤늦게 온 옛 영상은 무시한다.
@@ -192,6 +202,17 @@ class NavFollowCar(TurtleBot4Navigator):
     def receive_static_map(self, msg):
         if msg.header.frame_id == 'map':
             self.static_map = msg
+            self.search.set_map(msg)  # 예측 경로와 탐색 웨이포인트가 벽을 피하도록 격자를 갱신한다.
+
+    def receive_search_waypoint(self, msg):
+        """지정 창에서 새로 찍은 완전 유실 탐색 웨이포인트와 좌우 스캔 반각을 즉시 적용한다."""
+        yaw_deg = math.degrees(yaw_from_quat(msg.pose.orientation))  # 바라볼 기준 각도(도)
+        sweep_deg = msg.pose.position.z if msg.pose.position.z > 0.0 else None  # z에 실어 보낸 좌우 스캔 반각
+        self.search.set_waypoint(msg.pose.position.x, msg.pose.position.y, yaw_deg, sweep_deg)
+        self.get_logger().info(
+            f'완전 유실 탐색 웨이포인트 적용: x={msg.pose.position.x:.2f}, y={msg.pose.position.y:.2f}, '
+            f'기준={yaw_deg:.1f}도, 좌우=±{self.search.waypoint["sweep_deg"]:.0f}도'
+        )
 
     def receive_webcam_target(self, msg):
         if msg.header.frame_id == 'map' and all(math.isfinite(v) for v in (msg.point.x, msg.point.y)):
@@ -228,8 +249,12 @@ class NavFollowCar(TurtleBot4Navigator):
             status = self.goal_handle.status
             if self.result_future.done() and self.isTaskComplete():
                 status = self.status  # 결과가 들어왔으면 최종 결과를 사용한다.
+            finished_mode = self.active_mode  # 방금 끝난 동작 종류를 기억한다.
             self.active_goal = False
+            self.active_mode = 'idle'
             self.cancel_requested = False
+            if finished_mode == 'quick_pan':  # 단발 시야 이탈 빠른 회전이 끝났는데도 못 찾았으면
+                self.search.finish_quick_pan()  # 다음 주기부터 곧바로 CV/CTRV 예상 경로 이동으로 넘긴다.
             if self.cancel_future is not None and not self.cancel_future.done():
                 self.cancel_future.cancel()
             self.cancel_future = None
@@ -296,14 +321,6 @@ class NavFollowCar(TurtleBot4Navigator):
                 self.last_sent = -math.inf
                 self.get_logger().info('전방에서 놓친 RC카가 고정 웹캠에 보여 다시 접근합니다.')
             car = webcam_car
-        if car is None:
-            if self.active_goal and self.webcam_target is not None and not self.onboard_tracking:
-                self.get_logger().info('고정 웹캠에서 새 위치를 받지 못해 정차합니다.')
-            self.last_goal = None
-            self.cancel_goal()  # 미탐지 또는 영상 중단 시 이전 목표를 취소한다.
-            self.get_logger().info('RC카를 기다리는 중입니다.', throttle_duration_sec=5.0)
-            return
-
         try:
             transform = self.buffer.lookup_transform('map', 'base_link', Time()).transform
         except TransformException:
@@ -312,6 +329,97 @@ class NavFollowCar(TurtleBot4Navigator):
             self.cancel_goal()
             return
         robot = transform.translation
+        robot_yaw_deg = yaw_degrees(transform.rotation)  # 지도 기준 현재 로봇 각도(도)
+        robot_pose_rad = (robot.x, robot.y, math.radians(robot_yaw_deg))  # 예측기에 넣을 (x, y, rad)
+
+        if car is None:
+            # 0단계(좌우 화각 이탈 빠른 회전) -> 1단계(CV/CTRV 예상 경로) -> 2단계(지정 웨이포인트 좌우 스캔) 순서로 대응한다.
+            action, target_data, detail = self.search.step_lost(now, robot_pose_rad)
+            if action == 'QUICK_PAN':
+                if self.active_goal and self.active_mode != 'quick_pan':
+                    self.cancel_goal()  # 직전 전진 주행을 즉시 멈추고 제자리 빠른 회전으로 전환한다.
+                    return
+                if self.active_goal:
+                    return  # 이미 단발 빠른 회전(Spin)이 돌고 있으면 완료 또는 재발견까지 유지한다.
+                if not self.spin_client.server_is_ready():
+                    return
+                self.last_sent = now
+                self.last_goal = None
+                # 터틀봇4 최대 회전 속도(1.0 rad/s)로 빠져나간 쪽 최대 45도만 짧게 확인한다.
+                if self.spin(spin_dist=float(target_data), time_allowance=2):
+                    self.active_goal = True
+                    self.active_mode = 'quick_pan'
+                    self.get_logger().info(
+                        f'좌우 화각 이탈 감지({detail}): 예상 경로 이동 전 {math.degrees(float(target_data)):.0f}도 빠른 회전으로 재탐색합니다.'
+                    )
+                return
+            if action == 'HOLD':
+                return  # 0.6초 이내의 아주 짧은 깜빡임은 직전 동작을 유지한다.
+            if action == 'WAIT':
+                self.last_goal = None
+                self.cancel_goal()
+                self.get_logger().info(
+                    'RC카 완전 유실: 탐색 웨이포인트가 아직 지정되지 않아 대기합니다(pick_waypoint로 지정 가능).',
+                    throttle_duration_sec=5.0,
+                )
+                return
+            if action in ('PREDICT', 'WAYPOINT_MOVE'):
+                if self.active_goal and self.active_mode in ('waypoint_scan', 'quick_pan'):
+                    self.cancel_goal()  # 제자리 회전(Spin) 중이었다면 먼저 회전을 멈춘 뒤 이동한다.
+                    return
+                goal = target_data  # (목표 x, 목표 y, 목표 yaw_deg)
+                if now - self.last_sent < 0.4:
+                    return
+                if self.last_goal is not None and math.dist(goal[:2], self.last_goal[:2]) < 0.12:
+                    if self.active_goal:
+                        return  # 이미 같은 예상 지점 또는 웨이포인트로 이동 중이면 유지한다.
+                if not self.nav_to_pose_client.server_is_ready():
+                    return
+                self.last_sent = now
+                pose = self.getPoseStamped(goal[:2], goal[2])
+                previous = self.goal_handle
+                if not self.goToPose(pose, behavior_tree=self.tree):
+                    self.goal_handle = previous
+                    self.cancel_goal()
+                    return
+                self.active_goal = True
+                self.active_mode = 'predict' if action == 'PREDICT' else 'waypoint_move'
+                self.last_goal = goal
+                if action == 'PREDICT':
+                    self.get_logger().info(f'RC카 유실: {detail} 예상 경로로 추적 이동합니다.', throttle_duration_sec=2.0)
+                else:
+                    self.get_logger().info(
+                        f'예상 경로 종료: 지정 웨이포인트({goal[0]:.2f}, {goal[1]:.2f})로 이동합니다.',
+                        throttle_duration_sec=3.0,
+                    )
+                return
+            if action == 'WAYPOINT_SCAN':
+                if self.active_goal and self.active_mode != 'waypoint_scan':
+                    self.cancel_goal()  # 주행 목표가 남아 있으면 먼저 종료한 뒤 제자리 스캔을 시작한다.
+                    return
+                if self.active_goal:
+                    return  # 이번 방향의 좌/우 회전(Spin)이 끝날 때까지 기다린다(카메라 발견 시 즉시 취소됨).
+                if now - self.last_sent < 0.3 or not self.spin_client.server_is_ready():
+                    return
+                self.last_sent = now
+                self.last_goal = None
+                if self.spin(spin_dist=float(target_data), time_allowance=8):
+                    self.active_goal = True
+                    self.active_mode = 'waypoint_scan'
+                    self.get_logger().info(f'웨이포인트 좌우 스캔 회전 중 ({detail})', throttle_duration_sec=3.0)
+                return
+            return
+
+        # 카메라(전방 또는 웹캠)에서 새 프레임으로 RC카가 확인되면 예측기·방위각 이력에 한 번만 기록한다.
+        obs_stamp = Time.from_msg(self.webcam_target.header.stamp).nanoseconds if using_webcam else self.latest_stamp
+        if obs_stamp != self.last_recorded_stamp:
+            self.last_recorded_stamp = obs_stamp
+            self.search.observe_car(now, (car.x, car.y), robot_pose_rad, using_webcam=using_webcam)
+
+        if self.active_goal and self.active_mode in ('waypoint_scan', 'quick_pan'):
+            self.cancel_goal()  # 빠른 회전 또는 스캔 중 RC카를 발견하면 즉시 회전을 멈추고 추적으로 복귀한다.
+            return
+
         if using_webcam and map_cell(self.static_map, car.x, car.y) is None:
             self.get_logger().warning('웹캠 좌표가 지도 밖이거나 지도를 아직 받지 못했습니다.',
                                       throttle_duration_sec=5.0)
@@ -358,6 +466,7 @@ class NavFollowCar(TurtleBot4Navigator):
             self.cancel_goal()
             return
         self.active_goal = True
+        self.active_mode = 'track'
         self.last_goal = goal
         if using_webcam:
             self.get_logger().info('고정 웹캠으로 발견한 RC카 쪽으로 출동합니다.', once=True)

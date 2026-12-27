@@ -1,0 +1,32 @@
+=== mini_project unit tests ===
+test_clears_quickly_in_fov_and_keeps_ttl_outside_fov (test_dummy_tracker.DummyTrackerTest.test_clears_quickly_in_fov_and_keeps_ttl_outside_fov)
+정면 시야 안에서 치워지면 0.9초 뒤 즉시 지우고, 회피로 시야 밖으로 나가면 TTL(10초) 동안 유지해야 한다. ... ok
+test_nav2_config_scales_inflation_and_inserts_dummy_layer (test_dummy_tracker.DummyTrackerTest.test_nav2_config_scales_inflation_and_inserts_dummy_layer)
+Nav2 설정의 안전 반경이 0.75배(0.45 -> 0.34m)가 되고 inflation 앞에 dummy_layer가 들어가야 한다. ... ok
+test_range_and_rc_car_overlap_filters (test_dummy_tracker.DummyTrackerTest.test_range_and_rc_car_overlap_filters)
+유효 거리(0.25~2.0m) 밖이거나 RC카 위치와 겹치는 점은 장애물에서 제외해야 한다. ... ok
+test_requires_two_hits_and_merges_jitter (test_dummy_tracker.DummyTrackerTest.test_requires_two_hits_and_merges_jitter)
+1프레임 단발 오탐은 무시하고, 2프레임 연속 관측 시 하나로 묶어 확정해야 한다. ... ok
+test_blocked_goal_finds_free_cell_and_keeps_distance (test_webcam_goal.WebcamGoalTest.test_blocked_goal_finds_free_cell_and_keeps_distance) ... ok
+test_bounds_and_rotated_map (test_webcam_goal.WebcamGoalTest.test_bounds_and_rotated_map) ... ok
+test_no_free_cell (test_webcam_goal.WebcamGoalTest.test_no_free_cell) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+=== sim unit tests ===
+test_fault_and_age (test_lost.TestLost.test_fault_and_age) ... ok
+test_reacquire (test_lost.TestLost.test_reacquire) ... ok
+test_stop (test_lost.TestLost.test_stop) ... ok
+test_straight (test_lost.TestLost.test_straight) ... ok
+test_turns (test_lost.TestLost.test_turns) ... ok
+test_wall (test_lost.TestLost.test_wall) ... ok
+test_center_depth_and_robot_rotation (tests.test_vision.VisionTest.test_center_depth_and_robot_rotation) ... ok
+test_depth_ignores_invalid_samples (tests.test_vision.VisionTest.test_depth_ignores_invalid_samples) ... ok
+test_detects_black_dummy_and_updates_avoidance_grid (tests.test_vision.VisionTest.test_detects_black_dummy_and_updates_avoidance_grid) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.053s
+
+OK
