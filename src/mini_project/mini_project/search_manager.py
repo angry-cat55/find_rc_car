@@ -4,6 +4,7 @@ import math  # 거리·각도 변환과 회전 오차를 계산한다.
 from pathlib import Path  # 설정 파일 저장 경로를 다룬다.
 import yaml  # 웨이포인트 설정 YAML을 읽고 저장한다.
 
+from mini_project.fov_recovery import RealFovExitRecovery  # 좌우 화각 경계 이탈 단발 고속 회전 복구기
 from mini_project.rc_prediction import LostPath, StaticGrid  # 팀원의 CV/CTRV 유실 예측기와 정적 격자
 
 USER_WAYPOINT_FILE = Path.home() / '.config' / 'mini_project' / 'search_waypoint.yaml'  # 재빌드 후에도 유지되는 사용자 저장 경로
@@ -85,6 +86,7 @@ class RealSearchManager:
 
     def __init__(self, waypoint_cfg, lookahead_dist=0.35, arrival_radius=0.26):
         self.lost = LostPath()  # 팀원의 CV/CTRV 유실 예측기 인스턴스
+        self.fov_recovery = RealFovExitRecovery()  # 화각 경계로 빠르게 벗어났을 때 먼저 고개를 돌리는 복구기
         self.grid = None  # SLAM OccupancyGrid에서 변환한 StaticGrid
         self.waypoint = dict(waypoint_cfg)  # 실물 탐색 웨이포인트 설정
         self.lookahead_dist = float(lookahead_dist)  # Nav2가 끊기지 않고 따라갈 예측 경로 전방 거리(m)
@@ -108,15 +110,26 @@ class RealSearchManager:
         self.arrived_waypoint = False  # 새 위치로 다시 이동할 수 있게 도착 상태를 초기화한다.
         self.scan_dir = 1  # 스캔 시작 방향 초기화
 
-    def observe_car(self, now_sec, car_xy, robot_pose_rad=None):
-        """카메라나 웹캠에 RC카가 보일 때마다 위치 이력을 기록해 다음 유실 예측을 준비한다."""
+    def observe_car(self, now_sec, car_xy, robot_pose_rad=None, using_webcam=False):
+        """카메라나 웹캠에 RC카가 보일 때마다 위치·방위각 이력을 기록해 다음 유실 대응을 준비한다."""
         self.arrived_waypoint = False  # 추적 중이므로 웨이포인트 도착 상태 해제
         self.scan_dir = 1  # 다음 스캔은 다시 정해진 방향부터 시작
+        self.fov_recovery.observe(now_sec, car_xy, robot_pose_rad, using_webcam=using_webcam)
         self.lost.frame(float(now_sec), (float(car_xy[0]), float(car_xy[1])), robot_pose_rad, self.grid, healthy=True)
 
+    def finish_quick_pan(self):
+        """단발 빠른 회전(Spin) 액션이 끝났음을 알려 곧바로 CV/CTRV 예측 단계로 넘어가게 한다."""
+        self.fov_recovery.mark_finished()
+
     def step_lost(self, now_sec, robot_pose_rad):
-        """양쪽 카메라에서 모두 놓쳤을 때 수행할 행동(HOLD / PREDICT / WAYPOINT_MOVE / WAYPOINT_SCAN / WAIT)을 고른다."""
+        """양쪽 카메라에서 놓쳤을 때 수행할 행동(QUICK_PAN / HOLD / PREDICT / WAYPOINT_MOVE / WAYPOINT_SCAN / WAIT)을 고른다."""
         rx, ry, ryaw = robot_pose_rad  # 현재 SLAM 지도 위 로봇의 (x, y, yaw_rad)
+
+        # 0. 벽 가림이 아니라 좌우 화각 가장자리로 빠르게 빠져나간 직후라면 먼저 최대 45도 빠른 회전을 1회 수행한다.
+        quick = self.fov_recovery.step_lost(now_sec, robot_pose_rad, grid=self.grid)
+        if quick is not None:
+            return quick  # ('QUICK_PAN', delta_rad, 'LEFT' or 'RIGHT')
+
         out = self.lost.frame(float(now_sec), None, robot_pose_rad, self.grid, healthy=True)  # 예측기 단계 진행
 
         # 1. 아주 짧은 깜빡임(0.6초 이하) 동안에는 급정거하지 않고 직전 상태를 잠시 유지한다.

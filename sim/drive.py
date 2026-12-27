@@ -17,6 +17,7 @@ from gz.msgs10.pose_v_pb2 import Pose_V  # 월드 내 모델들의 실시간 자
 from gz.msgs10.twist_pb2 import Twist  # 차량 속도 명령 메시지
 
 from dummy_memory import SimDummyMemory, overlay_dummies  # 전방 카메라 기반 더미 단기 기억과 격자 반영
+from fov_recovery import FovExitRecovery, wrap_angle  # 좌우 화각 경계 이탈 시 짧은 고속 회전 재포착기
 from maze import BORDER, CAM, DUMMY, DUMMY_SPOTS, LINES, grid_map, point  # 미로 치수와 초기 배치
 from pick_waypoint import CONFIG_PATH as WAYPOINT_PATH, load_waypoint, nearest_safe_xy  # 지정한 단일 탐색 웨이포인트
 from rc_prediction import LostPath  # 팀원의 유실 후 경로 예측 모듈
@@ -56,6 +57,7 @@ class Chase:
         self.base_grid = grid_map()  # 정적 벽만 들어 있는 기본 격자(안전 여유 0.75배 적용됨)
         self.waypoint = load_waypoint(self.base_grid)  # 완전 유실 시 이동해 좌우 스캔할 단일 웨이포인트
         self.scan_dir = 1  # 벽을 등진 기준 각도에서 왼쪽(+1)과 오른쪽(-1) 중 어느 쪽으로 돌지 기억한다.
+        self.fov_recovery = FovExitRecovery()  # 좌우 급기동으로 화각만 벗어났을 때 빠르게 고개를 돌리는 복구기
         self.predictor = LostPath()  # 유실 시 CV/CTRV 예측기
         self.last = -1.  # 마지막으로 처리한 영상 시각
         self.updated = 0.  # 마지막 정상 제어 갱신 시각
@@ -165,6 +167,7 @@ class Chase:
                 return
         if time.monotonic()-self.updated > 1.:
             self.predictor.reset()  # 영상 중단을 유실 예측으로 오인하지 않는다.
+            self.fov_recovery.reset()  # 오래된 화각 이탈 이력도 함께 비운다.
             self.dummy_memory.reset()  # 오래된 더미 기억도 함께 초기화한다.
             self.active_dummies = []
             self.status, self.route = 'Waiting for cameras', []
@@ -173,11 +176,29 @@ class Chase:
     def plan(self, t, xy, bot, source):
         """현재 살아 있는 더미를 임시 장애물로 반영한 격자 위에서 우회 경로를 계획한다."""
         grid = overlay_dummies(self.base_grid, self.active_dummies)  # 확정된 더미만 임시 반영한 격자
+        if xy is not None:  # 전방 또는 고정 카메라에 RC카가 보이면 방위각·각속도 이력을 갱신한다.
+            self.fov_recovery.observe(t, xy, bot, source=source)
         out = self.predictor.frame(t, xy, bot, grid, healthy=True)
         self.status = source + '  ' + out.state
-        if self.active_dummies:  # 회피 중인 더미 개수를 상태 표시줄에 함께 보여준다.
-            self.status += f'  DUMMY:{len(self.active_dummies)}'
+        dummy_tag = f'  DUMMY:{len(self.active_dummies)}' if self.active_dummies else ''
+        if dummy_tag:  # 회피 중인 더미 개수를 상태 표시줄에 함께 보여준다.
+            self.status += dummy_tag
         self.route = []
+
+        # 고속 회전 등으로 방금 RC카를 다시 포착한 첫 확인 프레임(confirm_detection)에서도 시선을 계속 맞춘다.
+        if xy is not None and out.state == 'HOLD' and out.reason == 'confirm_detection':
+            aim_err = wrap_angle(math.atan2(xy[1] - bot[1], xy[0] - bot[0]) - bot[2])
+            self.status = f'{source}  REACQUIRE{dummy_tag}'
+            return 0., max(-1.55, min(1.55, 3.6 * aim_err))
+
+        # 양쪽 카메라에서 놓쳤을 때 좌우 화각 경계로 빠르게 빠져나간 경우라면 먼저 짧은 고속 회전을 수행한다.
+        if xy is None:
+            quick = self.fov_recovery.step_lost(t, bot, grid=self.base_grid)
+            if quick is not None:
+                turn_cmd, side = quick
+                self.status = f'QUICK_PAN  {side}{dummy_tag}'
+                return 0., turn_cmd
+
         if out.state == 'TRACKING':
             goal = xy  # 두 카메라 중 전방을 우선한다.
             self.scan_dir = 1  # 다음에 유실될 때는 다시 왼쪽부터 좌우 스캔을 시작한다.

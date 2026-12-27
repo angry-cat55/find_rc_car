@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import unittest
 import numpy as np
 from dummy_memory import SimDummyMemory, overlay_dummies
+from fov_recovery import FovExitRecovery
 from maze import grid_map
 from vision import Vision, project, depth_median
 
@@ -43,6 +44,26 @@ class VisionTest(unittest.TestCase):
         base = grid_map()
         blocked_grid = overlay_dummies(base, active)  # 확정된 더미를 임시 격자에 반영
         self.assertFalse(blocked_grid.safe(active[0]))  # 더미 위치는 이제 안전하지 않은 칸이어야 한다.
+
+    def test_fov_exit_quick_pan_vs_central_loss(self):
+        # 좌우로 빠르게 가로질러 화각을 벗어난 경우에만 짧은 고속 회전을 내고 45도 도달 후 종료해야 한다.
+        rec = FovExitRecovery()
+        bot = (1.0, 1.0, 0.0)
+        for idx, y_off in enumerate((0.0, -0.20, -0.45)):  # 오른쪽(-Y)으로 빠르게 횡이탈
+            rec.observe(1.0 + idx * 0.15, (2.0, 1.0 + y_off), bot, source='front')
+        out = rec.step_lost(1.40, bot)
+        self.assertIsNotNone(out)
+        turn_cmd, side = out
+        self.assertEqual(side, 'RIGHT')
+        self.assertLess(turn_cmd, -0.5)  # 오른쪽(음수 각속도)으로 빠르게 고개를 돌려야 한다.
+        # 최대 허용 시간(1.1초)이 지나도 못 찾으면 None을 돌려주어 CV/CTRV 예측으로 넘겨야 한다.
+        self.assertIsNone(rec.step_lost(2.65, bot))
+
+        # 정면 중앙에서 사라진 경우에는 QUICK_PAN을 발동하지 않아야 한다.
+        rec_center = FovExitRecovery()
+        for idx in range(3):
+            rec_center.observe(1.0 + idx * 0.15, (1.8 + idx * 0.1, 1.0), bot, source='front')
+        self.assertIsNone(rec_center.step_lost(1.40, bot))
 
 
 if __name__ == '__main__':
