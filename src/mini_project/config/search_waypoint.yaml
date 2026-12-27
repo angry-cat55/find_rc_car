@@ -1,8 +1,6 @@
-# 교육장 실물 SLAM 지도(map 좌표계) 전용 완전 유실 탐색 웨이포인트 설정이다.
-# 지침에 따라 가제보 스케치 추정 좌표(sim/search_waypoint.yaml)와 실물 좌표를 분리한다.
-# configured가 false이면 교육장에서 launch 실행 시 SLAM 지도 클릭 창이 자동으로 열려 실측 좌표를 저장한다.
-configured: false
-x: 0.0
-y: 0.0
-yaw_deg: 180.0
-sweep_deg: 15.0
+# 교육장 SLAM 지도(map 좌표계)에서 직접 지정한 탐색 위치다. 단위는 미터와 도다.
+configured: true
+x: -0.068
+y: 3.516
+yaw_deg: -143.3
+sweep_deg: 75.0

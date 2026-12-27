@@ -1,0 +1,4 @@
+[INFO] [1798359060.634423521] [robot6.object_depth]: 모델: /home/hv-06/cobot3/install/mini_project/share/mini_project/models/best.pt
+[INFO] [1798359060.634759848] [robot6.object_depth]: 컬러 영상: oakd/rgb/image_raw/compressed
+[INFO] [1798359060.635043153] [robot6.object_depth]: 거리 영상: oakd/stereo/image_raw/compressedDepth
+[INFO] [1798359108.463286594] [robot6.object_depth]: YOLO 실행 장치: cuda:0

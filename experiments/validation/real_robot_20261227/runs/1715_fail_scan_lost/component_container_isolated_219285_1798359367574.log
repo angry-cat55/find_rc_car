@@ -1,0 +1,548 @@
+[INFO] [1798359374.331837107] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[INFO] [1798359374.347231471] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798359374.347271438] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798359374.397483176] [robot6.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.403246766] [robot6.controller_server]: Creating controller server
+[INFO] [1798359374.455678674] [robot6.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.456359015] [robot6.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1798359374.471896771] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [1798359374.474064975] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798359374.474102258] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798359374.517386081] [robot6.smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.518871899] [robot6.smoother_server]: Creating smoother server
+[INFO] [1798359374.525675704] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[INFO] [1798359374.526527965] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798359374.526539094] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798359374.553943909] [robot6.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.555231047] [robot6.planner_server]: Creating
+[INFO] [1798359374.690334093] [robot6.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.691568456] [robot6.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1798359374.713164017] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[INFO] [1798359374.716524399] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798359374.716582506] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798359374.854178389] [robot6.route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359374.857871838] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[INFO] [1798359374.860260410] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359374.860299314] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359375.031471924] [robot6.behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.038977090] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359375.039025035] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359375.169672085] [robot6.waypoint_behavior_server]: 
+	waypoint_behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.175664720] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[INFO] [1798359375.177167905] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798359375.177196695] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798359375.358833103] [robot6.velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.362488673] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[INFO] [1798359375.368175245] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798359375.368198218] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798359375.601612953] [robot6.collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.604853594] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[INFO] [1798359375.608879157] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798359375.608905019] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798359375.773525198] [robot6.bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.777094312] [robot6.bt_navigator]: Creating
+[INFO] [1798359375.780016789] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[INFO] [1798359375.782167624] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798359375.782214945] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798359375.965683873] [robot6.waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359375.967572169] [robot6.waypoint_follower]: Creating
+[INFO] [1798359375.983758271] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[INFO] [1798359375.986493754] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798359375.986527696] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798359376.213084948] [robot6.docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359376.213248398] [robot6.docking_server]: Creating docking_server
+[INFO] [1798359376.221116483] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798359376.221878243] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359376.221898473] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359376.399699975] [robot6.lifecycle_manager_navigation]: Creating
+[INFO] [1798359376.426824547] [robot6.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798359376.872450045] [robot6.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798359376.872500932] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1798359376.872813215] [robot6.controller_server]: Configuring controller interface
+[INFO] [1798359376.872842529] [robot6.controller_server]: getting progress checker plugins..
+[INFO] [1798359376.873194500] [robot6.controller_server]: getting goal checker plugins..
+[INFO] [1798359376.877307578] [robot6.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1798359376.877385805] [robot6.local_costmap.local_costmap]: Configuring
+[INFO] [1798359376.988274627] [robot6.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1798359376.997190841] [robot6.local_costmap.local_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798359377.016229287] [robot6.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1798359377.016267527] [robot6.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1798359377.017468843] [robot6.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1798359377.070150629] [robot6.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1798359377.070182618] [robot6.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1798359377.078135171] [robot6.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798359377.078164851] [robot6.local_costmap.local_costmap]: Using plugin "dummy_layer"
+[INFO] [1798359377.089454493] [robot6.local_costmap.local_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798359377.142751620] [robot6.local_costmap.local_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798359377.520358786] [robot6.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1798359377.520711408] [robot6.controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1798359377.521199758] [robot6.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1798359377.522044503] [robot6.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1798359377.523817079] [robot6.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1798359377.524668671] [robot6.controller_server]: Setting transform_tolerance to 0.100000
+[INFO] [1798359377.594757375] [robot6.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1798359377.595416589] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.595564354] [robot6.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1798359377.610289753] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.610516382] [robot6.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1798359377.610691534] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.610792690] [robot6.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1798359377.611067220] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.611155421] [robot6.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1798359377.616848220] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.616992399] [robot6.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1798359377.617191359] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.617280893] [robot6.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1798359377.617466370] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359377.617475127] [robot6.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1798359377.711204216] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1798359377.711382443] [robot6.smoother_server]: Configuring smoother server
+[INFO] [1798359377.783169541] [robot6.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1798359377.784182465] [robot6.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1798359377.835990148] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1798359377.836143702] [robot6.planner_server]: Configuring
+[INFO] [1798359377.836178468] [robot6.global_costmap.global_costmap]: Configuring
+[INFO] [1798359377.995677748] [robot6.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1798359378.000083970] [robot6.global_costmap.global_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798359378.007379439] [robot6.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1798359378.007474467] [robot6.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1798359378.012152496] [robot6.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1798359378.046845273] [robot6.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1798359378.046886685] [robot6.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1798359378.048021686] [robot6.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798359378.048036828] [robot6.global_costmap.global_costmap]: Using plugin "dummy_layer"
+[INFO] [1798359378.053330121] [robot6.global_costmap.global_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798359378.096495488] [robot6.global_costmap.global_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798359378.543522752] [robot6.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1798359378.543618334] [robot6.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1798359378.546355113] [robot6.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1798359378.731827850] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1798359378.732309711] [robot6.route_server]: Configuring
+[INFO] [1798359379.109297632] [robot6.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1798359379.109358060] [robot6.route_server]: Configuring geojson graph file loader
+[INFO] [1798359379.109418355] [robot6.route_server]: No graph file provided to load yet.
+[INFO] [1798359379.121511997] [robot6.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1798359379.121543465] [robot6.route_server]: Configuring distance scorer.
+[INFO] [1798359379.121966069] [robot6.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[INFO] [1798359379.121978656] [robot6.route_server]: Configuring adjust edges scorer.
+[INFO] [1798359379.148773986] [robot6.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1798359379.148815477] [robot6.route_server]: Configuring Adjust speed limit operation.
+[INFO] [1798359379.156281680] [robot6.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1798359379.156319169] [robot6.route_server]: Configuring Rerouting service operation.
+[INFO] [1798359379.183604711] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1798359379.183954094] [robot6.behavior_server]: Configuring
+[INFO] [1798359379.228613405] [robot6.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1798359379.232208387] [robot6.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1798359379.235707785] [robot6.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1798359379.238691862] [robot6.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1798359379.241832597] [robot6.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1798359379.289634862] [robot6.behavior_server]: Configuring spin
+[INFO] [1798359379.362522471] [robot6.behavior_server]: Configuring backup
+[INFO] [1798359379.504583424] [robot6.behavior_server]: Configuring drive_on_heading
+[INFO] [1798359379.607013069] [robot6.behavior_server]: Configuring assisted_teleop
+[INFO] [1798359379.746450631] [robot6.behavior_server]: Configuring wait
+[INFO] [1798359379.816812921] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_behavior_server[0m[0m
+[INFO] [1798359379.817255784] [robot6.waypoint_behavior_server]: Configuring
+[INFO] [1798359379.859529978] [robot6.waypoint_behavior_server]: Creating behavior plugin waypoint_spin of type nav2_behaviors::Spin
+[INFO] [1798359379.930469208] [robot6.waypoint_behavior_server]: Configuring waypoint_spin
+[INFO] [1798359380.094609002] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1798359380.094834567] [robot6.velocity_smoother]: Configuring velocity smoother
+[INFO] [1798359380.142265869] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1798359380.142430728] [robot6.collision_monitor]: Configuring
+[INFO] [1798359380.192492321] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1798359380.210663368] [collision_monitor]: [dummy_cloud]: Creating PointCloud
+[INFO] [1798359380.240683172] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1798359380.241352898] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1798359380.259800381] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1798359380.471232657] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1798359380.471761470] [robot6.bt_navigator]: Configuring
+[INFO] [1798359380.579212615] [robot6.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1798359381.034213744] [robot6.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1798359381.388656606] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1798359381.389154905] [robot6.waypoint_follower]: Configuring
+[INFO] [1798359381.685431180] [robot6.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1798359381.686634918] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1798359381.686982372] [robot6.docking_server]: Configuring docking_server
+[INFO] [1798359381.687021304] [robot6.docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1798359382.001260133] [robot6.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1798359382.089515186] [robot6.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1798359382.089629334] [robot6.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1798359382.099395533] [robot6.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1798359382.099893980] [robot6.controller_server]: Activating
+[INFO] [1798359382.100007449] [robot6.local_costmap.local_costmap]: Activating
+[INFO] [1798359382.100037738] [robot6.local_costmap.local_costmap]: Checking transform
+[INFO] [1798359382.100137819] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359382.600242826] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359383.100282384] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359383.600347476] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359384.100216977] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359384.600285558] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359385.100164177] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359385.600225056] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359386.100313504] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359386.600314394] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359387.100329413] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359387.600345549] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359388.100288484] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359388.600366752] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359389.100396695] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359389.600313864] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359390.100348928] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359390.600283067] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359391.100300989] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359391.600237245] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359392.100260809] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359392.600209067] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359393.100314930] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359393.600296305] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359394.100215686] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359394.600256214] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359395.100331912] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359395.600255020] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359396.100259604] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359396.600196903] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359397.100210082] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359397.600326611] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359398.100299566] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359398.600200825] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359399.100194342] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359399.600199078] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359400.100318285] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359400.600221849] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359401.100282817] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359401.600187742] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359402.100173128] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359402.600207418] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359403.100285730] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359403.600238409] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359403.751753258] [robot6.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 145 X 271 at 0.050000 m/pix
+[INFO] [1798359403.751754027] [robot6.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 145 X 271 at 0.050000 m/pix
+[INFO] [1798359404.100556796] [robot6.local_costmap.local_costmap]: start
+[INFO] [1798359404.312430186] [robot6.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1798359404.477010480] [robot6.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1798359404.477092326] [robot6.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1798359404.477953065] [robot6.smoother_server]: Activating
+[INFO] [1798359404.478037105] [robot6.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1798359404.657544372] [robot6.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1798359404.657650609] [robot6.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1798359404.658802279] [robot6.planner_server]: Activating
+[INFO] [1798359404.658912013] [robot6.global_costmap.global_costmap]: Activating
+[INFO] [1798359404.658937842] [robot6.global_costmap.global_costmap]: Checking transform
+[INFO] [1798359404.659021014] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1798359403.590595 but the earliest data is at time 1798359403.640018, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798359405.159117563] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1798359403.638706 but the earliest data is at time 1798359403.640018, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798359405.203198788] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359403.672 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359405.659254591] [robot6.global_costmap.global_costmap]: start
+[INFO] [1798359406.695899144] [robot6.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1798359406.718100854] [robot6.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1798359406.849677203] [robot6.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1798359406.849742825] [robot6.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[INFO] [1798359406.850353994] [robot6.route_server]: Activating
+[INFO] [1798359406.850640009] [robot6.route_server]: Creating bond (route_server) to lifecycle manager.
+[INFO] [1798359406.999183619] [robot6.lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1798359406.999257589] [robot6.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1798359406.999982419] [robot6.behavior_server]: Activating
+[INFO] [1798359407.000039178] [robot6.behavior_server]: Activating spin
+[INFO] [1798359407.000089107] [robot6.behavior_server]: Activating backup
+[INFO] [1798359407.000166777] [robot6.behavior_server]: Activating drive_on_heading
+[INFO] [1798359407.000194845] [robot6.behavior_server]: Activating assisted_teleop
+[INFO] [1798359407.000221310] [robot6.behavior_server]: Activating wait
+[INFO] [1798359407.000254045] [robot6.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1798359407.218475953] [robot6.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1798359407.218528290] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_behavior_server[0m[0m
+[INFO] [1798359407.218998149] [robot6.waypoint_behavior_server]: Activating
+[INFO] [1798359407.219022630] [robot6.waypoint_behavior_server]: Activating waypoint_spin
+[INFO] [1798359407.219032234] [robot6.waypoint_behavior_server]: Creating bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798359407.432979456] [robot6.lifecycle_manager_navigation]: Server waypoint_behavior_server connected with bond.
+[INFO] [1798359407.433023478] [robot6.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1798359407.433450949] [robot6.velocity_smoother]: Activating
+[INFO] [1798359407.433501961] [robot6.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798359407.571300349] [robot6.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1798359407.571335138] [robot6.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[INFO] [1798359407.571728739] [robot6.collision_monitor]: Activating
+[INFO] [1798359407.571795489] [robot6.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1798359407.740620072] [robot6.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1798359407.740684671] [robot6.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1798359407.741332562] [robot6.bt_navigator]: Activating
+[INFO] [1798359409.182869584] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359407.294 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359409.295317985] [robot6.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1798359409.447782578] [robot6.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1798359409.447869789] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1798359409.448886148] [robot6.waypoint_follower]: Activating
+[INFO] [1798359409.448988187] [robot6.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798359409.610531084] [robot6.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1798359409.610606548] [robot6.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[INFO] [1798359409.611758209] [robot6.docking_server]: Activating docking_server
+[INFO] [1798359409.765237906] [robot6.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[INFO] [1798359409.915645327] [robot6.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[INFO] [1798359409.915722498] [robot6.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798359409.915786325] [robot6.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798359414.062951364] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359411.188 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359416.934569990] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359414.162 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359419.793979988] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359415.843 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359422.681566727] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359421.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359425.185382506] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359423.999 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359427.888814406] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359426.456 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359430.566043791] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359429.169 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359433.368621500] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359431.761 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359436.107439789] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359434.869 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359438.860238206] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359437.852 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359442.477889613] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359441.992 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359445.141001553] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359444.584 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARN] [1798359456.032208741] [robot6.bt_navigator.rclcpp]: failed to send response to /robot6/bt_navigator/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400
+[INFO] [1798359456.227430123] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359455.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359456.963459925] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359457.963007744] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359458.835019474] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359458.427 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359458.963063538] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359459.963613162] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359460.963786841] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359461.398059582] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359461.027 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359461.962528778] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359462.962514417] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359463.900362903] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359463.527 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359463.962703835] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359464.963136915] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.480167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359465.963907418] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359455.880163, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359466.435396345] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359466.027 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359466.963457918] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359456.888757, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359467.962938786] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359457.834167, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359468.964042394] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359458.633209, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359469.032609484] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359468.327 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359469.963580472] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359459.577286, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359470.963256246] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359460.681141, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359471.535682481] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359470.827 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359471.963880608] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359461.481144, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359472.962889657] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359462.825518, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359473.963555064] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359463.881333, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359474.035928424] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359473.627 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359474.962521317] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359464.873215, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359475.963940801] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359465.881149, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359476.596918778] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359476.227 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359476.963563149] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359466.921367, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359477.963826002] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359467.881744, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359478.963061262] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359468.841333, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359479.235051162] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359478.827 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359479.964266778] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359469.881153, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359480.962858732] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359470.937236, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359481.735516197] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359481.327 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359481.962798050] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359471.929312, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359482.963240661] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359472.873231, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359483.963546481] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359473.881179, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359484.297776862] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359483.927 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359484.963914159] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359474.889074, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359485.963818548] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359475.929251, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359486.835317747] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359486.427 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359486.963391295] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359476.874135, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359487.963030112] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359477.929136, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359488.962815345] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359478.889379, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359489.364889674] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798359489.365044890] [robot6.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1798359489.365174038] [robot6.controller_server]: Deactivating
+[INFO] [1798359489.365254587] [robot6.local_costmap.local_costmap]: Deactivating
+[INFO] [1798359489.397041159] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359489.027 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359489.500962882] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798359489.511299637] [robot6.controller_server]: Cleaning up
+[INFO] [1798359489.511842647] [robot6.local_costmap.local_costmap]: Cleaning up
+[INFO] [1798359489.515926259] [robot6.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[ERROR] [1798359489.515962458] [robot6.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1798359489.516008716] [robot6.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1798359489.516017361] [robot6.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1798359489.516023914] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[INFO] [1798359489.516446837] [robot6.docking_server]: Deactivating docking_server
+[WARN] [1798359489.533655809] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.692111 seconds. Ignoring the source.
+[WARN] [1798359489.533685955] [robot6.collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[WARN] [1798359489.583713458] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.742181 seconds. Ignoring the source.
+[WARN] [1798359489.633852665] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.792319 seconds. Ignoring the source.
+[WARN] [1798359489.683660475] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.842129 seconds. Ignoring the source.
+[WARN] [1798359489.733637969] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.892106 seconds. Ignoring the source.
+[WARN] [1798359489.783737494] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.942205 seconds. Ignoring the source.
+[INFO] [1798359489.811311766] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[WARN] [1798359489.833656185] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 44.992124 seconds. Ignoring the source.
+[WARN] [1798359489.883758502] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.042226 seconds. Ignoring the source.
+[WARN] [1798359489.933659793] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.092128 seconds. Ignoring the source.
+[ERROR] [1798359489.962734089] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359479.481153, when looking up transform from frame [base_link] to frame [map]
+
+[WARN] [1798359489.985596104] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.144064 seconds. Ignoring the source.
+[INFO] [1798359489.997322443] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1798359489.997993689] [robot6.waypoint_follower]: Deactivating
+[INFO] [1798359489.998051302] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[WARN] [1798359490.033723992] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.192192 seconds. Ignoring the source.
+[WARN] [1798359490.083744782] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.242211 seconds. Ignoring the source.
+[WARN] [1798359490.133754434] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.292219 seconds. Ignoring the source.
+[WARN] [1798359490.191027603] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.349494 seconds. Ignoring the source.
+[INFO] [1798359490.213721479] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1798359490.214708416] [robot6.bt_navigator]: Deactivating
+[INFO] [1798359490.214774417] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[WARN] [1798359490.233727522] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.392194 seconds. Ignoring the source.
+[WARN] [1798359490.285026949] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.443492 seconds. Ignoring the source.
+[WARN] [1798359490.334094313] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.492559 seconds. Ignoring the source.
+[WARN] [1798359490.383836536] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.542304 seconds. Ignoring the source.
+[WARN] [1798359490.434007153] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 45.592472 seconds. Ignoring the source.
+[INFO] [1798359490.441521574] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[INFO] [1798359490.458771997] [robot6.collision_monitor]: Deactivating
+[INFO] [1798359490.458890050] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798359490.552319254] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798359490.552356371] [robot6.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1798359490.552382863] [robot6.smoother_server]: Deactivating
+[INFO] [1798359490.552399347] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798359490.563169886] [robot6.smoother_server]: Cleaning up
+[INFO] [1798359490.633513670] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[INFO] [1798359490.634172791] [robot6.velocity_smoother]: Deactivating
+[INFO] [1798359490.634238213] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798359490.719183449] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798359490.719213505] [robot6.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1798359490.719228056] [robot6.planner_server]: Deactivating
+[INFO] [1798359490.719247849] [robot6.global_costmap.global_costmap]: Deactivating
+[INFO] [1798359490.822539491] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_behavior_server[0m[0m
+[INFO] [1798359490.823474783] [robot6.waypoint_behavior_server]: Deactivating
+[INFO] [1798359490.823543885] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[ERROR] [1798359490.964184121] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359445.718223 but the earliest data is at time 1798359479.529135, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359490.994528425] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[INFO] [1798359490.995205691] [robot6.behavior_server]: Deactivating
+[INFO] [1798359490.995249076] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798359491.172265521] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating route_server[0m[0m
+[INFO] [1798359491.173001210] [robot6.route_server]: Deactivating
+[INFO] [1798359491.173092707] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798359491.306560462] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[WARN] [1798359491.307151227] [rcl_lifecycle]: No transition matching 4 found for current state deactivating
+[WARN] [1798359491.307184482] [rcl_lifecycle]: No transition matching 4 found for current state deactivating
+[ERROR] [1798359491.307194386] [robot6.planner_server]: Unable to start transition 4 from current state deactivating: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798359491.307848070] [robot6.lifecycle_manager_navigation]: Failed to change state for node: planner_server
+[INFO] [1798359491.307931941] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[WARN] [1798359491.308528426] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798359491.308568400] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798359491.308583435] [robot6.smoother_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798359491.309537658] [robot6.lifecycle_manager_navigation]: Failed to change state for node: smoother_server
+[INFO] [1798359491.309601976] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[WARN] [1798359491.309907950] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798359491.309936105] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798359491.309945422] [robot6.controller_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798359491.310205310] [robot6.lifecycle_manager_navigation]: Failed to change state for node: controller_server
+[INFO] [1798359491.310243921] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up docking_server[0m[0m
+[INFO] [1798359491.310674281] [robot6.docking_server]: Cleaning up docking_server
+[INFO] [1798359491.620841706] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[INFO] [1798359491.621202481] [robot6.waypoint_follower]: Cleaning up
+[INFO] [1798359491.659774301] [robot6.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1798359491.659816759] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798359491.670404451] [robot6.planner_server]: Cleaning up
+[INFO] [1798359492.017225387] [robot6.global_costmap.global_costmap]: Cleaning up
+[INFO] [1798359492.080861495] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[INFO] [1798359492.081002265] [robot6.bt_navigator]: Cleaning up
+[INFO] [1798359492.197429906] [robot6.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1798359492.197676675] [robot6.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1798359493.096039459] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798359493.096089341] [robot6.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[INFO] [1798359493.096109426] [robot6.route_server]: Cleaning up
+[INFO] [1798359493.552524509] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798359493.552578921] [robot6.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[INFO] [1798359493.552603207] [robot6.behavior_server]: Cleaning up
+[INFO] [1798359493.598210794] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798359493.598246850] [robot6.waypoint_behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_behavior_server)
+[INFO] [1798359493.598269253] [robot6.waypoint_behavior_server]: Cleaning up
+[INFO] [1798359493.628195009] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798359493.628231045] [robot6.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[INFO] [1798359493.628248038] [robot6.velocity_smoother]: Cleaning up
+[INFO] [1798359493.628263955] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798359493.628270452] [robot6.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1798359493.628282959] [robot6.collision_monitor]: Cleaning up
+[INFO] [1798359493.628296476] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[INFO] [1798359493.628304297] [collision_monitor]: [scan]: Destroying Scan
+[INFO] [1798359493.628332097] [collision_monitor]: [dummy_cloud]: Destroying PointCloud
+[INFO] [1798359493.676268091] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798359493.676298270] [robot6.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1798359493.676306172] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1798359493.676311317] [robot6.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[INFO] [1798359493.676317778] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798359493.676322777] [robot6.docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[INFO] [1798359493.676328408] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[INFO] [1798359493.676335063] [robot6.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [1798359494.316004147] [robot6.bt_navigator]: Completed Cleaning up
+[INFO] [1798359494.316737078] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up collision_monitor[0m[0m
+[WARN] [1798359494.373698582] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798359494.373724697] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798359494.373731153] [robot6.collision_monitor]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798359494.374352857] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[WARN] [1798359494.420997699] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798359494.421020097] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798359494.421026170] [robot6.velocity_smoother]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798359494.421747110] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_behavior_server[0m[0m
+[WARN] [1798359494.527083947] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798359494.527105287] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798359494.527110432] [robot6.waypoint_behavior_server]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798359494.527909917] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[WARN] [1798359494.890997424] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798359494.891027687] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798359494.891033120] [robot6.behavior_server]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355

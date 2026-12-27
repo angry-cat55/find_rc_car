@@ -37,7 +37,8 @@ def find_objects(model, image):
             # 네모의 왼쪽 위(x1, y1)와 오른쪽 아래(x2, y2)
             'box': tuple(map(int, box.xyxy[0].tolist())),
         })
-    return objects
+    # RC카만 신뢰도 75% 이상일 때 표시하고 추적한다.
+    return [o for o in objects if o['name'] != 'rc_car' or o['confidence'] >= 0.75]
 
 
 def draw_objects(image, objects):

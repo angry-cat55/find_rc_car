@@ -1,0 +1,27 @@
+{
+  "splits": {
+    "train": {
+      "images": 450,
+      "dummy_boxes": 221,
+      "rc_car_boxes": 275
+    },
+    "val": {
+      "images": 133,
+      "dummy_boxes": 90,
+      "rc_car_boxes": 33
+    },
+    "test": {
+      "images": 62,
+      "dummy_boxes": 36,
+      "rc_car_boxes": 17
+    }
+  },
+  "warnings": [
+    "val has only 33 RC-car boxes; uncertainty is high.",
+    "test has only 17 RC-car boxes; uncertainty is high.",
+    "No capture-group manifest; independence not verified.",
+    "298 cross-split near-duplicate candidate pairs; inspect CSV before relying on metrics."
+  ],
+  "exact_cross_split": [],
+  "near_pair_count": 298
+}

@@ -1,0 +1,72 @@
+[INFO] [1798359350.252617534] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libmap_server_core.so
+[INFO] [1798359350.267232857] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[INFO] [1798359350.267254485] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[INFO] [1798359350.267258196] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1798359350.267260529] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1798359350.287447628] [robot6.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359350.287499171] [robot6.map_server]: Creating
+[INFO] [1798359350.289565046] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libamcl_core.so
+[INFO] [1798359350.292848300] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[INFO] [1798359350.292872910] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[INFO] [1798359350.325984784] [robot6.amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359350.326369143] [robot6.amcl]: Creating
+[INFO] [1798359350.331195281] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798359350.331821485] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359350.331830935] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359350.374865897] [robot6.lifecycle_manager_localization]: Creating
+[INFO] [1798359350.383679630] [robot6.lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798359350.412713116] [robot6.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798359350.412824972] [robot6.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1798359350.413249924] [robot6.map_server]: Configuring
+[INFO] [1798359350.413325916] [map_io]: Loading yaml file: /home/hv-06/rokey_ws/maps/first_map.yaml
+[INFO] [1798359350.413717831] [map_io]: resolution: 0.05
+[INFO] [1798359350.413739985] [map_io]: origin[0]: -5.729
+[INFO] [1798359350.413742669] [map_io]: origin[1]: -2.566
+[INFO] [1798359350.413745843] [map_io]: origin[2]: 0
+[INFO] [1798359350.413748493] [map_io]: free_thresh: 0.196
+[INFO] [1798359350.413750944] [map_io]: occupied_thresh: 0.65
+[INFO] [1798359350.413754461] [map_io]: mode: trinary
+[INFO] [1798359350.413757473] [map_io]: negate: 0
+[INFO] [1798359350.413908873] [map_io]: Loading image_file: /home/hv-06/rokey_ws/maps/first_map.pgm
+[INFO] [1798359350.414641372] [map_io]: Read map /home/hv-06/rokey_ws/maps/first_map.pgm: 145 X 271 map @ 0.05 m/cell
+[INFO] [1798359350.436954815] [robot6.lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[INFO] [1798359350.437131327] [robot6.amcl]: Configuring
+[INFO] [1798359350.437207648] [robot6.amcl]: initTransforms
+[INFO] [1798359350.469602948] [robot6.amcl]: initPubSub
+[INFO] [1798359350.485447515] [robot6.amcl]: Subscribed to map topic.
+[INFO] [1798359350.500277973] [robot6.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1798359350.500510500] [robot6.map_server]: Activating
+[INFO] [1798359350.500747662] [robot6.map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1798359350.500922383] [robot6.amcl]: Received a 145 X 271 map @ 0.050 m/pix
+[INFO] [1798359350.619534510] [robot6.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1798359350.619745520] [robot6.lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[INFO] [1798359350.620374804] [robot6.amcl]: Activating
+[INFO] [1798359350.620495210] [robot6.amcl]: Creating bond (amcl) to lifecycle manager.
+[INFO] [1798359350.728497322] [robot6.lifecycle_manager_localization]: Server amcl connected with bond.
+[INFO] [1798359350.728534726] [robot6.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798359350.728548838] [robot6.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798359365.319677221] [robot6.amcl]: initialPoseReceived
+[INFO] [1798359365.319883962] [robot6.amcl]: Setting pose (1798359365.319884): 0.000 0.000 3.142
+[INFO] [1798359365.761962447] [robot6.amcl]: createLaserObject
+[INFO] [1798359376.081669641] [robot6.amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1798359374.538 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359401.680110511] [robot6.amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1798359398.623 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359446.364587254] [robot6.amcl]: Message Filter dropping message: frame 'rplidar_link' at time 1798359444.842 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359489.364997938] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798359489.365147298] [robot6.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1798359489.365248262] [robot6.map_server]: Deactivating
+[INFO] [1798359489.365284139] [robot6.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798359489.375665693] [robot6.map_server]: Cleaning up
+[INFO] [1798359489.375695708] [robot6.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798359489.375702180] [robot6.amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[INFO] [1798359489.375715344] [robot6.amcl]: Deactivating
+[INFO] [1798359489.375726865] [robot6.amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1798359489.385947502] [robot6.amcl]: Cleaning up
+[INFO] [1798359489.403651241] [robot6.amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1798359489.403681565] [robot6.lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[INFO] [1798359489.403697813] [robot6.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m

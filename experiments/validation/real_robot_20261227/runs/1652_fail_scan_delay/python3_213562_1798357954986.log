@@ -1,0 +1,10 @@
+[INFO] [1798357955.106645942] [robot6.prepare_robot]: map_server 준비를 기다리는 중입니다.
+[INFO] [1798357956.911654404] [robot6.prepare_robot]: 맵과 AMCL이 활성화됐습니다.
+[INFO] [1798357956.914148821] [robot6.prepare_robot]: 로봇의 도킹 상태를 기다리는 중입니다.
+[INFO] [1798357958.349040780] [robot6.prepare_robot]: 도킹을 확인했습니다. 언도킹합니다.
+[INFO] [1798357958.349526134] [robot6.prepare_robot]: Undocking...
+[INFO] [1798357963.988421672] [robot6.prepare_robot]: Undock succeeded
+[INFO] [1798357965.019233810] [robot6.prepare_robot]: 언도킹 위치를 맵에 설정합니다. x=0.0, y=0.0, 각도=180.0도
+[INFO] [1798357965.019894131] [robot6.prepare_robot]: Publishing Initial Pose
+[INFO] [1798357965.020520254] [robot6.prepare_robot]: TF map <- base_link 기다리는 중입니다.
+[INFO] [1798357966.334469130] [robot6.prepare_robot]: 위치 추정이 준비됐습니다. Nav2와 RC카 탐지를 시작합니다.

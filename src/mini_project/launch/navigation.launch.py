@@ -5,34 +5,51 @@ from pathlib import Path  # 홈 폴더에서 맵 파일 위치를 찾는다.
 from ament_index_python.packages import get_package_share_path  # 설치된 ROS 패키지 위치를 찾는다.
 from launch import LaunchDescription  # 실행할 목록을 만든다.
 from launch.actions import (
-    DeclareLaunchArgument, EmitEvent, GroupAction, IncludeLaunchDescription, RegisterEventHandler,
+    DeclareLaunchArgument, EmitEvent, GroupAction, OpaqueFunction, RegisterEventHandler,
     TimerAction,
 )
 from launch.conditions import IfCondition, UnlessCondition  # 옵션에 따라 실행할 대상을 고른다.
 from launch.event_handlers import OnExecutionComplete, OnProcessExit  # 준비가 끝난 다음 단계로 간다.
 from launch.events import Shutdown  # 준비가 실패하면 실행을 마무리한다.
-from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution  # 실행 옵션과 경로를 읽는다.
+import tempfile  # 터틀봇 기본 RViz 설정을 보존하고 복사본만 수정한다.
+import yaml  # RViz 화면에 더미 상자 표시를 추가한다.
+from launch.substitutions import AllSubstitution, LaunchConfiguration, NotSubstitution, PathJoinSubstitution
 from launch_ros.actions import Node, PushRosNamespace, SetParameter, SetRemap
 from launch_ros.descriptions import ComposableNode  # Nav2가 제공하는 기존 노드들을 불러온다.
 from launch_ros.parameter_descriptions import ParameterFile, ParameterValue  # YAML 설정과 옵션을 읽는다.
 from nav2_common.launch import RewrittenYaml  # YAML 설정을 로봇 이름 아래에 둔다.
 
 from mini_project.component_loader import ConfirmComponents
-from mini_project.nav2_config import build_nav2_config_file  # Inflation 0.75배 축소와 더미 레이어를 합친다.
+from mini_project.nav2_config import build_nav2_config_file  # 로컬 지도와 더미 레이어 설정을 합친다.
+
+
+def dummy_rviz_config():
+    """기존 지도와 웨이포인트를 유지하고 더미 표시를 추가한다."""
+    source = get_package_share_path('turtlebot4_viz') / 'rviz/navigation.rviz'
+    config = yaml.safe_load(source.read_text(encoding='utf-8'))
+    config['Visualization Manager']['Displays'].append({
+        'Class': 'rviz_default_plugins/MarkerArray', 'Name': 'Dummy blocks',
+        'Enabled': True, 'Value': True,
+        'Topic': {'Value': 'dummy/markers', 'Durability Policy': 'Volatile',
+                  'Reliability Policy': 'Reliable', 'Depth': 1},
+    })  # 로봇 네임스페이스 아래의 마커만 표시한다.
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.rviz', delete=False) as out:
+        yaml.safe_dump(config, out, sort_keys=False)
+        return out.name
 
 
 def generate_launch_description():
     # 수업 예제에서 썼던 터틀봇의 위치 추정, Nav2, RViz 실행 파일을 가져온다.
     turtlebot_nav = get_package_share_path('turtlebot4_navigation')
-    viz_launch = get_package_share_path('turtlebot4_viz') / 'launch'
     default_map = Path.home() / 'rokey_ws/maps/first_map.yaml'  # SLAM으로 저장해 둔 맵이다.
 
     # 실제 로봇 시간과 같은 로봇 이름을 세 실행 파일에 전달한다.
-    robot_args = {'namespace': LaunchConfiguration('namespace'), 'use_sim_time': 'false'}
     namespace = LaunchConfiguration('namespace')
-    follow = LaunchConfiguration('follow')
+    check = LaunchConfiguration('dummy_check')
+    edit = LaunchConfiguration('edit_waypoint')
     webcam = LaunchConfiguration('webcam')
+    # 고정 웹캠을 끄거나 점검·편집을 선택하면 도킹·언도킹과 추적도 시작하지 않는다.
+    follow = AllSubstitution(LaunchConfiguration('follow'), webcam, NotSubstitution(check), NotSubstitution(edit))
     tf_remaps = [
         ('/tf', PathJoinSubstitution(['/', namespace, 'tf'])),
         ('/tf_static', PathJoinSubstitution(['/', namespace, 'tf_static'])),
@@ -46,7 +63,7 @@ def generate_launch_description():
             'initial_yaw_deg': ParameterValue(LaunchConfiguration('initial_yaw_deg'), value_type=float),
             'auto_initial_pose': ParameterValue(LaunchConfiguration('auto_initial_pose'), value_type=bool),
         }],
-        condition=IfCondition(follow),  # 기존 지도 확인 모드에서는 도킹 명령을 보내지 않는다.
+        condition=IfCondition(follow),  # 지도 확인 모드에서는 언도킹하지 않는다.
     )
 
     def config_file(filename):
@@ -55,9 +72,9 @@ def generate_launch_description():
             root_key=namespace, param_rewrites={}, convert_types=True,
         ))
 
-    def nav2_config_file():
-        # 원본 TurtleBot4 nav2.yaml을 유지한 채 안전 반경 0.75배 축소와 더미 레이어만 덧붙인다.
-        merged_yaml = build_nav2_config_file(turtlebot_nav / 'config' / 'nav2.yaml', inflation_scale=0.75)
+    def nav2_config_file(monitor_dummy):
+        # 원본 TurtleBot4 nav2.yaml은 보존하고 실행용 설정만 만든다.
+        merged_yaml = build_nav2_config_file(turtlebot_nav / 'config' / 'nav2.yaml', monitor_dummy=monitor_dummy)
         return ParameterFile(RewrittenYaml(
             source_file=merged_yaml,
             root_key=namespace, param_rewrites={}, convert_types=True,
@@ -107,8 +124,8 @@ def generate_launch_description():
             ),
         ], ['map_server', 'amcl'], config)
 
-    def start_nav2(on_loaded=None, condition=None):
-        config = nav2_config_file()  # 더미 전용 레이어와 줄어든 안전 반경이 반영된 설정을 읽는다.
+    def start_nav2(on_loaded=None, monitor_dummy=True):
+        config = nav2_config_file(monitor_dummy)  # 카메라가 켜질 때만 점군 수신을 요구한다.
         # TurtleBot4 navigation_launch.py의 노드와 플러그인 조합을 사용한다.
         specs = [
             ('nav2_controller', 'nav2_controller::ControllerServer', 'controller_server'),
@@ -116,13 +133,14 @@ def generate_launch_description():
             ('nav2_planner', 'nav2_planner::PlannerServer', 'planner_server'),
             ('nav2_route', 'nav2_route::RouteServer', 'route_server'),
             ('nav2_behaviors', 'behavior_server::BehaviorServer', 'behavior_server'),
+            ('nav2_behaviors', 'behavior_server::BehaviorServer', 'waypoint_behavior_server'),
             ('nav2_velocity_smoother', 'nav2_velocity_smoother::VelocitySmoother', 'velocity_smoother'),
             ('nav2_collision_monitor', 'nav2_collision_monitor::CollisionMonitor', 'collision_monitor'),
             ('nav2_bt_navigator', 'nav2_bt_navigator::BtNavigator', 'bt_navigator'),
             ('nav2_waypoint_follower', 'nav2_waypoint_follower::WaypointFollower', 'waypoint_follower'),
             ('opennav_docking', 'opennav_docking::DockingServer', 'docking_server'),
         ]
-        velocity_nodes = {'controller_server', 'behavior_server', 'velocity_smoother'}
+        velocity_nodes = {'controller_server', 'behavior_server', 'waypoint_behavior_server', 'velocity_smoother'}
         components = [
             ComposableNode(package=package, plugin=plugin, name=name, parameters=[config],
                            remappings=tf_remaps + ([('cmd_vel', 'cmd_vel_nav')]
@@ -134,25 +152,20 @@ def generate_launch_description():
         scan_remaps = [
             *[(PathJoinSubstitution(['/', namespace, costmap, 'scan']), scan)
               for costmap in ('global_costmap', 'local_costmap')],
-            # local_costmap 내부 노드가 같은 로봇 네임스페이스의 dummy/points를 받도록 연결한다.
-            (PathJoinSubstitution(['/', namespace, 'local_costmap/dummy/points']), dummy_points),
+            # 전역 경로를 계산할 때도 로컬 지도와 같은 장애물을 사용한다.
+            *[(PathJoinSubstitution(['/', namespace, costmap, 'dummy/points']), dummy_points)
+              for costmap in ('global_costmap', 'local_costmap')],
         ]
         # 내부 비용 지도가 전체 YAML을 읽도록 컨테이너에도 같은 설정을 넘긴다.
         return managed_container('nav2_container', 'lifecycle_manager_navigation',
                                  components, [name for _, _, name in specs], config,
-                                 scan_remaps, on_loaded, condition)
+                                 scan_remaps, on_loaded)
 
-    def start_following():
+    def camera_nodes():
         return [
             Node(
-                package='mini_project', executable='webcam_target', namespace=namespace, output='screen',
-                condition=IfCondition(webcam),
-                parameters=[{'show_window': ParameterValue(LaunchConfiguration('rviz'), value_type=bool)}],
-            ),  # 고정 웹캠에서 찾은 RC카의 지도 좌표를 발행한다.
-            Node(
                 package='mini_project', executable='object_depth', namespace=namespace, output='screen',
-                remappings=[('/object_depth/image/compressed', 'object_depth/image/compressed'),
-                            ('/object_depth/target', 'object_depth/target')],
+                remappings=[('/object_depth/image/compressed', 'object_depth/image/compressed')],
                 parameters=[{
                     'rgb_topic': 'oakd/rgb/image_raw/compressed',
                     'depth_topic': 'oakd/stereo/image_raw/compressedDepth',
@@ -164,6 +177,28 @@ def generate_launch_description():
                 package='mini_project', executable='dummy_obstacle', name='dummy_obstacle',
                 namespace=namespace, output='screen', remappings=tf_remaps,
             ),  # 전방 카메라의 dummy를 단기 기억으로 관리해 local_costmap과 RViz에 보낸다.
+        ]
+
+    def start_stationary(context):
+        nodes = []
+        if IfCondition(edit).evaluate(context):
+            # 저장한 위치가 있어도 편집 창을 열어 준다. 저장 전에는 기존 좌표를 유지한다.
+            nodes.append(Node(package='mini_project', executable='pick_waypoint', name='waypoint_picker',
+                              namespace=namespace, output='screen', remappings=tf_remaps))
+        if IfCondition(check).evaluate(context):
+            return [*nodes, start_nav2(), *camera_nodes()]  # 편집과 더미 점검을 한 번에 할 수 있다.
+        if nodes:
+            return nodes  # 편집만 할 때는 지도와 편집 창만 있으면 된다.
+        return [start_nav2(monitor_dummy=False)]  # 지도만 볼 때는 카메라를 요구하지 않는다.
+
+    def start_following():
+        return [
+            Node(
+                package='mini_project', executable='webcam_target', namespace=namespace, output='screen',
+                condition=IfCondition(webcam),
+                parameters=[{'show_window': ParameterValue(LaunchConfiguration('rviz'), value_type=bool)}],
+            ),  # 고정 웹캠에서 찾은 RC카의 지도 좌표를 발행한다.
+            *camera_nodes(),  # 자동 추적과 정지 점검이 같은 카메라 처리를 사용한다.
             Node(
                 package='mini_project', executable='pick_waypoint', name='waypoint_picker',
                 namespace=namespace, output='screen', remappings=tf_remaps,
@@ -194,27 +229,30 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true', choices=['true', 'false'],
                               description='RViz를 같이 띄울지 선택'),
         DeclareLaunchArgument('follow', default_value='false', choices=['true', 'false'],
-                              description='자동 도킹·언도킹과 RC카 추적을 시작할지 선택'),
-        DeclareLaunchArgument('webcam', default_value='false', choices=['true', 'false'],
-                              description='RC카를 처음 찾을 때 고정 웹캠도 사용할지 선택'),
+                              description='도크 밖이면 먼저 도킹하고 언도킹 후 고정 웹캠 탐지를 기다린다'),
+        DeclareLaunchArgument('dummy_check', default_value='false', choices=['true', 'false'],
+                              description='자동 주행을 끄고 전방 카메라와 더미 장애물을 점검한다'),
+        DeclareLaunchArgument('edit_waypoint', default_value='false', choices=['true', 'false'],
+                              description='자동 주행을 끄고 기존 웨이포인트를 다시 지정한다'),
+        DeclareLaunchArgument('webcam', default_value='true', choices=['true', 'false'],
+                              description='고정 웹캠으로 추적을 시작한다. false면 자동 주행을 끈다'),
         DeclareLaunchArgument('initial_x', default_value='0.0', description='언도킹 위치의 맵 x(m)'),
         DeclareLaunchArgument('initial_y', default_value='0.0', description='언도킹 위치의 맵 y(m)'),
         DeclareLaunchArgument('initial_yaw_deg', default_value='180.0',
                               description='언도킹 후 맵에서 바라보는 각도(도)'),
         DeclareLaunchArgument('auto_initial_pose', default_value='true', choices=['true', 'false'],
-                              description='false면 RViz에서 2D Pose Estimate를 입력할 때까지 기다림'),
+                              description='언도킹 후 도크 앞 좌표를 자동 설정한다'),
         DeclareLaunchArgument('stop_distance', default_value='0.75', description='RC카 앞 정차 거리(m)'),
         DeclareLaunchArgument('pick_waypoint', default_value='true', choices=['true', 'false'],
                               description='미설정 시 완전 유실 탐색 웨이포인트 SLAM 클릭 창을 띄울지 선택'),
         start_localization(),
-        start_nav2(condition=UnlessCondition(follow)),  # 기존 지도 확인 모드
+        OpaqueFunction(function=start_stationary, condition=UnlessCondition(follow)),
         # 위치 추정이 먼저 통신을 시작하도록 RViz와 준비 노드의 실행을 나눈다.
         TimerAction(period=8.0, actions=[
             GroupAction([
-                IncludeLaunchDescription(
-                    PythonLaunchDescriptionSource(str(viz_launch / 'view_navigation.launch.py')),
-                    launch_arguments=robot_args.items(),
-                ),
+                Node(package='rviz2', executable='rviz2', name='rviz2', namespace=namespace,
+                     arguments=['-d', dummy_rviz_config()], remappings=tf_remaps,
+                     parameters=[{'use_sim_time': False}], output='screen'),  # 지도 위에 더미 상자를 표시한다.
             ], condition=IfCondition(LaunchConfiguration('rviz'))),
         ]),
         RegisterEventHandler(OnProcessExit(target_action=setup_robot, on_exit=after_robot_setup)),

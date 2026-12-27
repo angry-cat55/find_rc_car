@@ -1,0 +1,925 @@
+[INFO] [1798357973.023976477] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[INFO] [1798357973.032989968] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798357973.033008623] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798357973.076707855] [robot6.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.081576709] [robot6.controller_server]: Creating controller server
+[INFO] [1798357973.130424656] [robot6.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.131189514] [robot6.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1798357973.134314502] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [1798357973.135575965] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798357973.135586156] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798357973.210887818] [robot6.smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.213855636] [robot6.smoother_server]: Creating smoother server
+[INFO] [1798357973.216778661] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[INFO] [1798357973.218814047] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798357973.218848255] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798357973.270287965] [robot6.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.272622829] [robot6.planner_server]: Creating
+[INFO] [1798357973.343257086] [robot6.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.344034919] [robot6.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1798357973.390391731] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[INFO] [1798357973.392086051] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798357973.392104828] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798357973.491584766] [robot6.route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.494837437] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[INFO] [1798357973.496181146] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798357973.496195306] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798357973.648135448] [robot6.behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.659075606] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798357973.659148049] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798357973.832671358] [robot6.waypoint_behavior_server]: 
+	waypoint_behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357973.840029413] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[INFO] [1798357973.841294309] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798357973.841309909] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798357974.031761162] [robot6.velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357974.035834389] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[INFO] [1798357974.042783474] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798357974.042820699] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798357974.209133631] [robot6.collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357974.212774421] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[INFO] [1798357974.216478452] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798357974.216500435] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798357974.407013235] [robot6.bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357974.410361184] [robot6.bt_navigator]: Creating
+[INFO] [1798357974.412899909] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[INFO] [1798357974.414575993] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798357974.414594279] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798357974.649689613] [robot6.waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357974.650729666] [robot6.waypoint_follower]: Creating
+[INFO] [1798357974.677150602] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[INFO] [1798357974.680425555] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798357974.680449316] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798357974.910485310] [robot6.docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798357974.910542358] [robot6.docking_server]: Creating docking_server
+[INFO] [1798357974.921004332] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798357974.922312062] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798357974.922355090] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798357975.057187900] [robot6.lifecycle_manager_navigation]: Creating
+[INFO] [1798357975.083850436] [robot6.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798357975.438785310] [robot6.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798357975.438830037] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1798357975.439066440] [robot6.controller_server]: Configuring controller interface
+[INFO] [1798357975.439091558] [robot6.controller_server]: getting progress checker plugins..
+[INFO] [1798357975.439380092] [robot6.controller_server]: getting goal checker plugins..
+[INFO] [1798357975.439544144] [robot6.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1798357975.439572083] [robot6.local_costmap.local_costmap]: Configuring
+[INFO] [1798357975.525595669] [robot6.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1798357975.533018321] [robot6.local_costmap.local_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798357975.547091505] [robot6.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1798357975.547129980] [robot6.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1798357975.565998377] [robot6.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1798357975.625047557] [robot6.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1798357975.625077806] [robot6.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1798357975.632535250] [robot6.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798357975.632560335] [robot6.local_costmap.local_costmap]: Using plugin "dummy_layer"
+[INFO] [1798357975.638022657] [robot6.local_costmap.local_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798357975.666746725] [robot6.local_costmap.local_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798357976.112772960] [robot6.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1798357976.118735427] [robot6.controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1798357976.119539481] [robot6.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1798357976.120279662] [robot6.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1798357976.122709372] [robot6.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1798357976.144991033] [robot6.controller_server]: Setting transform_tolerance to 0.100000
+[INFO] [1798357976.274366926] [robot6.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1798357976.275220839] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.275446328] [robot6.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1798357976.290493872] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.290828295] [robot6.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1798357976.291244487] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.291491468] [robot6.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1798357976.292091349] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.292301170] [robot6.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1798357976.292905577] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.293131313] [robot6.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1798357976.293582633] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.293792722] [robot6.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1798357976.294225059] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798357976.294246769] [robot6.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1798357976.415011776] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1798357976.415146775] [robot6.smoother_server]: Configuring smoother server
+[INFO] [1798357976.523773188] [robot6.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1798357976.548583789] [robot6.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1798357976.651066158] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1798357976.651850949] [robot6.planner_server]: Configuring
+[INFO] [1798357976.651933353] [robot6.global_costmap.global_costmap]: Configuring
+[INFO] [1798357976.769333794] [robot6.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1798357976.790477374] [robot6.global_costmap.global_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798357976.806657073] [robot6.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1798357976.806701582] [robot6.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1798357976.807976307] [robot6.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1798357976.891675231] [robot6.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1798357976.891739671] [robot6.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1798357976.894204925] [robot6.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798357976.894242629] [robot6.global_costmap.global_costmap]: Using plugin "dummy_layer"
+[INFO] [1798357976.917868233] [robot6.global_costmap.global_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798357976.979888597] [robot6.global_costmap.global_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798357977.509647229] [robot6.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1798357977.509714127] [robot6.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1798357977.519227151] [robot6.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1798357977.718637626] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1798357977.719137993] [robot6.route_server]: Configuring
+[INFO] [1798357978.002806484] [robot6.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1798357978.002839398] [robot6.route_server]: Configuring geojson graph file loader
+[INFO] [1798357978.002849190] [robot6.route_server]: No graph file provided to load yet.
+[INFO] [1798357978.009289734] [robot6.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1798357978.009316192] [robot6.route_server]: Configuring distance scorer.
+[INFO] [1798357978.009565291] [robot6.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[INFO] [1798357978.009574602] [robot6.route_server]: Configuring adjust edges scorer.
+[INFO] [1798357978.017315158] [robot6.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1798357978.017332165] [robot6.route_server]: Configuring Adjust speed limit operation.
+[INFO] [1798357978.020220403] [robot6.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1798357978.020243798] [robot6.route_server]: Configuring Rerouting service operation.
+[INFO] [1798357978.063264812] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1798357978.063706766] [robot6.behavior_server]: Configuring
+[INFO] [1798357978.110726123] [robot6.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1798357978.113784249] [robot6.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1798357978.115479014] [robot6.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1798357978.116729571] [robot6.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1798357978.118453079] [robot6.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1798357978.151782183] [robot6.behavior_server]: Configuring spin
+[INFO] [1798357978.278567891] [robot6.behavior_server]: Configuring backup
+[INFO] [1798357978.470008082] [robot6.behavior_server]: Configuring drive_on_heading
+[INFO] [1798357978.562978479] [robot6.behavior_server]: Configuring assisted_teleop
+[INFO] [1798357978.705839610] [robot6.behavior_server]: Configuring wait
+[INFO] [1798357978.832801070] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_behavior_server[0m[0m
+[INFO] [1798357978.833289847] [robot6.waypoint_behavior_server]: Configuring
+[INFO] [1798357978.873046826] [robot6.waypoint_behavior_server]: Creating behavior plugin waypoint_spin of type nav2_behaviors::Spin
+[INFO] [1798357978.931492926] [robot6.waypoint_behavior_server]: Configuring waypoint_spin
+[INFO] [1798357979.048676839] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1798357979.050556291] [robot6.velocity_smoother]: Configuring velocity smoother
+[INFO] [1798357979.146505518] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1798357979.146911071] [robot6.collision_monitor]: Configuring
+[INFO] [1798357979.184273813] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1798357979.212134325] [collision_monitor]: [dummy_cloud]: Creating PointCloud
+[INFO] [1798357979.262299685] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1798357979.262880058] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1798357979.269626015] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1798357979.407862415] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1798357979.408292332] [robot6.bt_navigator]: Configuring
+[INFO] [1798357979.448822273] [robot6.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1798357980.022330684] [robot6.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1798357980.462846556] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1798357980.463549521] [robot6.waypoint_follower]: Configuring
+[INFO] [1798357980.794275778] [robot6.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1798357980.797665360] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1798357980.798379303] [robot6.docking_server]: Configuring docking_server
+[INFO] [1798357980.798501251] [robot6.docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1798357981.069931373] [robot6.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1798357981.194103174] [robot6.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1798357981.194191744] [robot6.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1798357981.211780619] [robot6.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1798357981.212542395] [robot6.controller_server]: Activating
+[INFO] [1798357981.212642031] [robot6.local_costmap.local_costmap]: Activating
+[INFO] [1798357981.212667450] [robot6.local_costmap.local_costmap]: Checking transform
+[INFO] [1798357981.212750568] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357981.712982458] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357982.212778488] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357982.712807203] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357983.212901583] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357983.712869318] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357984.212787905] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357984.712863362] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357985.212928907] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357985.712965512] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357986.212937942] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357986.712928485] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357987.212806495] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357987.712808811] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357988.212897252] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357988.712879646] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357989.212922282] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357989.712894822] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357990.212951588] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357990.712923553] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357991.212925601] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357991.712937146] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357992.212918016] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357992.712811666] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357993.212812120] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357993.712826082] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357994.212772739] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357994.712819331] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357995.212954411] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357995.712826263] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357996.212839343] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357996.712824471] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357997.212782933] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357997.712808038] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357998.212920841] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357998.712854666] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357999.212854700] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798357999.712824543] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358000.212806194] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358000.712816093] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358001.212770619] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358001.712779878] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358002.212807332] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358002.712792494] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358003.212800964] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358003.712775267] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358004.212816274] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358004.712872350] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358005.212776647] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358005.712787839] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358006.212794216] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358006.712811876] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358007.212817938] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358007.712823402] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358008.212845932] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358008.712827953] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358009.212784228] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358009.713162764] [robot6.local_costmap.local_costmap]: start
+[INFO] [1798358009.933333215] [robot6.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1798358010.081531014] [robot6.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1798358010.081569410] [robot6.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1798358010.082069611] [robot6.smoother_server]: Activating
+[INFO] [1798358010.082099034] [robot6.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1798358010.203516763] [robot6.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1798358010.203547154] [robot6.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1798358010.203904327] [robot6.planner_server]: Activating
+[INFO] [1798358010.203933104] [robot6.global_costmap.global_costmap]: Activating
+[INFO] [1798358010.203937821] [robot6.global_costmap.global_costmap]: Checking transform
+[INFO] [1798358010.203945071] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358010.704057066] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358011.204029275] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358011.704129556] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358011.713714935] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358012.204013627] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358012.392070696] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358010.362 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358012.704058947] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358013.204134896] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358013.704139826] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358013.713856249] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358014.204055461] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358014.704057987] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358015.204037279] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358015.302663516] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358012.561 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358015.704062844] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358015.713661087] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358016.204054001] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358016.704028113] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358017.204152410] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358017.704056577] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358017.713727276] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358018.115601584] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358016.577 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358018.204046061] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358018.704059240] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358019.204068466] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358019.704096667] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358019.713777964] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358020.204015300] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358020.637527267] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358019.427 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358020.704066160] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358021.204062807] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358021.704174264] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358021.713746381] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358022.204062740] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358022.396370714] [robot6.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 145 X 271 at 0.050000 m/pix
+[INFO] [1798358022.396375063] [robot6.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 145 X 271 at 0.050000 m/pix
+[INFO] [1798358022.704082294] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358023.204067984] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358023.325619947] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358022.277 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358023.704070164] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358024.204054236] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358024.704048206] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358025.204056924] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358025.704220520] [robot6.global_costmap.global_costmap]: start
+[INFO] [1798358025.919769437] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358025.003 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358026.733899235] [robot6.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1798358026.741085936] [robot6.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1798358026.868479887] [robot6.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1798358026.868554891] [robot6.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[INFO] [1798358026.869350642] [robot6.route_server]: Activating
+[INFO] [1798358026.869781436] [robot6.route_server]: Creating bond (route_server) to lifecycle manager.
+[INFO] [1798358026.998578705] [robot6.lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1798358026.998672258] [robot6.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1798358026.999523847] [robot6.behavior_server]: Activating
+[INFO] [1798358026.999579845] [robot6.behavior_server]: Activating spin
+[INFO] [1798358026.999630936] [robot6.behavior_server]: Activating backup
+[INFO] [1798358026.999656144] [robot6.behavior_server]: Activating drive_on_heading
+[INFO] [1798358026.999680235] [robot6.behavior_server]: Activating assisted_teleop
+[INFO] [1798358026.999705943] [robot6.behavior_server]: Activating wait
+[INFO] [1798358026.999736256] [robot6.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1798358027.159875611] [robot6.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1798358027.159917350] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_behavior_server[0m[0m
+[INFO] [1798358027.160743694] [robot6.waypoint_behavior_server]: Activating
+[INFO] [1798358027.160857731] [robot6.waypoint_behavior_server]: Activating waypoint_spin
+[INFO] [1798358027.160896387] [robot6.waypoint_behavior_server]: Creating bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358027.285345361] [robot6.lifecycle_manager_navigation]: Server waypoint_behavior_server connected with bond.
+[INFO] [1798358027.285443708] [robot6.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1798358027.286210164] [robot6.velocity_smoother]: Activating
+[INFO] [1798358027.286295179] [robot6.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358027.415329617] [robot6.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1798358027.415386722] [robot6.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[INFO] [1798358027.415967243] [robot6.collision_monitor]: Activating
+[INFO] [1798358027.416090537] [robot6.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358027.563510753] [robot6.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1798358027.563626427] [robot6.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1798358027.564875307] [robot6.bt_navigator]: Activating
+[INFO] [1798358028.429088959] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358026.943 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358028.429089001] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358026.943 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358029.109559015] [robot6.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358029.256829268] [robot6.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1798358029.256885957] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1798358029.257389068] [robot6.waypoint_follower]: Activating
+[INFO] [1798358029.257433006] [robot6.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798358029.384688939] [robot6.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1798358029.384771211] [robot6.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[INFO] [1798358029.385789707] [robot6.docking_server]: Activating docking_server
+[INFO] [1798358029.543900074] [robot6.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[INFO] [1798358029.678213963] [robot6.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[INFO] [1798358029.678262777] [robot6.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798358029.678302517] [robot6.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798358033.547518579] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358029.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358037.173213365] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358032.507 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358039.969217471] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358038.218 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358044.661720916] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358044.054 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358058.877643877] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358058.606 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358068.769037877] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358068.481 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798358069.213891456] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-0.67, 1.20)
+[INFO] [1798358069.214352419] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798358069.214488678] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.31)
+[INFO] [1798358069.234908900] [robot6.controller_server]: Received a goal, begin computing control effort.
+[WARN] [1798358069.234993783] [robot6.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[WARN] [1798358069.235034055] [robot6.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[INFO] [1798358069.244185161] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798358069.244290919] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.43, 1.52)
+[INFO] [1798358069.485345827] [robot6.controller_server]: Passing new path to controller.
+[ERROR] [1798358069.488970922] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798358069.286497 but the latest data is at time 1798358068.521192, when looking up transform from frame [odom] to frame [base_link]
+[WARN] [1798358069.489093342] [robot6.collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[WARN] [1798358069.489447747] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.007986 seconds. Ignoring the source.
+[WARN] [1798358069.536585713] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.055124 seconds. Ignoring the source.
+[WARN] [1798358069.586555336] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.105094 seconds. Ignoring the source.
+[WARN] [1798358069.636595487] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.155133 seconds. Ignoring the source.
+[WARN] [1798358069.686507494] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.205045 seconds. Ignoring the source.
+[INFO] [1798358069.735365796] [robot6.controller_server]: Passing new path to controller.
+[WARN] [1798358069.736544256] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.255083 seconds. Ignoring the source.
+[WARN] [1798358069.786645942] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.305180 seconds. Ignoring the source.
+[WARN] [1798358069.836586967] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.355125 seconds. Ignoring the source.
+[WARN] [1798358069.886625935] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.405163 seconds. Ignoring the source.
+[INFO] [1798358069.935441666] [robot6.controller_server]: Passing new path to controller.
+[ERROR] [1798358069.935652011] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358069.935676607] [tf_help]: Data time: 1798358069s 894669352ns, Transform time: 1798358069s 481458811ns
+[ERROR] [1798358069.935702096] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358069.935729198] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358069.936472204] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.455011 seconds. Ignoring the source.
+[WARN] [1798358069.974098236] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358069.974193540] [robot6.bt_navigator]: Goal failed
+[INFO] [1798358069.976025600] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.53, 1.56)
+[WARN] [1798358069.986520457] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.505059 seconds. Ignoring the source.
+[INFO] [1798358069.996481303] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358069.996612484] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358069.996643119] [tf_help]: Data time: 1798358069s 976271171ns, Transform time: 1798358069s 481458811ns
+[ERROR] [1798358069.996663750] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358069.996711112] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358070.026219760] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358070.026614651] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358070.036481724] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.555020 seconds. Ignoring the source.
+[WARN] [1798358070.086467817] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.605007 seconds. Ignoring the source.
+[WARN] [1798358070.136663453] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.655202 seconds. Ignoring the source.
+[WARN] [1798358070.186526227] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.705064 seconds. Ignoring the source.
+[WARN] [1798358070.236691463] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.755229 seconds. Ignoring the source.
+[WARN] [1798358070.286700080] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.805236 seconds. Ignoring the source.
+[WARN] [1798358070.336663620] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.732344 seconds. Ignoring the source.
+[WARN] [1798358070.386739641] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.782418 seconds. Ignoring the source.
+[WARN] [1798358070.436664624] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.832345 seconds. Ignoring the source.
+[INFO] [1798358070.478897555] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[WARN] [1798358070.486479440] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.882160 seconds. Ignoring the source.
+[INFO] [1798358070.499424723] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358070.499554082] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358070.499582982] [tf_help]: Data time: 1798358070s 479309134ns, Transform time: 1798358069s 481458811ns
+[ERROR] [1798358070.499601373] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358070.499648145] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358070.529155707] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358070.529699577] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358070.536525002] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.932206 seconds. Ignoring the source.
+[WARN] [1798358070.586485554] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.982166 seconds. Ignoring the source.
+[WARN] [1798358070.636557353] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.032238 seconds. Ignoring the source.
+[WARN] [1798358070.686461315] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.082143 seconds. Ignoring the source.
+[WARN] [1798358070.736606768] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.132288 seconds. Ignoring the source.
+[WARN] [1798358070.786530977] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.182212 seconds. Ignoring the source.
+[WARN] [1798358070.836645079] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.232326 seconds. Ignoring the source.
+[WARN] [1798358070.886658457] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.282337 seconds. Ignoring the source.
+[WARN] [1798358070.936623586] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.332303 seconds. Ignoring the source.
+[WARN] [1798358070.986591192] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.382272 seconds. Ignoring the source.
+[INFO] [1798358070.999993833] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[INFO] [1798358071.020401725] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358071.020501712] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358071.020525810] [tf_help]: Data time: 1798358071s 366064ns, Transform time: 1798358069s 604316410ns
+[ERROR] [1798358071.020536715] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358071.020556010] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358071.036629887] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.432310 seconds. Ignoring the source.
+[WARN] [1798358071.050191595] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358071.050345765] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358071.086548307] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.482229 seconds. Ignoring the source.
+[WARN] [1798358071.136610688] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.532290 seconds. Ignoring the source.
+[WARN] [1798358071.186593667] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.582274 seconds. Ignoring the source.
+[WARN] [1798358071.236731431] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.632410 seconds. Ignoring the source.
+[WARN] [1798358071.286502142] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.682179 seconds. Ignoring the source.
+[WARN] [1798358071.336699467] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.732379 seconds. Ignoring the source.
+[WARN] [1798358071.386637678] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.782316 seconds. Ignoring the source.
+[WARN] [1798358071.436626132] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.832304 seconds. Ignoring the source.
+[WARN] [1798358071.486466584] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.882147 seconds. Ignoring the source.
+[INFO] [1798358071.500466730] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[INFO] [1798358071.521029403] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358071.521143955] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358071.521167931] [tf_help]: Data time: 1798358071s 500834797ns, Transform time: 1798358069s 604316410ns
+[ERROR] [1798358071.521182987] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358071.521221795] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358071.536483351] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.932164 seconds. Ignoring the source.
+[WARN] [1798358071.550731022] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358071.550901395] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358071.586642715] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.982324 seconds. Ignoring the source.
+[WARN] [1798358071.636609472] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.032289 seconds. Ignoring the source.
+[WARN] [1798358071.686486244] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.082167 seconds. Ignoring the source.
+[WARN] [1798358071.736549033] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.132227 seconds. Ignoring the source.
+[WARN] [1798358071.786489794] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.182169 seconds. Ignoring the source.
+[WARN] [1798358071.836596552] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.232274 seconds. Ignoring the source.
+[WARN] [1798358071.886575645] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.282255 seconds. Ignoring the source.
+[WARN] [1798358071.936572342] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.196995 seconds. Ignoring the source.
+[WARN] [1798358071.986643487] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.247069 seconds. Ignoring the source.
+[INFO] [1798358072.004814504] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[INFO] [1798358072.025434005] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358072.025611121] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358072.025659598] [tf_help]: Data time: 1798358072s 5170181ns, Transform time: 1798358069s 604316410ns
+[ERROR] [1798358072.025685600] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358072.025749640] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358072.036540550] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.296965 seconds. Ignoring the source.
+[WARN] [1798358072.054975633] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358072.055083873] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358072.086477501] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.346905 seconds. Ignoring the source.
+[WARN] [1798358072.136688380] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.397113 seconds. Ignoring the source.
+[WARN] [1798358072.186715055] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.447138 seconds. Ignoring the source.
+[INFO] [1798358072.218787058] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358068.740 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARN] [1798358072.236583270] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.497009 seconds. Ignoring the source.
+[WARN] [1798358072.286524720] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.546953 seconds. Ignoring the source.
+[WARN] [1798358072.336429818] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.596858 seconds. Ignoring the source.
+[WARN] [1798358072.386577108] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.647004 seconds. Ignoring the source.
+[WARN] [1798358072.436622319] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.697049 seconds. Ignoring the source.
+[WARN] [1798358072.486600037] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.747027 seconds. Ignoring the source.
+[INFO] [1798358072.505950978] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[INFO] [1798358072.526533705] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358072.526720391] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358072.526768574] [tf_help]: Data time: 1798358072s 506290488ns, Transform time: 1798358069s 739569558ns
+[ERROR] [1798358072.526796901] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358072.526867455] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358072.536612010] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.797039 seconds. Ignoring the source.
+[WARN] [1798358072.556122500] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358072.556262696] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358072.586593777] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.847022 seconds. Ignoring the source.
+[WARN] [1798358072.636642735] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.897069 seconds. Ignoring the source.
+[WARN] [1798358072.686496746] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.946925 seconds. Ignoring the source.
+[WARN] [1798358072.736728514] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.997156 seconds. Ignoring the source.
+[WARN] [1798358072.786692772] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.047117 seconds. Ignoring the source.
+[WARN] [1798358072.836648188] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.097076 seconds. Ignoring the source.
+[WARN] [1798358072.886628389] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.147056 seconds. Ignoring the source.
+[WARN] [1798358072.936597632] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.197025 seconds. Ignoring the source.
+[WARN] [1798358072.986559911] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.246986 seconds. Ignoring the source.
+[INFO] [1798358073.015018488] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[INFO] [1798358073.035842079] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358073.036121714] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358073.036163914] [tf_help]: Data time: 1798358073s 15617788ns, Transform time: 1798358069s 739569558ns
+[ERROR] [1798358073.036194308] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358073.036268350] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358073.036453209] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.296880 seconds. Ignoring the source.
+[WARN] [1798358073.065258962] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358073.065411957] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358073.086433087] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.346861 seconds. Ignoring the source.
+[WARN] [1798358073.136608277] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.397035 seconds. Ignoring the source.
+[WARN] [1798358073.186531298] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.446957 seconds. Ignoring the source.
+[WARN] [1798358073.236512806] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.496940 seconds. Ignoring the source.
+[WARN] [1798358073.286371938] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.546800 seconds. Ignoring the source.
+[WARN] [1798358073.336621698] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.597049 seconds. Ignoring the source.
+[WARN] [1798358073.386487784] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.646915 seconds. Ignoring the source.
+[WARN] [1798358073.436569698] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.696997 seconds. Ignoring the source.
+[WARN] [1798358073.486537433] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.746963 seconds. Ignoring the source.
+[INFO] [1798358073.527427349] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.56, 1.57)
+[WARN] [1798358073.536571583] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.796999 seconds. Ignoring the source.
+[INFO] [1798358073.547850875] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358073.547975014] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358073.548008083] [tf_help]: Data time: 1798358073s 527793982ns, Transform time: 1798358069s 739569558ns
+[ERROR] [1798358073.548024880] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358073.548063732] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358073.577615051] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358073.577800729] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358073.586545061] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.846969 seconds. Ignoring the source.
+[WARN] [1798358073.636778405] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.897205 seconds. Ignoring the source.
+[WARN] [1798358073.686562352] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.811961 seconds. Ignoring the source.
+[WARN] [1798358073.736567982] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.861971 seconds. Ignoring the source.
+[WARN] [1798358073.786881521] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.912282 seconds. Ignoring the source.
+[WARN] [1798358073.836727576] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.962128 seconds. Ignoring the source.
+[WARN] [1798358073.886579321] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.011978 seconds. Ignoring the source.
+[WARN] [1798358073.936667846] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.062070 seconds. Ignoring the source.
+[WARN] [1798358073.986526191] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.111926 seconds. Ignoring the source.
+[WARN] [1798358074.036677708] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.162078 seconds. Ignoring the source.
+[INFO] [1798358074.046901581] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.55, 1.57)
+[INFO] [1798358074.067932174] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358074.068187133] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358074.068247942] [tf_help]: Data time: 1798358074s 47316546ns, Transform time: 1798358069s 739569558ns
+[ERROR] [1798358074.068286211] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358074.068376384] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358074.086614096] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.212014 seconds. Ignoring the source.
+[WARN] [1798358074.097169979] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358074.097428433] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358074.136566047] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.261968 seconds. Ignoring the source.
+[WARN] [1798358074.186477142] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.311880 seconds. Ignoring the source.
+[WARN] [1798358074.236700019] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.362102 seconds. Ignoring the source.
+[WARN] [1798358074.286591896] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.411990 seconds. Ignoring the source.
+[WARN] [1798358074.336487340] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.461889 seconds. Ignoring the source.
+[WARN] [1798358074.386672166] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.512073 seconds. Ignoring the source.
+[WARN] [1798358074.436413443] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.561816 seconds. Ignoring the source.
+[WARN] [1798358074.486622843] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.612021 seconds. Ignoring the source.
+[WARN] [1798358074.536560678] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.661963 seconds. Ignoring the source.
+[INFO] [1798358074.555967734] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.48, 1.55)
+[INFO] [1798358074.576778595] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358074.577061965] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358074.577118789] [tf_help]: Data time: 1798358074s 556595608ns, Transform time: 1798358069s 874594691ns
+[ERROR] [1798358074.577157173] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358074.577256952] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358074.586536168] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.711937 seconds. Ignoring the source.
+[WARN] [1798358074.606196588] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358074.606436461] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358074.636761261] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.762163 seconds. Ignoring the source.
+[WARN] [1798358074.686509738] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.811912 seconds. Ignoring the source.
+[WARN] [1798358074.736642120] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.862044 seconds. Ignoring the source.
+[WARN] [1798358074.786531855] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.911933 seconds. Ignoring the source.
+[WARN] [1798358074.836385273] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.961787 seconds. Ignoring the source.
+[WARN] [1798358074.886471945] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.011874 seconds. Ignoring the source.
+[WARN] [1798358074.936649776] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.062050 seconds. Ignoring the source.
+[WARN] [1798358074.986680462] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.112079 seconds. Ignoring the source.
+[WARN] [1798358075.036509621] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.161912 seconds. Ignoring the source.
+[INFO] [1798358075.072680470] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.22, 1.46)
+[WARN] [1798358075.086517091] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.211919 seconds. Ignoring the source.
+[INFO] [1798358075.093692224] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358075.094019566] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358075.094085796] [tf_help]: Data time: 1798358075s 73183949ns, Transform time: 1798358069s 874594691ns
+[ERROR] [1798358075.094115293] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358075.094186004] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358075.122946933] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358075.123041360] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358075.136702151] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.262104 seconds. Ignoring the source.
+[WARN] [1798358075.186631197] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.312032 seconds. Ignoring the source.
+[WARN] [1798358075.236773293] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.362174 seconds. Ignoring the source.
+[WARN] [1798358075.286650056] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.412047 seconds. Ignoring the source.
+[WARN] [1798358075.336695415] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.462097 seconds. Ignoring the source.
+[WARN] [1798358075.386698696] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.512099 seconds. Ignoring the source.
+[WARN] [1798358075.436627861] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.562030 seconds. Ignoring the source.
+[WARN] [1798358075.486463360] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.489152 seconds. Ignoring the source.
+[WARN] [1798358075.536522316] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.539210 seconds. Ignoring the source.
+[WARN] [1798358075.586575158] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.589263 seconds. Ignoring the source.
+[INFO] [1798358075.587346345] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358075.608001052] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358075.608135686] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358075.608160662] [tf_help]: Data time: 1798358075s 587791134ns, Transform time: 1798358069s 874594691ns
+[ERROR] [1798358075.608173303] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358075.608196723] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358075.636589396] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.639278 seconds. Ignoring the source.
+[WARN] [1798358075.637556004] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358075.637646076] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358075.686709533] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.689398 seconds. Ignoring the source.
+[WARN] [1798358075.736519657] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.739208 seconds. Ignoring the source.
+[INFO] [1798358075.782186410] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798358068.997 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[WARN] [1798358075.786521839] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.789208 seconds. Ignoring the source.
+[WARN] [1798358075.836508500] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.839196 seconds. Ignoring the source.
+[WARN] [1798358075.886571908] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.889261 seconds. Ignoring the source.
+[WARN] [1798358075.936541178] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.939229 seconds. Ignoring the source.
+[WARN] [1798358075.986692230] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.989380 seconds. Ignoring the source.
+[WARN] [1798358076.036512146] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.039198 seconds. Ignoring the source.
+[WARN] [1798358076.086474250] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.089162 seconds. Ignoring the source.
+[INFO] [1798358076.087060107] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358076.107651681] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358076.107779938] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358076.107813273] [tf_help]: Data time: 1798358076s 87396033ns, Transform time: 1798358069s 874594691ns
+[ERROR] [1798358076.107829801] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358076.107870199] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358076.136652963] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.139341 seconds. Ignoring the source.
+[WARN] [1798358076.137200436] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358076.137373006] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358076.186646701] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.189335 seconds. Ignoring the source.
+[WARN] [1798358076.237277436] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.239962 seconds. Ignoring the source.
+[WARN] [1798358076.286603389] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.289292 seconds. Ignoring the source.
+[WARN] [1798358076.336499086] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.339185 seconds. Ignoring the source.
+[WARN] [1798358076.386447921] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.389135 seconds. Ignoring the source.
+[WARN] [1798358076.436717702] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.439401 seconds. Ignoring the source.
+[WARN] [1798358076.486518959] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.489207 seconds. Ignoring the source.
+[WARN] [1798358076.536905870] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.539587 seconds. Ignoring the source.
+[WARN] [1798358076.586573421] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.589261 seconds. Ignoring the source.
+[INFO] [1798358076.589015784] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358076.609622279] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358076.609744018] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358076.609782151] [tf_help]: Data time: 1798358076s 589380473ns, Transform time: 1798358069s 997309162ns
+[ERROR] [1798358076.609798659] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358076.609839867] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358076.636616228] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.639304 seconds. Ignoring the source.
+[WARN] [1798358076.639186796] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358076.639481618] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358076.686552141] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.689239 seconds. Ignoring the source.
+[WARN] [1798358076.736569002] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.739257 seconds. Ignoring the source.
+[WARN] [1798358076.786456598] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.789143 seconds. Ignoring the source.
+[WARN] [1798358076.836456580] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.839144 seconds. Ignoring the source.
+[WARN] [1798358076.886584280] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.889271 seconds. Ignoring the source.
+[WARN] [1798358076.936505601] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.939194 seconds. Ignoring the source.
+[WARN] [1798358076.986508543] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.989197 seconds. Ignoring the source.
+[WARN] [1798358077.036745177] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.523070 seconds. Ignoring the source.
+[WARN] [1798358077.086461149] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.438101 seconds. Ignoring the source.
+[INFO] [1798358077.106412595] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358077.126885463] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358077.127017378] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358077.127042187] [tf_help]: Data time: 1798358077s 106887764ns, Transform time: 1798358070s 648357847ns
+[ERROR] [1798358077.127057894] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358077.127100075] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358077.136542185] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.488182 seconds. Ignoring the source.
+[WARN] [1798358077.156559243] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358077.156680866] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358077.186679813] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 7.538320 seconds. Ignoring the source.
+[WARN] [1798358077.236558451] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.937487 seconds. Ignoring the source.
+[WARN] [1798358077.286373072] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.863260 seconds. Ignoring the source.
+[WARN] [1798358077.336490396] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.913377 seconds. Ignoring the source.
+[WARN] [1798358077.386709226] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.313786 seconds. Ignoring the source.
+[WARN] [1798358077.436474586] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 6.363555 seconds. Ignoring the source.
+[WARN] [1798358077.486642106] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.762724 seconds. Ignoring the source.
+[WARN] [1798358077.536494424] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.812578 seconds. Ignoring the source.
+[WARN] [1798358077.586609937] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.862693 seconds. Ignoring the source.
+[INFO] [1798358077.623049949] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[WARN] [1798358077.636392095] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.912475 seconds. Ignoring the source.
+[INFO] [1798358077.643606820] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358077.643770096] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358077.643813128] [tf_help]: Data time: 1798358077s 623481062ns, Transform time: 1798358073s 497723608ns
+[ERROR] [1798358077.643836314] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358077.643892014] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358077.673227975] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358077.673325507] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358077.686487389] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.053594 seconds. Ignoring the source.
+[WARN] [1798358077.736614140] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.723021 seconds. Ignoring the source.
+[WARN] [1798358077.786431868] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.772844 seconds. Ignoring the source.
+[WARN] [1798358077.836432875] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.429966 seconds. Ignoring the source.
+[WARN] [1798358077.886567664] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.480100 seconds. Ignoring the source.
+[WARN] [1798358077.936610785] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.228137 seconds. Ignoring the source.
+[WARN] [1798358077.986494577] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.278020 seconds. Ignoring the source.
+[WARN] [1798358078.036523684] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.812161 seconds. Ignoring the source.
+[WARN] [1798358078.086382181] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.480501 seconds. Ignoring the source.
+[INFO] [1798358078.133981854] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[WARN] [1798358078.136422662] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.530541 seconds. Ignoring the source.
+[INFO] [1798358078.154778333] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358078.154937829] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358078.154973798] [tf_help]: Data time: 1798358078s 134484222ns, Transform time: 1798358076s 998176795ns
+[ERROR] [1798358078.154997856] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358078.155053828] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358078.184169301] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358078.184329013] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358078.186519702] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.053303 seconds. Ignoring the source.
+[WARN] [1798358078.236640840] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.722761 seconds. Ignoring the source.
+[WARN] [1798358078.286483869] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.772604 seconds. Ignoring the source.
+[WARN] [1798358078.336615222] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.822736 seconds. Ignoring the source.
+[WARN] [1798358078.386569088] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.872689 seconds. Ignoring the source.
+[WARN] [1798358078.436657782] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.922777 seconds. Ignoring the source.
+[WARN] [1798358078.486502670] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 1.972620 seconds. Ignoring the source.
+[WARN] [1798358078.536735450] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.022855 seconds. Ignoring the source.
+[WARN] [1798358078.586653805] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.072771 seconds. Ignoring the source.
+[WARN] [1798358078.636759680] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.122878 seconds. Ignoring the source.
+[INFO] [1798358078.649324570] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358078.669970864] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358078.670089991] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358078.670113575] [tf_help]: Data time: 1798358078s 650326624ns, Transform time: 1798358077s 513876759ns
+[ERROR] [1798358078.670129314] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358078.670169785] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358078.686447282] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.172568 seconds. Ignoring the source.
+[WARN] [1798358078.699554573] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358078.699695493] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358078.736588335] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.222708 seconds. Ignoring the source.
+[WARN] [1798358078.786629900] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.272747 seconds. Ignoring the source.
+[WARN] [1798358078.836499966] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.322621 seconds. Ignoring the source.
+[WARN] [1798358078.886540428] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.372661 seconds. Ignoring the source.
+[WARN] [1798358078.936491739] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.422613 seconds. Ignoring the source.
+[WARN] [1798358078.986509878] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.472627 seconds. Ignoring the source.
+[WARN] [1798358079.036683193] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.522802 seconds. Ignoring the source.
+[WARN] [1798358079.087839504] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.573957 seconds. Ignoring the source.
+[WARN] [1798358079.136527116] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.622647 seconds. Ignoring the source.
+[INFO] [1798358079.164913159] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[INFO] [1798358079.186036697] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358079.186322268] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358079.186379274] [tf_help]: Data time: 1798358079s 165274691ns, Transform time: 1798358077s 513876759ns
+[ERROR] [1798358079.186420866] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358079.186488908] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358079.186650354] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.672768 seconds. Ignoring the source.
+[WARN] [1798358079.215100526] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358079.215296586] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358079.236648940] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.722768 seconds. Ignoring the source.
+[WARN] [1798358079.286514983] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.772635 seconds. Ignoring the source.
+[WARN] [1798358079.336500011] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.822621 seconds. Ignoring the source.
+[WARN] [1798358079.386383576] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.872504 seconds. Ignoring the source.
+[WARN] [1798358079.436539084] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.922660 seconds. Ignoring the source.
+[WARN] [1798358079.486646856] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 2.972768 seconds. Ignoring the source.
+[WARN] [1798358079.536528642] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.022649 seconds. Ignoring the source.
+[WARN] [1798358079.586494814] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.072613 seconds. Ignoring the source.
+[WARN] [1798358079.636815513] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.122934 seconds. Ignoring the source.
+[INFO] [1798358079.674523454] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[WARN] [1798358079.686445421] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.172566 seconds. Ignoring the source.
+[INFO] [1798358079.695001336] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358079.695280568] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358079.695307990] [tf_help]: Data time: 1798358079s 674978691ns, Transform time: 1798358077s 513876759ns
+[ERROR] [1798358079.695319844] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358079.695347264] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358079.724688239] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358079.724891282] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358079.736654553] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.222776 seconds. Ignoring the source.
+[WARN] [1798358079.786482299] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.272602 seconds. Ignoring the source.
+[WARN] [1798358079.836430850] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.322552 seconds. Ignoring the source.
+[WARN] [1798358079.886541675] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.372660 seconds. Ignoring the source.
+[WARN] [1798358079.936605961] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.422725 seconds. Ignoring the source.
+[WARN] [1798358079.986501851] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.472618 seconds. Ignoring the source.
+[WARN] [1798358080.036797525] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.522915 seconds. Ignoring the source.
+[WARN] [1798358080.086472166] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.572593 seconds. Ignoring the source.
+[WARN] [1798358080.136602077] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.622723 seconds. Ignoring the source.
+[INFO] [1798358080.182150547] [robot6.bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (-1.20, 1.36)
+[WARN] [1798358080.186580851] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.672701 seconds. Ignoring the source.
+[INFO] [1798358080.202514516] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798358080.202636234] [tf_help]: Transform data too old when converting from map to odom
+[ERROR] [1798358080.202671407] [tf_help]: Data time: 1798358080s 182477390ns, Transform time: 1798358077s 513876759ns
+[ERROR] [1798358080.202686878] [robot6.controller_server]: Failed to transform end pose to global frame
+[WARN] [1798358080.202727788] [robot6.controller_server]: [follow_path] [ActionServer] Aborting handle.
+[WARN] [1798358080.232303333] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[ERROR] [1798358080.232418984] [robot6.bt_navigator]: Goal failed
+[WARN] [1798358080.236550444] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.722671 seconds. Ignoring the source.
+[WARN] [1798358080.286573463] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.772693 seconds. Ignoring the source.
+[WARN] [1798358080.336755823] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.822874 seconds. Ignoring the source.
+[WARN] [1798358080.386579255] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.872700 seconds. Ignoring the source.
+[WARN] [1798358080.436552468] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.922672 seconds. Ignoring the source.
+[WARN] [1798358080.486560851] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 3.972681 seconds. Ignoring the source.
+[WARN] [1798358080.536523518] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.022643 seconds. Ignoring the source.
+[WARN] [1798358080.586496656] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.072617 seconds. Ignoring the source.
+[INFO] [1798358080.612200572] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798358080.612279786] [robot6.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1798358080.612356180] [robot6.controller_server]: Deactivating
+[INFO] [1798358080.612426625] [robot6.local_costmap.local_costmap]: Deactivating
+[WARN] [1798358080.636396675] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.122517 seconds. Ignoring the source.
+[WARN] [1798358080.686421502] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.172542 seconds. Ignoring the source.
+[INFO] [1798358080.713662627] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358080.723976498] [robot6.controller_server]: Cleaning up
+[INFO] [1798358080.724495126] [robot6.local_costmap.local_costmap]: Cleaning up
+[WARN] [1798358080.736453217] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.222573 seconds. Ignoring the source.
+[WARN] [1798358080.786394551] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.272515 seconds. Ignoring the source.
+[WARN] [1798358080.836533009] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.322653 seconds. Ignoring the source.
+[INFO] [1798358080.878513603] [robot6.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[ERROR] [1798358080.878553511] [robot6.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1798358080.878618410] [robot6.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1798358080.878627939] [robot6.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1798358080.878635128] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[INFO] [1798358080.879087399] [robot6.docking_server]: Deactivating docking_server
+[WARN] [1798358080.886497048] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.372617 seconds. Ignoring the source.
+[WARN] [1798358080.936507181] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.422627 seconds. Ignoring the source.
+[WARN] [1798358080.994837216] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.480956 seconds. Ignoring the source.
+[WARN] [1798358081.036538766] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.522659 seconds. Ignoring the source.
+[WARN] [1798358081.086698230] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.572818 seconds. Ignoring the source.
+[WARN] [1798358081.136665892] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.622787 seconds. Ignoring the source.
+[WARN] [1798358081.186606511] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.672727 seconds. Ignoring the source.
+[WARN] [1798358081.236598698] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.722718 seconds. Ignoring the source.
+[INFO] [1798358081.275700909] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[WARN] [1798358081.286546420] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.772667 seconds. Ignoring the source.
+[WARN] [1798358081.352766522] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.838884 seconds. Ignoring the source.
+[WARN] [1798358081.387090851] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.873206 seconds. Ignoring the source.
+[WARN] [1798358081.436775491] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.922892 seconds. Ignoring the source.
+[WARN] [1798358081.486707437] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 4.972826 seconds. Ignoring the source.
+[WARN] [1798358081.536600890] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.022719 seconds. Ignoring the source.
+[INFO] [1798358081.548202903] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1798358081.548923756] [robot6.waypoint_follower]: Deactivating
+[INFO] [1798358081.548982942] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[WARN] [1798358081.586737640] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.072854 seconds. Ignoring the source.
+[WARN] [1798358081.636643388] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.122761 seconds. Ignoring the source.
+[WARN] [1798358081.689523177] [collision_monitor]: [scan]: Latest source and current collision monitor node timestamps differ on 5.175644 seconds. Ignoring the source.
+[INFO] [1798358081.776413537] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1798358081.776658984] [robot6.bt_navigator]: Deactivating
+[INFO] [1798358081.776684677] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358081.976435655] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[INFO] [1798358081.976819101] [robot6.collision_monitor]: Deactivating
+[INFO] [1798358081.976885852] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358082.188177892] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[INFO] [1798358082.188635605] [robot6.velocity_smoother]: Deactivating
+[INFO] [1798358082.188675557] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358082.226873554] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358082.226901572] [robot6.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1798358082.226920546] [robot6.smoother_server]: Deactivating
+[INFO] [1798358082.226929453] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358082.247342795] [robot6.smoother_server]: Cleaning up
+[INFO] [1798358082.428938726] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_behavior_server[0m[0m
+[INFO] [1798358082.429527795] [robot6.waypoint_behavior_server]: Deactivating
+[INFO] [1798358082.429566291] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358082.481341656] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358082.481378410] [robot6.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1798358082.481402210] [robot6.planner_server]: Deactivating
+[INFO] [1798358082.481450824] [robot6.global_costmap.global_costmap]: Deactivating
+[INFO] [1798358082.618403712] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[INFO] [1798358082.619294327] [robot6.behavior_server]: Deactivating
+[INFO] [1798358082.619377340] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798358082.705092453] [robot6.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1798358082.705172355] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798358082.715975062] [robot6.planner_server]: Cleaning up
+[INFO] [1798358082.875463889] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating route_server[0m[0m
+[INFO] [1798358082.875963527] [robot6.route_server]: Deactivating
+[INFO] [1798358082.876029198] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798358083.003317570] [robot6.global_costmap.global_costmap]: Cleaning up
+[INFO] [1798358083.076487068] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[WARN] [1798358083.136929977] [rcl_lifecycle]: No transition matching 4 found for current state cleaningup
+[WARN] [1798358083.136960850] [rcl_lifecycle]: No transition matching 4 found for current state cleaningup
+[ERROR] [1798358083.136972292] [robot6.planner_server]: Unable to start transition 4 from current state cleaningup: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358083.138074602] [robot6.lifecycle_manager_navigation]: Failed to change state for node: planner_server
+[INFO] [1798358083.138134470] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[INFO] [1798358083.256297609] [robot6.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1798358083.256525221] [robot6.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[WARN] [1798358083.258871000] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358083.258882670] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358083.258889220] [robot6.smoother_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358083.259782621] [robot6.lifecycle_manager_navigation]: Failed to change state for node: smoother_server
+[INFO] [1798358083.259832689] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[WARN] [1798358083.368967903] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358083.368996597] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358083.369002881] [robot6.controller_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358083.370003761] [robot6.lifecycle_manager_navigation]: Failed to change state for node: controller_server
+[INFO] [1798358083.370058283] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up docking_server[0m[0m
+[INFO] [1798358083.370419780] [robot6.docking_server]: Cleaning up docking_server
+[INFO] [1798358084.314290158] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[INFO] [1798358084.314850144] [robot6.waypoint_follower]: Cleaning up
+[INFO] [1798358084.593508777] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798358084.593558902] [robot6.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[INFO] [1798358084.593579510] [robot6.route_server]: Cleaning up
+[INFO] [1798358085.167073152] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[INFO] [1798358085.167631013] [robot6.bt_navigator]: Cleaning up
+[INFO] [1798358085.168478424] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798358085.168511333] [robot6.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[INFO] [1798358085.168529700] [robot6.behavior_server]: Cleaning up
+[INFO] [1798358085.295994253] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798358085.296040742] [robot6.waypoint_behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_behavior_server)
+[INFO] [1798358085.296064661] [robot6.waypoint_behavior_server]: Cleaning up
+[INFO] [1798358085.354104657] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358085.354153704] [robot6.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[INFO] [1798358085.354173183] [robot6.velocity_smoother]: Cleaning up
+[INFO] [1798358085.354191725] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358085.354199772] [robot6.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1798358085.354215009] [robot6.collision_monitor]: Cleaning up
+[INFO] [1798358085.354231212] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[INFO] [1798358085.354239786] [collision_monitor]: [scan]: Destroying Scan
+[INFO] [1798358085.354321943] [collision_monitor]: [dummy_cloud]: Destroying PointCloud
+[INFO] [1798358085.443184207] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358085.443221364] [robot6.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1798358085.443229510] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358085.443235679] [robot6.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[INFO] [1798358085.443242335] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798358085.443248073] [robot6.docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[INFO] [1798358085.443254688] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[INFO] [1798358085.443261656] [robot6.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [1798358087.008161601] [robot6.bt_navigator]: Completed Cleaning up
+[INFO] [1798358087.009199622] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up collision_monitor[0m[0m
+[WARN] [1798358087.076511394] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358087.076536594] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358087.076541741] [robot6.collision_monitor]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798358087.077084763] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[WARN] [1798358087.100670406] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358087.100700479] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358087.100707870] [robot6.velocity_smoother]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798358087.101518017] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_behavior_server[0m[0m
+[WARN] [1798358087.244730613] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358087.244761892] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358087.244768692] [robot6.waypoint_behavior_server]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798358087.245532120] [robot6.lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[WARN] [1798358087.831321182] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358087.831355418] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358087.831364333] [robot6.behavior_server]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355

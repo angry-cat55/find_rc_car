@@ -1,0 +1,9 @@
+{
+  "weights": "/home/mu-06/Downloads/combined_amr_d_runs/20261224_152817_735606/best.pt",
+  "confidence": 0.8,
+  "imgsz": 640,
+  "nms_iou": 0.7,
+  "model": "yolo11n.pt",
+  "threshold_selected_on": "val",
+  "test_status": "reused diagnostic"
+}

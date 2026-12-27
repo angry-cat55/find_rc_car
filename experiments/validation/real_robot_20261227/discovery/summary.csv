@@ -1,0 +1,8 @@
+run,discovery,super_client,duration_s,map_latency_s,odom_wait_s,nav2_active_s,note
+A,PC only (no server),unset,28,0.02,0.31,2.68,synthetic TF
+B,PC local server,True,28,0.02,0.36,2.75,synthetic TF
+C,robot server,True,50,not received,33.37,not reached,docked robot; no motion goal
+D,robot server,False,45,20.16,15.18,not reached,docked robot; no motion goal
+C2,robot server,True,45,,,not reached,Nav2 container log not produced
+D2,robot server,False,45,27.74,23.16,not reached,docked robot; no motion goal
+E,robot server,True,32,,,not reached,first component load reply missing

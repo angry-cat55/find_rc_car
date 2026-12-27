@@ -1,0 +1,88 @@
+[INFO] [1798358558.753304046] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libmap_server_core.so
+[INFO] [1798358558.764554727] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[INFO] [1798358558.764569128] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[INFO] [1798358558.764572473] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1798358558.764574646] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[INFO] [1798358558.798246522] [robot6.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358558.798276662] [robot6.map_server]: Creating
+[INFO] [1798358558.799893926] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libamcl_core.so
+[INFO] [1798358558.802605424] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[INFO] [1798358558.802615741] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[INFO] [1798358558.829486656] [robot6.amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358558.830108111] [robot6.amcl]: Creating
+[INFO] [1798358558.832291265] [robot6.localization_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798358558.833388692] [robot6.localization_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358558.833401129] [robot6.localization_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358558.882862978] [robot6.lifecycle_manager_localization]: Creating
+[INFO] [1798358558.890142747] [robot6.lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798358558.906165820] [robot6.lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798358558.906237243] [robot6.lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[INFO] [1798358558.906606057] [robot6.map_server]: Configuring
+[INFO] [1798358558.906674497] [map_io]: Loading yaml file: /home/hv-06/rokey_ws/maps/first_map.yaml
+[INFO] [1798358558.906918843] [map_io]: resolution: 0.05
+[INFO] [1798358558.906927299] [map_io]: origin[0]: -5.729
+[INFO] [1798358558.906931053] [map_io]: origin[1]: -2.566
+[INFO] [1798358558.906935349] [map_io]: origin[2]: 0
+[INFO] [1798358558.906939194] [map_io]: free_thresh: 0.196
+[INFO] [1798358558.906942500] [map_io]: occupied_thresh: 0.65
+[INFO] [1798358558.906946960] [map_io]: mode: trinary
+[INFO] [1798358558.906951239] [map_io]: negate: 0
+[INFO] [1798358558.907126878] [map_io]: Loading image_file: /home/hv-06/rokey_ws/maps/first_map.pgm
+[INFO] [1798358558.908152711] [map_io]: Read map /home/hv-06/rokey_ws/maps/first_map.pgm: 145 X 271 map @ 0.05 m/cell
+[INFO] [1798358558.921856768] [robot6.lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[INFO] [1798358558.922089387] [robot6.amcl]: Configuring
+[INFO] [1798358558.922266925] [robot6.amcl]: initTransforms
+[INFO] [1798358558.953815932] [robot6.amcl]: initPubSub
+[INFO] [1798358558.976025752] [robot6.amcl]: Subscribed to map topic.
+[INFO] [1798358558.996548385] [robot6.lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[INFO] [1798358558.996919831] [robot6.map_server]: Activating
+[INFO] [1798358558.997195788] [robot6.map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1798358558.997355194] [robot6.amcl]: Received a 145 X 271 map @ 0.050 m/pix
+[INFO] [1798358559.118491529] [robot6.lifecycle_manager_localization]: Server map_server connected with bond.
+[INFO] [1798358559.118683303] [robot6.lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[INFO] [1798358559.118957333] [robot6.amcl]: Activating
+[INFO] [1798358559.119008843] [robot6.amcl]: Creating bond (amcl) to lifecycle manager.
+[INFO] [1798358559.232287464] [robot6.lifecycle_manager_localization]: Server amcl connected with bond.
+[INFO] [1798358559.232487955] [robot6.lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798358559.232563066] [robot6.lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798358601.588760004] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798358601.588973216] [robot6.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1798358601.589120944] [robot6.map_server]: Deactivating
+[INFO] [1798358601.589164456] [robot6.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798358601.599770917] [robot6.map_server]: Cleaning up
+[INFO] [1798358601.599864316] [robot6.map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798358601.599896902] [robot6.amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[INFO] [1798358601.599954785] [robot6.amcl]: Deactivating
+[INFO] [1798358601.600006886] [robot6.amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1798358601.610533575] [robot6.amcl]: Cleaning up
+[INFO] [1798358601.632718125] [robot6.lifecycle_manager_localization]: [34m[1mHave not received a heartbeat from map_server.[0m[0m
+[ERROR] [1798358601.632768497] [robot6.lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1798358601.632806998] [robot6.lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1798358601.632814898] [robot6.lifecycle_manager_localization]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1798358601.632821579] [robot6.lifecycle_manager_localization]: [34m[1mDeactivating amcl[0m[0m
+[INFO] [1798358601.658301549] [robot6.amcl]: Destroying bond (amcl) to lifecycle manager.
+[INFO] [1798358601.658337492] [robot6.lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[WARN] [1798358601.691727706] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358601.691758067] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358601.691773684] [robot6.amcl]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358601.692226534] [robot6.lifecycle_manager_localization]: Failed to change state for node: amcl
+[INFO] [1798358601.692280693] [robot6.lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[WARN] [1798358601.692507095] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358601.692538319] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358601.692545350] [robot6.map_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358601.692712401] [robot6.lifecycle_manager_localization]: Failed to change state for node: map_server
+[INFO] [1798358601.692728042] [robot6.lifecycle_manager_localization]: [34m[1mCleaning up amcl[0m[0m
+[WARN] [1798358601.692933168] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358601.692960101] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358601.692966664] [robot6.amcl]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798358601.693137657] [robot6.lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[WARN] [1798358601.693321923] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[WARN] [1798358601.693347576] [rcl_lifecycle]: No transition matching 2 found for current state unconfigured
+[ERROR] [1798358601.693353696] [robot6.map_server]: Unable to start transition 2 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[INFO] [1798358601.693704656] [robot6.lifecycle_manager_localization]: [34m[1mManaged nodes have been reset[0m[0m

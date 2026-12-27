@@ -18,6 +18,19 @@ def open_room_map():
 class SearchManagerTest(unittest.TestCase):
     """플로우차트의 C -> CTRV/CV -> SCAN(단일 웨이포인트 좌우 스캔) 순서대로 전환되는지 확인한다."""
 
+    def test_wait_until_first_detection(self):
+        """유실 탐색기는 추적 노드가 승인한 첫 관측을 받을 때까지 대기한다."""
+        robot = (0.0, 0.0, 0.0)  # 출발 위치에서 기다린다.
+        for webcam in (True, False):  # 유실 탐색기에 전달된 관측의 종류를 각각 확인한다.
+            with self.subTest(webcam=webcam):
+                mgr = RealSearchManager({'configured': False})  # 새 실행마다 처음부터 대기한다.
+                mgr.set_map(open_room_map())
+                mgr.set_waypoint(1.5, 0.0, 90.0, 15.0)  # 지도에서 위치를 찍어도 출발하면 안 된다.
+                for t in (0.0, 10.0, 600.0):
+                    self.assertEqual(mgr.step_lost(t, robot), ('WAIT', None, 'first_detection'))
+                mgr.observe_car(601.0, (1.0, 0.0), robot, using_webcam=webcam)  # 첫 발견
+                self.assertEqual(mgr.step_lost(620.0, robot)[0], 'WAYPOINT_MOVE')  # 실제 유실
+
     def test_prediction_then_waypoint_move_and_left_right_scan(self):
         """이동 중 놓치면 예상 경로를 먼저 따라가고, 그 뒤 지정 웨이포인트로 가서 ±15도 좌우 스캔해야 한다."""
         cfg = {'configured': True, 'x': -1.5, 'y': -1.2, 'yaw_deg': 135.0, 'sweep_deg': 15.0}

@@ -1,0 +1,36 @@
+1798359820.8613162 [INFO] [launch]: All log files can be found below /home/hv-06/.ros/log/2026-12-27-17-23-40-860754-hv-06-220514
+1798359820.8613954 [INFO] [launch]: Default logging verbosity is set to INFO
+1798359821.0691247 [INFO] [component_container_isolated-1]: process started with pid [220530]
+1798359822.5923610 [INFO] [mini_project.components]: /robot6/map_server 로드 확인
+1798359822.6066139 [INFO] [mini_project.components]: /robot6/amcl 로드 확인
+1798359822.6238449 [INFO] [mini_project.components]: /robot6/lifecycle_manager_localization 로드 확인
+1798359827.0819304 [INFO] [prepare_robot-2]: process started with pid [220550]
+1798359829.0779946 [INFO] [rviz2-3]: process started with pid [220586]
+1798359839.6742208 [INFO] [prepare_robot-2]: process has finished cleanly [pid 220550]
+1798359839.8709583 [INFO] [component_container_isolated-4]: process started with pid [220621]
+1798359841.4195335 [INFO] [mini_project.components]: /robot6/controller_server 로드 확인
+1798359841.4412923 [INFO] [mini_project.components]: /robot6/smoother_server 로드 확인
+1798359841.5080431 [INFO] [mini_project.components]: /robot6/planner_server 로드 확인
+1798359841.5352588 [INFO] [mini_project.components]: /robot6/route_server 로드 확인
+1798359841.5647423 [INFO] [mini_project.components]: /robot6/behavior_server 로드 확인
+1798359841.6128111 [INFO] [mini_project.components]: /robot6/waypoint_behavior_server 로드 확인
+1798359841.6815002 [INFO] [mini_project.components]: /robot6/velocity_smoother 로드 확인
+1798359841.7423203 [INFO] [mini_project.components]: /robot6/collision_monitor 로드 확인
+1798359841.8228605 [INFO] [mini_project.components]: /robot6/bt_navigator 로드 확인
+1798359841.9115109 [INFO] [mini_project.components]: /robot6/waypoint_follower 로드 확인
+1798359842.0299249 [INFO] [mini_project.components]: /robot6/docking_server 로드 확인
+1798359842.1391103 [INFO] [mini_project.components]: /robot6/lifecycle_manager_navigation 로드 확인
+1798359842.1519582 [INFO] [webcam_target-5]: process started with pid [220654]
+1798359842.1520681 [INFO] [object_depth-6]: process started with pid [220655]
+1798359842.1521237 [INFO] [dummy_obstacle-7]: process started with pid [220656]
+1798359842.1521671 [INFO] [pick_waypoint-8]: process started with pid [220657]
+1798359842.1522069 [INFO] [nav_follow_car-9]: process started with pid [220658]
+1798359842.6035800 [INFO] [pick_waypoint-8]: process has finished cleanly [pid 220657]
+1798359947.5914605 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1798359948.1764343 [INFO] [dummy_obstacle-7]: process has finished cleanly [pid 220656]
+1798359948.1765018 [INFO] [nav_follow_car-9]: process has finished cleanly [pid 220658]
+1798359948.1765382 [INFO] [object_depth-6]: process has finished cleanly [pid 220655]
+1798359948.2778704 [INFO] [webcam_target-5]: process has finished cleanly [pid 220654]
+1798359948.7484751 [ERROR] [rviz2-3]: process has died [pid 220586, exit code -6, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /tmp/tmpl1ojl8lk.rviz --ros-args -r __node:=rviz2 -r __ns:=/robot6 --params-file /tmp/launch_params_qjhl4amy -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798359949.7326281 [ERROR] [component_container_isolated-1]: process has died [pid 220530, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=localization_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmpe0e0lh80 -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798359950.7562597 [ERROR] [component_container_isolated-4]: process has died [pid 220621, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=nav2_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmp1myjdwza -r /robot6/global_costmap/scan:=/robot6/scan -r /robot6/local_costmap/scan:=/robot6/scan -r /robot6/global_costmap/dummy/points:=/robot6/dummy/points -r /robot6/local_costmap/dummy/points:=/robot6/dummy/points -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].

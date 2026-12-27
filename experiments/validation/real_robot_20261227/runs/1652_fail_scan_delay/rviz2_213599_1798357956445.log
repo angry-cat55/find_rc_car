@@ -1,0 +1,50 @@
+[INFO] [1798357956.713261575] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798357956.713307013] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1798357956.725385030] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798357956.783073884] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798357956.783296092] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798357956.789927250] [robot6.rviz2]: Subscribing to: /robot6/global_costmap/voxel_marked_cloud
+
+[INFO] [1798357956.799267015] [robot6.rviz2]: Subscribing to: /robot6/local_costmap/voxel_marked_cloud
+
+[INFO] [1798357956.803673280] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798357956.804718539] [robot6.rviz2]: Subscribing to: /robot6/global_costmap/voxel_marked_cloud
+
+[INFO] [1798357956.805800591] [robot6.rviz2]: Subscribing to: /robot6/local_costmap/voxel_marked_cloud
+
+[WARN] [1798357956.823121655] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2'. If this is due to multiple nodes with the same name then all logs for the logger named 'robot6.rviz2' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[WARN] [1798357956.827380812] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2'. If this is due to multiple nodes with the same name then all logs for the logger named 'robot6.rviz2' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[INFO] [1798357957.832238380] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357958.281699532] [rviz2]: Trying to create a map of size 145 x 271 using 1 swatches
+[INFO] [1798357962.833617195] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[ERROR] [1798357966.332844862] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1798357966.453104 but the latest data is at time 1798357966.325391, when looking up transform from frame [rplidar_link] to frame [map]
+[INFO] [1798357967.835169778] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357972.837464199] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357977.839168883] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357982.840773895] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357987.842755684] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357992.844277017] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798357997.845543921] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358002.846893933] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358004.279692347] [robot6.rviz2]: Message Filter dropping message: frame 'rplidar_link' at time 1798357965.287 for reason 'discarding message because the queue is full'
+[INFO] [1798358007.848184832] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358010.054238678] [rviz2]: Trying to create a map of size 50 x 50 using 1 swatches
+[INFO] [1798358012.849682074] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358017.851649182] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358022.853034958] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358026.717054128] [rviz2]: Trying to create a map of size 145 x 271 using 1 swatches
+[INFO] [1798358027.854620861] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358032.856142494] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358036.343310908] [robot6.rviz2]: Message Filter dropping message: frame 'odom' at time 1798358030.314 for reason 'discarding message because the queue is full'
+[INFO] [1798358037.857547521] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358042.859037753] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358047.860773316] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358052.862315474] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358057.863175974] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358062.864050507] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358067.865266145] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358072.866636197] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798358076.118869654] [robot6.rviz2]: Message Filter dropping message: frame 'odom' at time 1798358070.114 for reason 'discarding message because the queue is full'
