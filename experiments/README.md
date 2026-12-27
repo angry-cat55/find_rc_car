@@ -67,3 +67,30 @@ ROS 2 Jazzy에서 별도 임시 빌드 경로로 `colcon build --packages-select
 | ROS 2 패키지 빌드 | 임시 빌드 경로에서 `colcon build --packages-select mini_project` | **PASS** ([build.log](validation/fov_quick_pan_20261227/build.log)) |
 | Gazebo 좌우 급기동 화각 이탈 즉시 회전 재포착 및 미발견 시 CTRV 폴백 | 전방 추적 정차 후 RC카가 횡방향으로 급기동해 화각을 벗어날 때 즉시 `QUICK_PAN`(`±1.55 rad/s`) 발동·재포착 여부 및 `L` 장기 차단 시 최대 `45°`(`≤1.1초`) 확인 후 `PREDICTION CTRV` 전환 확인 | **PASS** (우측 이탈 `-1.55 rad/s` `0.07초` 재포착 / 좌측 이탈 `+1.55 rad/s` `0.13초` 재포착 / 장기 차단 시 `12.07초` `PREDICTION CTRV` 정상 전환, [gazebo_quick_pan.log](validation/fov_quick_pan_20261227/gazebo_quick_pan.log), [CSV](validation/fov_quick_pan_20261227/sim_20261227_053231_629117.csv), [회전 화면](validation/fov_quick_pan_20261227/quick_pan_active.png), [재포착 화면](validation/fov_quick_pan_20261227/quick_pan_reacquired.png)) |
 | 교육장 실물 터틀봇4 좌우 급기동 회전 재포착 주행 | 교육장 노트북에서 `ros2 launch mini_project navigation.launch.py follow:=true webcam:=true` 실행 후 RC카를 전방 카메라 좌우 밖으로 빠르게 통과시켜 단발 `Spin` 재포착 확인 필요 | **NOT RUN** (현재 PC에 실물 터틀봇4, OAK-D 센서, `first_map.yaml` 없음) |
+
+## 2026-12-27 · real_robot_20261227 (교육장 실물)
+
+기준 커밋 `1512abb`(`main`) 위의 변경이다. Ubuntu 24.04, ROS 2 Jazzy, TurtleBot4 `/robot6`, 무선 연결 PC, 교육장 [SLAM 지도](validation/real_robot_20261227/map/first_map.yaml)를 사용했다. 실물 주행은 미사용 코드를 빼기 전의 같은 패키지로 했고, 정리한 버전은 빌드·단위 테스트·PC 단독 실행만 했다.
+
+주행 명령은 `ros2 launch mini_project navigation.launch.py follow:=true webcam:=true`이다. 17:23 실행은 로봇 재부팅 뒤 `ROS_SUPER_CLIENT=False`를 적용했다. 17:33 실행의 환경 변수 값은 로그에 남지 않아 확인하지 못했다. 판정 기준은 Nav2 준비 완료, 웹캠 최초 발견 후 출동, 전방 추적 전환, 운행 중 1초 이상의 라이다 지연 경고 없음이다.
+
+| 실행 | 결과 | 확인한 내용 |
+|---|---|---|
+| [16:52](validation/real_robot_20261227/runs/1652_fail_scan_delay) | **FAIL** | 준비 약 86초. 출동 직후 라이다 지연이 최대 약 8초로 늘어 충돌 감시가 정지시킴 |
+| [17:10](validation/real_robot_20261227/runs/1710_fail_odom_timeout) | **FAIL** | Nav2가 `odom` TF를 60초 동안 받지 못해 시작 중단 |
+| [17:15](validation/real_robot_20261227/runs/1715_fail_scan_lost) | **FAIL** | Nav2는 준비됐지만 상태 응답 유실, 라이다 수신 중단 |
+| [17:23](validation/real_robot_20261227/runs/1723_pass) | **PASS** | 추적 노드 기준 약 18초에 준비, Nav2 목표 3회 도착 |
+| [17:33](validation/real_robot_20261227/runs/1733_pass) | **PASS (끝부분 실패 1회)** | 약 7초에 준비, Nav2 목표 10회 도착, 더미 최대 2개 등록. 느린 회전 1.65rad를 7.10초에 완료(평균 0.23rad/s), 다음 스캔 중 RC카 재발견. 종료 3초 전 `Failed to make progress`로 목표 1회 실패 |
+
+통신 원인 비교는 [요약 CSV](validation/real_robot_20261227/discovery/summary.csv)와 같은 폴더의 원본 로그에 있다. 이동 목표 없이 Nav2만 켰을 때 PC 내부 통신은 약 2.7초에 준비됐고, 로봇 discovery 서버를 거친 5회는 32~50초 안에 준비되지 않았다. 재부팅과 환경 변수를 함께 바꿨으므로 개선 원인은 하나로 확정하지 않는다.
+
+| 구분 | 결과 |
+|---|---|
+| `colcon build --packages-select mini_project` | **PASS** ([build.log](validation/real_robot_20261227/build.log)) |
+| `python3 -m pytest src/mini_project/test` | **PASS** 26/26 ([pytest.log](validation/real_robot_20261227/pytest.log)) |
+| `cd sim && python3 -m unittest test_lost tests/test_vision.py` | **PASS** 10/10 ([sim_unittest.log](validation/real_robot_20261227/sim_unittest.log)) |
+| 정리한 버전의 `dummy_check:=true rviz:=false` PC 단독 실행 (합성 TF) | **PASS** Nav2 전체 활성화 ([local_smoke.log](validation/real_robot_20261227/local_smoke.log)) |
+| 정리한 버전의 실물 주행 | **NOT RUN** |
+| 더미와 실제 최소 이격 거리 측정 | **NOT RUN** |
+
+실행에 쓴 전체 Nav2 수치는 [nav2_effective.yaml](validation/real_robot_20261227/config/nav2_effective.yaml)에 있다. 모델 비교 자료는 [전방 카메라](models/onboard_20261224)와 [고정 웹캠](models/webcam_20261223)에 있다. 이날의 다른 실행 로그는 교육장 PC의 `~/.ros/log/`에만 있고 업로드하지 않았다. 학습 이미지와 전체 학습 시도 자료도 용량 때문에 업로드하지 않았다.

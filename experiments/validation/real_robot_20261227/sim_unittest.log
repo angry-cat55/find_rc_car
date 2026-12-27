@@ -1,0 +1,15 @@
+test_fault_and_age (test_lost.TestLost.test_fault_and_age) ... ok
+test_reacquire (test_lost.TestLost.test_reacquire) ... ok
+test_stop (test_lost.TestLost.test_stop) ... ok
+test_straight (test_lost.TestLost.test_straight) ... ok
+test_turns (test_lost.TestLost.test_turns) ... ok
+test_wall (test_lost.TestLost.test_wall) ... ok
+test_center_depth_and_robot_rotation (tests.test_vision.VisionTest.test_center_depth_and_robot_rotation) ... ok
+test_depth_ignores_invalid_samples (tests.test_vision.VisionTest.test_depth_ignores_invalid_samples) ... ok
+test_detects_black_dummy_and_updates_avoidance_grid (tests.test_vision.VisionTest.test_detects_black_dummy_and_updates_avoidance_grid) ... ok
+test_fov_exit_quick_pan_vs_central_loss (tests.test_vision.VisionTest.test_fov_exit_quick_pan_vs_central_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.021s
+
+OK

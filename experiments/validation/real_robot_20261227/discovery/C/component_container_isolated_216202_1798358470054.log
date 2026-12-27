@@ -1,0 +1,365 @@
+[INFO] [1798358471.793650321] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[INFO] [1798358471.805170403] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798358471.805185279] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798358471.829050440] [robot6.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358471.837531843] [robot6.controller_server]: Creating controller server
+[INFO] [1798358471.863530373] [robot6.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358471.863913338] [robot6.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1798358471.886752541] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [1798358471.890029338] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798358471.890072323] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798358471.969777714] [robot6.smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358471.974008754] [robot6.smoother_server]: Creating smoother server
+[INFO] [1798358471.976924189] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[INFO] [1798358471.978182076] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798358471.978199682] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798358472.064779386] [robot6.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.067765072] [robot6.planner_server]: Creating
+[INFO] [1798358472.206545205] [robot6.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.208117572] [robot6.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1798358472.229472178] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[INFO] [1798358472.231790812] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798358472.231818388] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798358472.372811988] [robot6.route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.376269807] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[INFO] [1798358472.378531860] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358472.378575285] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358472.517140693] [robot6.behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.540247226] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358472.540346893] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358472.709133888] [robot6.waypoint_behavior_server]: 
+	waypoint_behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.716286680] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[INFO] [1798358472.717864360] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798358472.717883028] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798358472.863445082] [robot6.velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358472.867175717] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[INFO] [1798358472.871952693] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798358472.871967518] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798358473.061123020] [robot6.collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358473.064874053] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[INFO] [1798358473.069826536] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798358473.069855637] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798358473.359777327] [robot6.bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358473.364747559] [robot6.bt_navigator]: Creating
+[INFO] [1798358473.366654130] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[INFO] [1798358473.368523156] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798358473.368549030] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798358473.595940938] [robot6.waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358473.596874251] [robot6.waypoint_follower]: Creating
+[INFO] [1798358473.607215321] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[INFO] [1798358473.610395891] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798358473.610431193] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798358473.856895692] [robot6.docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358473.857021663] [robot6.docking_server]: Creating docking_server
+[INFO] [1798358473.876238612] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798358473.878139670] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358473.878189664] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358474.032911720] [robot6.lifecycle_manager_navigation]: Creating
+[INFO] [1798358474.058726619] [robot6.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798358474.469311434] [robot6.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798358474.469448045] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1798358474.470138957] [robot6.controller_server]: Configuring controller interface
+[INFO] [1798358474.470215686] [robot6.controller_server]: getting progress checker plugins..
+[INFO] [1798358474.470944677] [robot6.controller_server]: getting goal checker plugins..
+[INFO] [1798358474.471403448] [robot6.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1798358474.471514853] [robot6.local_costmap.local_costmap]: Configuring
+[INFO] [1798358474.582515722] [robot6.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1798358474.590248656] [robot6.local_costmap.local_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798358474.601548195] [robot6.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1798358474.601616124] [robot6.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1798358474.604047775] [robot6.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1798358474.681928931] [robot6.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1798358474.681990044] [robot6.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1798358474.683566369] [robot6.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798358474.683585195] [robot6.local_costmap.local_costmap]: Using plugin "dummy_layer"
+[INFO] [1798358474.689584606] [robot6.local_costmap.local_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798358474.746147432] [robot6.local_costmap.local_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798358475.243454134] [robot6.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1798358475.244481867] [robot6.controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1798358475.245734737] [robot6.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1798358475.247749099] [robot6.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1798358475.251891739] [robot6.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1798358475.267996580] [robot6.controller_server]: Setting transform_tolerance to 0.100000
+[INFO] [1798358475.391108863] [robot6.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1798358475.406053947] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.406539275] [robot6.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1798358475.408216989] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.418772966] [robot6.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1798358475.420441646] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.420920065] [robot6.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1798358475.422114708] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.422459892] [robot6.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1798358475.423402995] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.425871209] [robot6.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1798358475.426646159] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.426968455] [robot6.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1798358475.427534419] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358475.427554146] [robot6.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1798358475.550896994] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1798358475.551489886] [robot6.smoother_server]: Configuring smoother server
+[INFO] [1798358475.642232874] [robot6.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1798358475.644125418] [robot6.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1798358475.769582572] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1798358475.770383126] [robot6.planner_server]: Configuring
+[INFO] [1798358475.770501248] [robot6.global_costmap.global_costmap]: Configuring
+[INFO] [1798358475.894887192] [robot6.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1798358475.912367789] [robot6.global_costmap.global_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798358475.918487744] [robot6.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1798358475.918542597] [robot6.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1798358475.926339167] [robot6.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1798358476.013465095] [robot6.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1798358476.013523225] [robot6.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1798358476.015435744] [robot6.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798358476.015472137] [robot6.global_costmap.global_costmap]: Using plugin "dummy_layer"
+[INFO] [1798358476.032582865] [robot6.global_costmap.global_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798358476.095667445] [robot6.global_costmap.global_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798358476.659174677] [robot6.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1798358476.659260088] [robot6.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1798358476.661077560] [robot6.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1798358476.857468549] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1798358476.857908987] [robot6.route_server]: Configuring
+[INFO] [1798358477.210553688] [robot6.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1798358477.210633333] [robot6.route_server]: Configuring geojson graph file loader
+[INFO] [1798358477.210650354] [robot6.route_server]: No graph file provided to load yet.
+[INFO] [1798358477.221927715] [robot6.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1798358477.221998676] [robot6.route_server]: Configuring distance scorer.
+[INFO] [1798358477.223191056] [robot6.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[INFO] [1798358477.223231597] [robot6.route_server]: Configuring adjust edges scorer.
+[INFO] [1798358477.245568207] [robot6.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1798358477.245611607] [robot6.route_server]: Configuring Adjust speed limit operation.
+[INFO] [1798358477.259493003] [robot6.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1798358477.259577027] [robot6.route_server]: Configuring Rerouting service operation.
+[INFO] [1798358477.297238120] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1798358477.297632112] [robot6.behavior_server]: Configuring
+[INFO] [1798358477.340144310] [robot6.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1798358477.343007918] [robot6.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1798358477.345052369] [robot6.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1798358477.346802015] [robot6.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1798358477.348924076] [robot6.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1798358477.440401158] [robot6.behavior_server]: Configuring spin
+[INFO] [1798358477.689837278] [robot6.behavior_server]: Configuring backup
+[INFO] [1798358477.844192713] [robot6.behavior_server]: Configuring drive_on_heading
+[INFO] [1798358477.960172633] [robot6.behavior_server]: Configuring assisted_teleop
+[INFO] [1798358478.116922089] [robot6.behavior_server]: Configuring wait
+[INFO] [1798358478.225782930] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_behavior_server[0m[0m
+[INFO] [1798358478.226223285] [robot6.waypoint_behavior_server]: Configuring
+[INFO] [1798358478.283304257] [robot6.waypoint_behavior_server]: Creating behavior plugin waypoint_spin of type nav2_behaviors::Spin
+[INFO] [1798358478.370891257] [robot6.waypoint_behavior_server]: Configuring waypoint_spin
+[INFO] [1798358478.496392900] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1798358478.496786054] [robot6.velocity_smoother]: Configuring velocity smoother
+[INFO] [1798358478.558006546] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1798358478.558692459] [robot6.collision_monitor]: Configuring
+[INFO] [1798358478.699298338] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1798358478.723807449] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1798358478.724849538] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1798358478.737076473] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1798358478.852139844] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1798358478.852813364] [robot6.bt_navigator]: Configuring
+[INFO] [1798358478.910146167] [robot6.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1798358479.616426977] [robot6.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1798358479.980232429] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1798358479.980618562] [robot6.waypoint_follower]: Configuring
+[INFO] [1798358480.395880148] [robot6.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1798358480.396786175] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1798358480.396963937] [robot6.docking_server]: Configuring docking_server
+[INFO] [1798358480.396998314] [robot6.docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1798358480.849718737] [robot6.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1798358480.968290848] [robot6.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1798358480.968453442] [robot6.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1798358480.996083464] [robot6.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1798358480.996912503] [robot6.controller_server]: Activating
+[INFO] [1798358480.997039857] [robot6.local_costmap.local_costmap]: Activating
+[INFO] [1798358480.997068606] [robot6.local_costmap.local_costmap]: Checking transform
+[INFO] [1798358480.997166793] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358481.497392397] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358481.997467727] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358482.497374881] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358482.997215957] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358483.497338801] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358483.997384172] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358484.497320869] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358484.997346776] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358485.497377219] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358485.997394655] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358486.497313212] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358486.997362542] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358487.497385500] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358487.997318670] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358488.497354252] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358488.997401903] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358489.497482398] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358489.997339191] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358490.497343469] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358490.997303734] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358491.497358005] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358491.997338721] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358492.497333848] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358492.997367741] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358493.497385707] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358493.997314040] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358494.497340017] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358494.997250997] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358495.497329773] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358495.997403406] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358496.497356194] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358496.997253577] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358497.497330419] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358497.997208159] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358498.497329517] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358498.997233287] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358499.497199881] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358499.997263438] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358500.497265602] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358500.997223654] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358501.497337552] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358501.997325122] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358502.497224081] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358502.997294014] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358503.497303636] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358503.997202195] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358504.497229073] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358504.997290356] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358505.497192810] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358505.997225883] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358506.497247341] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358506.997318514] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358507.497238560] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358507.997355675] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358508.497220700] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358508.997334028] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358509.497224335] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358509.997319621] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358510.497232413] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358510.997232249] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358511.497242475] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358511.997344611] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358512.497448949] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358512.997254928] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358513.497223381] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358513.997346665] [robot6.local_costmap.local_costmap]: start
+[INFO] [1798358514.220235017] [robot6.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1798358514.367716746] [robot6.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1798358514.367848262] [robot6.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1798358514.369004053] [robot6.smoother_server]: Activating
+[INFO] [1798358514.369115223] [robot6.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1798358514.528889178] [robot6.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1798358514.528966830] [robot6.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1798358514.529633275] [robot6.planner_server]: Activating
+[INFO] [1798358514.529700243] [robot6.global_costmap.global_costmap]: Activating
+[INFO] [1798358514.529711994] [robot6.global_costmap.global_costmap]: Checking transform
+[INFO] [1798358514.529731506] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358515.030050448] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358515.529994833] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358515.997930486] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358516.030030254] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358516.530023471] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358517.029919825] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358517.530041631] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[WARN] [1798358517.997998194] [robot6.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[INFO] [1798358518.030001854] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358518.530012606] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358519.029982012] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358519.440746018] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798358519.440919744] [robot6.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1798358519.441036344] [robot6.controller_server]: Deactivating
+[INFO] [1798358519.441117749] [robot6.local_costmap.local_costmap]: Deactivating
+[INFO] [1798358519.529957009] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358519.598204228] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358519.608944003] [robot6.controller_server]: Cleaning up
+[INFO] [1798358519.610495947] [robot6.local_costmap.local_costmap]: Cleaning up
+[INFO] [1798358520.029919507] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358520.529987427] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358520.951866863] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358520.951929943] [robot6.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1798358520.951954251] [robot6.smoother_server]: Deactivating
+[INFO] [1798358520.951971956] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358520.962240188] [robot6.smoother_server]: Cleaning up
+[INFO] [1798358521.029963949] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358521.192926954] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358521.192975286] [robot6.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1798358521.192987345] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798358521.192996970] [robot6.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[INFO] [1798358521.193019397] [robot6.route_server]: Cleaning up
+[INFO] [1798358521.529859464] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358521.571098224] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798358521.571134579] [robot6.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[INFO] [1798358521.571155536] [robot6.behavior_server]: Cleaning up
+[INFO] [1798358521.602157343] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798358521.602200401] [robot6.waypoint_behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_behavior_server)
+[INFO] [1798358521.602227803] [robot6.waypoint_behavior_server]: Cleaning up
+[INFO] [1798358521.647652525] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358521.647702035] [robot6.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[INFO] [1798358521.647725881] [robot6.velocity_smoother]: Cleaning up
+[INFO] [1798358521.647745859] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358521.647753408] [robot6.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1798358521.647768642] [robot6.collision_monitor]: Cleaning up
+[INFO] [1798358521.647784520] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[INFO] [1798358521.647793759] [collision_monitor]: [scan]: Destroying Scan
+[INFO] [1798358521.683772952] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358521.683804312] [robot6.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1798358521.683831703] [robot6.bt_navigator]: Cleaning up
+[INFO] [1798358522.029939131] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358522.251850392] [robot6.bt_navigator]: Completed Cleaning up
+[INFO] [1798358522.251967584] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358522.251992675] [robot6.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[INFO] [1798358522.252045019] [robot6.waypoint_follower]: Cleaning up
+[INFO] [1798358522.419089942] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798358522.419162588] [robot6.docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[INFO] [1798358522.419188875] [robot6.docking_server]: Cleaning up docking_server
+[INFO] [1798358522.529933027] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358522.701077167] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[INFO] [1798358522.701135596] [robot6.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[INFO] [1798358523.029923875] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358523.529927132] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358524.029880110] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358524.530034025] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358525.030042925] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358525.530048153] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358526.029927893] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358526.529991831] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358527.029976271] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358527.530011710] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358528.030007013] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358528.529980573] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358529.029897529] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358529.529917449] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798358530.029961843] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist

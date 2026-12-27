@@ -11,10 +11,14 @@ from geometry_msgs.msg import PointStamped, PoseStamped  # 시각과 좌표계�
 from irobot_create_msgs.msg import DockStatus  # 도킹 여부와 로봇이 확인한 시각
 from lifecycle_msgs.srv import GetState  # AMCL과 Nav2의 준비 상태를 확인한다.
 from nav_msgs.msg import OccupancyGrid  # 웹캠이 계산한 위치가 주행할 수 있는 지도에 있는지 확인한다.
+from nav2_msgs.action import Spin  # 웨이포인트에서 사용할 느린 Nav2 회전 액션
+from builtin_interfaces.msg import Duration  # 회전의 제한 시간
+from rclpy.action import ActionClient  # 별도의 느린 회전 서버에 요청한다.
 from rclpy.executors import ExternalShutdownException
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy  # 마지막 도킹 상태도 받는다.
 from rclpy.signals import SignalHandlerOptions  # Ctrl+C 때 Nav2 목표를 먼저 취소한다.
 from rclpy.time import Time
+from std_msgs.msg import Bool  # 전방 카메라에서 더미의 거리를 확인했는지 받는다.
 import tf2_geometry_msgs  # PointStamped를 TF로 변환할 수 있게 등록한다.
 from tf2_ros import Buffer, TransformException, TransformListener
 from turtlebot4_navigation.turtlebot4_navigator import TurtleBot4Navigator
@@ -27,22 +31,31 @@ from mini_project.webcam_goal import map_cell, nearby_free_goal  # 웹캠 위치
 def wait_state(node, name):
     """서비스가 실제로 응답하고 원하는 상태가 될 때까지 기다린다."""
     client = node.create_client(GetState, f'{name}/get_state')
-    deadline = time.monotonic() + 45.0  # 시작 실패 후 무한 대기를 막는다.
+    # Nav2가 켜진 뒤에도 상태 응답이 밀릴 수 있어 추적 시작 전에 한 번 더 기다릴 여유를 둔다.
+    timeout = 90.0 if name == 'bt_navigator' else 45.0
+    deadline = time.monotonic() + timeout
+    state = '서비스 연결 대기'  # 실패 시 마지막으로 확인한 상황을 출력한다.
     try:
         while rclpy.ok():
             if time.monotonic() >= deadline:
-                raise RuntimeError(f'{name} 상태 확인 시간 초과. 위의 lifecycle_manager 로그를 확인하세요.')
+                raise RuntimeError(f'{name} 상태 확인 시간 초과 (마지막 상태 {state}).')
             node.get_logger().info(f'{name} 준비를 기다리는 중입니다.', throttle_duration_sec=5.0)
             if client.wait_for_service(timeout_sec=1.0):
                 future = client.call_async(GetState.Request())
-                rclpy.spin_until_future_complete(node, future, timeout_sec=2.0)
+                # 늦은 응답도 받을 수 있도록 남은 준비 시간 동안 같은 요청을 유지한다.
+                remaining = max(0.0, deadline - time.monotonic())
+                rclpy.spin_until_future_complete(node, future, timeout_sec=remaining)
                 if future.done():
                     state = future.result().current_state.label
                     if state == 'active':
                         return state
-                if not future.done():
-                    client.remove_pending_request(future)
-                rclpy.spin_once(node, timeout_sec=0.5)
+                else:
+                    state = '응답 지연'
+                    client.remove_pending_request(future)  # 끝난 요청은 더 이상 기다리지 않는다.
+                # 센서 메시지가 오면 spin_once가 즉시 끝나므로 실제 경과 시간으로 간격을 지킨다.
+                retry_at = time.monotonic() + 0.5
+                while rclpy.ok() and (remaining := retry_at - time.monotonic()) > 0:
+                    rclpy.spin_once(node, timeout_sec=remaining)  # 기다리는 동안에도 TF와 영상을 받는다.
     finally:
         node.destroy_client(client)
     raise ExternalShutdownException()
@@ -87,7 +100,7 @@ def wait_dock_status(node, statuses, newer_than=-1, expected=None):
 
 
 def prepare_robot(args=None):
-    """로봇이 출발 자세로 돌아오고 위치 추정이 준비되면 성공으로 종료한다."""
+    """도크에서 언도킹한 뒤 출발 좌표를 설정하고 지도 연결을 확인한다."""
     rclpy.init(args=args)
     node = TurtleBot4Navigator()
     statuses = deque(maxlen=64)  # 여러 발행자에서 받은 상태와 확인 시각을 기억한다.
@@ -114,21 +127,23 @@ def prepare_robot(args=None):
         node.info('맵과 AMCL이 활성화됐습니다.')
         status_sub = node.create_subscription(DockStatus, 'dock_status', receive_dock_status, dock_qos)
         node.info('로봇의 도킹 상태를 기다리는 중입니다.')
-        stamp, is_docked = wait_dock_status(node, statuses)
-        node.info(f'도킹 상태를 받았습니다. is_docked={is_docked}')
-        if not is_docked:  # 지금 도크 밖이라면 도킹부터 한다.
-            node.dock()  # 3_1_a 실습에서 사용한 TurtleBot4 API다.
+        stamp, started_docked = wait_dock_status(node, statuses)
+        if not started_docked:  # 도크 밖에서 시작하면 먼저 도킹한다.
+            node.info('도크 밖에 있어 먼저 도킹합니다.')
+            node.dock()
             stamp, _ = wait_dock_status(node, statuses, newer_than=stamp, expected=True)
-        node.undock()  # 도크에서 나와 지정된 출발 자세에 선다.
-        wait_dock_status(node, statuses, newer_than=stamp, expected=False)
-        node.destroy_subscription(status_sub)  # 언도킹이 확인되면 이 구독은 더 이상 필요 없다.
+        node.info('도킹을 확인했습니다. 언도킹합니다.')
+        node.undock()  # 두 경우 모두 도크에서 한 번만 출발한다.
+        wait_dock_status(node, statuses, newer_than=stamp, expected=False)  # 실제로 나온 뒤에 위치를 설정한다.
+        node.destroy_subscription(status_sub)  # 출발 준비가 끝나면 구독을 해제한다.
 
         wait_tf(node, buffer, 'odom', 'base_link')  # 로봇이 보내는 위치 정보를 확인한다.
-        if node.declare_parameter('auto_initial_pose', True).value:
+        auto_pose = node.declare_parameter('auto_initial_pose', True).value
+        if auto_pose:  # 기본 실행에서는 두 경우 모두 도크 앞 좌표를 자동 적용한다.
             node.info(f'언도킹 위치를 맵에 설정합니다. x={x}, y={y}, 각도={yaw}도')
             node.setInitialPose(node.getPoseStamped([x, y], yaw))  # 로봇을 돌리는 명령은 아니다.
         else:
-            node.info('RViz에서 2D Pose Estimate로 언도킹 후 실제 위치와 방향을 알려주세요.')
+            node.info('지도 위치를 기다립니다. RViz의 2D Pose Estimate로 현재 위치와 방향을 지정해 주세요.')
         wait_tf(node, buffer, 'map', 'base_link')  # AMCL이 맵과 로봇을 연결해야 다음으로 간다.
         node.info('위치 추정이 준비됐습니다. Nav2와 RC카 탐지를 시작합니다.')
         return 0
@@ -169,10 +184,14 @@ class NavFollowCar(TurtleBot4Navigator):
             raise ValueError('정차 거리와 RC카 유실 시간은 0보다 커야 합니다.')
 
         self.buffer = Buffer(node=self)
+        self.waypoint_spin_client = ActionClient(self, Spin, 'waypoint_spin')  # 느린 회전만 따로 요청한다.
         self.listener = TransformListener(self.buffer, self)  # 카메라와 로봇 위치를 map으로 바꾼다.
         self.create_subscription(PointStamped, 'object_depth/target_3d', self.receive_target, 1)
-        self.webcam_enabled = self.declare_parameter('webcam', False).value
+        self.dummy_unresolved = True  # 첫 거리 영상이 준비되기 전까지 이동을 보류한다.
+        self.create_subscription(Bool, 'object_depth/dummy_unresolved', self.receive_depth_status, 1)
+        self.webcam_enabled = self.declare_parameter('webcam', True).value
         self.webcam_target = None
+        self.ready_stamp = 0  # Nav2가 준비된 시각보다 오래된 웹캠 영상은 무시한다.
         self.static_map = None
         self.onboard_tracking = False  # 현재 전방 카메라가 추적을 맡고 있는지 기억한다.
         self.last_onboard_candidate = 0  # 전방 카메라에 연속해서 보일 때만 추적을 넘긴다.
@@ -215,12 +234,16 @@ class NavFollowCar(TurtleBot4Navigator):
         )
 
     def receive_webcam_target(self, msg):
+        if Time.from_msg(msg.header.stamp).nanoseconds <= self.ready_stamp:
+            return  # 준비 중에 찍힌 웹캠 좌표로 출발하지 않는다.
         if msg.header.frame_id == 'map' and all(math.isfinite(v) for v in (msg.point.x, msg.point.y)):
             self.webcam_target = msg  # 웹캠 노드가 이미 지도 좌표로 바꾼 점이다.
             self.get_logger().info(f'고정 웹캠 RC카 좌표 수신. x={msg.point.x:.2f}, y={msg.point.y:.2f}',
                                    throttle_duration_sec=3.0)
 
     def receive_target(self, msg):
+        if not self.search.seen_car:
+            return  # 웹캠으로 시작하기 전에는 전방 카메라의 RC카 좌표를 저장하지 않는다.
         stamp = Time.from_msg(msg.header.stamp).nanoseconds
         if stamp <= self.latest_stamp:
             return  # 이미 확인한 영상보다 늦게 도착한 과거 위치는 버린다.
@@ -230,6 +253,24 @@ class NavFollowCar(TurtleBot4Navigator):
             self.target = msg
         else:
             self.target = None  # 이번 영상에서 차를 잃으면 바로 멈추도록 한다.
+
+    def receive_depth_status(self, msg):
+        self.dummy_unresolved = msg.data  # 더미가 보이는데 거리가 없으면 정지한다.
+
+    def waypoint_spin(self, angle):
+        """느린 Nav2 Spin도 기존 목표 취소·결과 처리와 같은 방식으로 사용한다."""
+        goal = Spin.Goal()
+        goal.target_yaw = float(angle)
+        goal.time_allowance = Duration(sec=30)  # 느린 회전과 넓은 스캔을 고려한다.
+        future = self.waypoint_spin_client.send_goal_async(goal)
+        rclpy.spin_until_future_complete(self, future)
+        handle = future.result()
+        if handle is None or not handle.accepted:
+            self.get_logger().warning('웨이포인트 회전 요청이 거절됐습니다.')
+            return False
+        self.goal_handle = handle
+        self.result_future = handle.get_result_async()  # RC카 발견 시 기존 취소 로직이 사용한다.
+        return True
 
     def cancel_goal(self):
         if self.active_goal and not self.cancel_requested:
@@ -271,6 +312,11 @@ class NavFollowCar(TurtleBot4Navigator):
                     self.send_cancel_request()
             return  # 취소가 확인되기 전에는 새 목표를 보내지 않는다.
 
+        if self.dummy_unresolved:
+            self.cancel_goal()  # 웹캠 접근과 웨이포인트 탐색도 함께 멈춘다.
+            self.get_logger().warning('깊이 영상 또는 더미 거리 확인 대기 중', throttle_duration_sec=3.0)
+            return
+
         # 카메라가 찍은 시각부터 계산해 전송과 탐지에 걸린 시간까지 포함한다.
         age = (self.get_clock().now().nanoseconds - self.latest_stamp) / 1e9
         if self.target is not None and not -0.1 <= age <= self.lost_seconds:
@@ -288,7 +334,8 @@ class NavFollowCar(TurtleBot4Navigator):
                                           throttle_duration_sec=5.0)
                 if self.onboard_tracking and age <= 0.25 and now - self.last_tf_ok <= 0.25:
                     return  # 바로 직전까지 좌표가 유효했다면 잠깐 들어올 TF를 기다린다.
-        if car is not None and not self.onboard_tracking and self.webcam_enabled:
+        if car is not None and not self.onboard_tracking:
+            # 웹캠에서 전방 카메라로 넘길 때 연속 검출을 확인한다.
             previous_stamp = self.last_onboard_candidate
             self.last_onboard_candidate = self.latest_stamp
             # 같은 프레임을 여러 번 읽거나 한 프레임만 탐지된 경우에는 전환하지 않는다.
@@ -311,6 +358,8 @@ class NavFollowCar(TurtleBot4Navigator):
                 webcam_car = self.webcam_target.point
 
         using_webcam = car is None and webcam_car is not None
+        if not self.search.seen_car and not using_webcam:
+            return  # 시작 전에는 전방 단독 추적이나 유실 탐색을 실행하지 않는다.
         if using_webcam:
             if self.onboard_tracking:
                 if now - self.last_tf_ok < 0.6:
@@ -345,7 +394,7 @@ class NavFollowCar(TurtleBot4Navigator):
                     return
                 self.last_sent = now
                 self.last_goal = None
-                # 터틀봇4 최대 회전 속도(1.0 rad/s)로 빠져나간 쪽 최대 45도만 짧게 확인한다.
+                # 시야에서 빠르게 벗어난 경우 기존 Nav2 회전 속도를 유지한다.
                 if self.spin(spin_dist=float(target_data), time_allowance=2):
                     self.active_goal = True
                     self.active_mode = 'quick_pan'
@@ -356,6 +405,8 @@ class NavFollowCar(TurtleBot4Navigator):
             if action == 'HOLD':
                 return  # 0.6초 이내의 아주 짧은 깜빡임은 직전 동작을 유지한다.
             if action == 'WAIT':
+                if detail == 'first_detection':
+                    return  # 첫 발견 전에는 주행과 회전 명령을 보내지 않는다.
                 self.last_goal = None
                 self.cancel_goal()
                 self.get_logger().info(
@@ -399,11 +450,12 @@ class NavFollowCar(TurtleBot4Navigator):
                     return
                 if self.active_goal:
                     return  # 이번 방향의 좌/우 회전(Spin)이 끝날 때까지 기다린다(카메라 발견 시 즉시 취소됨).
-                if now - self.last_sent < 0.3 or not self.spin_client.server_is_ready():
+                if now - self.last_sent < 0.3 or not self.waypoint_spin_client.server_is_ready():
                     return
                 self.last_sent = now
                 self.last_goal = None
-                if self.spin(spin_dist=float(target_data), time_allowance=8):
+                # 넓은 좌우 스캔도 느린 속도에서 끝낼 수 있도록 충분히 기다린다.
+                if self.waypoint_spin(float(target_data)):
                     self.active_goal = True
                     self.active_mode = 'waypoint_scan'
                     self.get_logger().info(f'웨이포인트 좌우 스캔 회전 중 ({detail})', throttle_duration_sec=3.0)
@@ -411,8 +463,16 @@ class NavFollowCar(TurtleBot4Navigator):
             return
 
         # 카메라(전방 또는 웹캠)에서 새 프레임으로 RC카가 확인되면 예측기·방위각 이력에 한 번만 기록한다.
+        if using_webcam and map_cell(self.static_map, car.x, car.y) is None:
+            self.get_logger().warning('웹캠 좌표가 지도 밖이거나 지도를 아직 받지 못했습니다.',
+                                      throttle_duration_sec=5.0)
+            self.cancel_goal()
+            return  # 지도 밖의 좌표로 숨바꼭질을 시작하지 않는다.
         obs_stamp = Time.from_msg(self.webcam_target.header.stamp).nanoseconds if using_webcam else self.latest_stamp
         if obs_stamp != self.last_recorded_stamp:
+            if not self.search.seen_car:
+                self.latest_stamp = obs_stamp  # 시작보다 먼저 찍힌 전방 영상은 늦게 도착해도 버린다.
+                self.get_logger().info('고정 웹캠에서 RC카 첫 발견! 숨바꼭질을 시작합니다.')
             self.last_recorded_stamp = obs_stamp
             self.search.observe_car(now, (car.x, car.y), robot_pose_rad, using_webcam=using_webcam)
 
@@ -420,11 +480,6 @@ class NavFollowCar(TurtleBot4Navigator):
             self.cancel_goal()  # 빠른 회전 또는 스캔 중 RC카를 발견하면 즉시 회전을 멈추고 추적으로 복귀한다.
             return
 
-        if using_webcam and map_cell(self.static_map, car.x, car.y) is None:
-            self.get_logger().warning('웹캠 좌표가 지도 밖이거나 지도를 아직 받지 못했습니다.',
-                                      throttle_duration_sec=5.0)
-            self.cancel_goal()
-            return
         goal = approach_pose(robot.x, robot.y, car.x, car.y, self.stop_distance)
         if goal is None and using_webcam:
             # 이미 가까우면 더 전진하지 않고 차가 전방 카메라에 들어오도록 방향만 맞춘다.
@@ -481,7 +536,10 @@ def main(args=None):
         if not node.nav_to_pose_client.wait_for_server(timeout_sec=10.0):
             raise RuntimeError('Nav2 이동 목표 서버에 연결하지 못했습니다.')
         node.target = None  # 준비 끝나기 전에 받은 영상은 쓰지 않는다.
-        node.info('Nav2가 준비됐습니다. 카메라에서 RC카를 기다립니다.')
+        node.webcam_target = None  # 준비 중 수신한 웹캠 좌표도 비운다.
+        node.ready_stamp = node.get_clock().now().nanoseconds  # 두 카메라의 시작 시각을 맞춘다.
+        node.latest_stamp = node.ready_stamp  # 늦게 도착한 전방 영상도 걸러낸다.
+        node.info('Nav2 준비 완료. 고정 웹캠에 RC카가 보일 때까지 제자리에서 기다립니다.')
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.02)  # 새 영상과 취소 요청을 자주 확인한다.
             node.update_goal()

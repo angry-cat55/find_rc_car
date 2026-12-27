@@ -1,0 +1,9 @@
+[INFO] [1798359377.228265720] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359382.235886537] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359387.247399949] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359392.261709716] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359397.270093390] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359402.278703176] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359407.287699751] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[INFO] [1798359412.295715427] [robot6.nav_follow_car]: bt_navigator 준비를 기다리는 중입니다.
+[ERROR] [1798359467.717580323] [robot6.nav_follow_car]: bt_navigator 상태 확인 시간 초과 (마지막 상태 응답 지연).

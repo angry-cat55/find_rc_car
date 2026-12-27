@@ -1,0 +1,71 @@
+{
+  "gaps": {
+    "train_minus_val_map50_95": 0.19335591122844464,
+    "train_minus_test_map50_95": 0.007896555289128693,
+    "val_minus_test_map50_95": -0.18545935593931595,
+    "train_minus_val_rc_car_ap50_95": 0.06256154465638553,
+    "train_minus_test_rc_car_ap50_95": -0.01022072205433866,
+    "val_minus_test_rc_car_ap50_95": -0.07278226671072419
+  },
+  "available_splits": [
+    "val",
+    "test",
+    "train"
+  ],
+  "data_audit_warnings": [
+    "val has only 33 RC-car boxes; uncertainty is high.",
+    "test has only 17 RC-car boxes; uncertainty is high.",
+    "No capture-group manifest; independence not verified.",
+    "298 cross-split near-duplicate candidate pairs; inspect CSV before relying on metrics.",
+    "D retains previous image splits. Old test has been inspected; it is a reused diagnostic, not a fresh independent holdout."
+  ],
+  "seed_stability": {
+    "map50_95": {
+      "n": 3,
+      "mean": 0.6737666492781775,
+      "sample_std": 0.011311287046137743
+    },
+    "target_f1": {
+      "n": 3,
+      "mean": 0.7796977238639923,
+      "sample_std": 0.014148212800664622
+    },
+    "target_recall": {
+      "n": 3,
+      "mean": 1.0,
+      "sample_std": 0.0
+    },
+    "target_precision": {
+      "n": 3,
+      "mean": 0.6390856313497822,
+      "sample_std": 0.019076203336696185
+    },
+    "false_follow_rate": {
+      "n": 3,
+      "mean": 0.1716171617161716,
+      "sample_std": 0.015124012194573728
+    },
+    "selection_score": {
+      "n": 3,
+      "mean": 0.6938891430059065,
+      "sample_std": 0.019129981955393772
+    }
+  },
+  "architectures_compared": [
+    "yolo11n.pt",
+    "yolo11s.pt",
+    "yolov5nu.pt",
+    "yolov8n.pt"
+  ],
+  "common_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "completed_trials": 153,
+  "failed_trials": 0,
+  "selection_stage": "final",
+  "deadline": null,
+  "finished_at": "2026-12-24 18:22:03.993735",
+  "note": "Train/val gaps are descriptive, not proof of overfitting. Test reused after selection, not a fresh holdout. Inference speed excludes ROS/camera delays. Overall mAP between V1 and D is not directly comparable."
+}

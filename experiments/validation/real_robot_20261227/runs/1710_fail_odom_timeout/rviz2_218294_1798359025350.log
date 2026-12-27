@@ -1,0 +1,68 @@
+[INFO] [1798359025.634737303] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798359025.634820867] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1798359025.646549668] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798359025.705348354] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798359025.705581378] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798359025.709207027] [robot6.rviz2]: Subscribing to: /robot6/local_costmap/voxel_marked_cloud
+
+[INFO] [1798359025.718925728] [robot6.rviz2]: Subscribing to: /robot6/global_costmap/voxel_marked_cloud
+
+[INFO] [1798359025.723671947] [robot6.rviz2]: Subscribing to: /robot6/mobile_base/sensors/bumper_pointcloud
+
+[INFO] [1798359025.724546880] [robot6.rviz2]: Subscribing to: /robot6/local_costmap/voxel_marked_cloud
+
+[INFO] [1798359025.725544090] [robot6.rviz2]: Subscribing to: /robot6/global_costmap/voxel_marked_cloud
+
+[WARN] [1798359025.742741178] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2'. If this is due to multiple nodes with the same name then all logs for the logger named 'robot6.rviz2' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[WARN] [1798359025.747046531] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2'. If this is due to multiple nodes with the same name then all logs for the logger named 'robot6.rviz2' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[INFO] [1798359026.753137385] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359028.001990331] [rviz2]: Trying to create a map of size 145 x 271 using 1 swatches
+[INFO] [1798359031.754882328] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359036.756519599] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[ERROR] [1798359037.508651281] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1798359037.480272 but the latest data is at time 1798359037.431278, when looking up transform from frame [rplidar_link] to frame [map]
+[ERROR] [1798359039.348051399] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1798359037.750465 but the latest data is at time 1798359037.742640, when looking up transform from frame [rplidar_link] to frame [map]
+[INFO] [1798359041.758126672] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359046.759819499] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359051.761065456] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359056.763001760] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359061.764430187] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359066.765541604] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359071.767169167] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359076.768828362] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359078.446981756] [robot6.rviz2]: Message Filter dropping message: frame 'rplidar_link' at time 1798359036.327 for reason 'discarding message because the queue is full'
+[INFO] [1798359081.770507961] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359082.574818873] [robot6.rviz2]: Message Filter dropping message: frame 'rplidar_link' at time 1798359036.461 for reason 'discarding message because the queue is full'
+[INFO] [1798359086.772155959] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359091.773766540] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359096.775679860] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359101.777187460] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359106.778370737] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359111.779923978] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359116.781455774] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359121.783159228] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359126.785392124] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359131.786781652] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359133.359180507] [robot6.rviz2]: Message Filter dropping message: frame 'rplidar_link' at time 1798359036.584 for reason 'discarding message because the queue is full'
+[INFO] [1798359136.788008557] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359141.789239111] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359146.790615454] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359147.491203904] [robot6.rviz2]: Message Filter dropping message: frame 'rplidar_link' at time 1798359132.803 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359151.792155721] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359156.793705551] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359161.795569972] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359166.797364693] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359171.799080937] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359176.800655809] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359181.802353237] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359186.804007870] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359191.805704626] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359196.807855947] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359201.809541469] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359206.811384022] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359211.813060541] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359216.814779211] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359221.816249725] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359226.817774003] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.
+[INFO] [1798359231.819176628] [robot6.rviz2]: Waiting for the slam_toolbox node configuration.

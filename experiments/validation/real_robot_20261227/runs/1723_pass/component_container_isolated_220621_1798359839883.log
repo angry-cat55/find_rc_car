@@ -1,0 +1,545 @@
+[INFO] [1798359841.374348261] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[INFO] [1798359841.385257440] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798359841.385277234] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798359841.403911771] [robot6.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.407325665] [robot6.controller_server]: Creating controller server
+[INFO] [1798359841.418518660] [robot6.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.418882711] [robot6.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1798359841.419994477] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [1798359841.421218621] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798359841.421229197] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798359841.438992421] [robot6.smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.440263433] [robot6.smoother_server]: Creating smoother server
+[INFO] [1798359841.441577382] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[INFO] [1798359841.442147579] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798359841.442155555] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798359841.464066215] [robot6.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.465662141] [robot6.planner_server]: Creating
+[INFO] [1798359841.502843941] [robot6.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.503403509] [robot6.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1798359841.508501725] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[INFO] [1798359841.509892808] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798359841.509905072] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798359841.534334508] [robot6.route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.535841520] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[INFO] [1798359841.536687365] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359841.536696097] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359841.562179953] [robot6.behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.565262141] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359841.565300699] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798359841.607591623] [robot6.waypoint_behavior_server]: 
+	waypoint_behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.613323087] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[INFO] [1798359841.614229188] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798359841.614242489] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798359841.680845089] [robot6.velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.681978936] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[INFO] [1798359841.684040736] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798359841.684056350] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798359841.740828251] [robot6.collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.743836044] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[INFO] [1798359841.749338148] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798359841.749381506] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798359841.817685803] [robot6.bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.821369150] [robot6.bt_navigator]: Creating
+[INFO] [1798359841.823826996] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[INFO] [1798359841.825318875] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798359841.825336671] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798359841.906029327] [robot6.waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359841.906928739] [robot6.waypoint_follower]: Creating
+[INFO] [1798359841.912644627] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[INFO] [1798359841.915023660] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798359841.915042498] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798359842.023705328] [robot6.docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798359842.023762752] [robot6.docking_server]: Creating docking_server
+[INFO] [1798359842.030712491] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798359842.032094468] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359842.032140653] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798359842.128773110] [robot6.lifecycle_manager_navigation]: Creating
+[INFO] [1798359842.138740751] [robot6.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798359842.257635212] [robot6.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798359842.257679500] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1798359842.257876456] [robot6.controller_server]: Configuring controller interface
+[INFO] [1798359842.257905659] [robot6.controller_server]: getting progress checker plugins..
+[INFO] [1798359842.258280922] [robot6.controller_server]: getting goal checker plugins..
+[INFO] [1798359842.258518170] [robot6.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1798359842.258566853] [robot6.local_costmap.local_costmap]: Configuring
+[INFO] [1798359842.297271401] [robot6.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1798359842.303414455] [robot6.local_costmap.local_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798359842.309626627] [robot6.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1798359842.309659374] [robot6.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1798359842.312511528] [robot6.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1798359842.353053578] [robot6.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1798359842.353088154] [robot6.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1798359842.356533639] [robot6.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798359842.356561326] [robot6.local_costmap.local_costmap]: Using plugin "dummy_layer"
+[INFO] [1798359842.364572637] [robot6.local_costmap.local_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798359842.385024098] [robot6.local_costmap.local_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798359842.546834223] [robot6.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1798359842.547462162] [robot6.controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1798359842.548153416] [robot6.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1798359842.552578709] [robot6.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1798359842.555181763] [robot6.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1798359842.557132261] [robot6.controller_server]: Setting transform_tolerance to 0.100000
+[INFO] [1798359842.598823100] [robot6.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1798359842.600076351] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.600333096] [robot6.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1798359842.601375462] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.601629703] [robot6.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1798359842.602049799] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.602283137] [robot6.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1798359842.602998263] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.603227670] [robot6.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1798359842.603863316] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.604102090] [robot6.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1798359842.604607631] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.604836236] [robot6.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1798359842.605268709] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798359842.605291537] [robot6.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1798359842.648056602] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1798359842.648141278] [robot6.smoother_server]: Configuring smoother server
+[INFO] [1798359842.685844073] [robot6.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1798359842.688324300] [robot6.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1798359842.718974691] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1798359842.719105782] [robot6.planner_server]: Configuring
+[INFO] [1798359842.719142107] [robot6.global_costmap.global_costmap]: Configuring
+[INFO] [1798359842.772488722] [robot6.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1798359842.774109286] [robot6.global_costmap.global_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798359842.779363248] [robot6.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1798359842.779395296] [robot6.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1798359842.780587401] [robot6.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1798359842.809719651] [robot6.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1798359842.809757284] [robot6.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1798359842.810946243] [robot6.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798359842.810969202] [robot6.global_costmap.global_costmap]: Using plugin "dummy_layer"
+[INFO] [1798359842.813935375] [robot6.global_costmap.global_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798359842.837297451] [robot6.global_costmap.global_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798359843.008828022] [robot6.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1798359843.008862989] [robot6.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1798359843.009922220] [robot6.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1798359843.087303986] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1798359843.087397491] [robot6.route_server]: Configuring
+[INFO] [1798359843.184262427] [robot6.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1798359843.184297382] [robot6.route_server]: Configuring geojson graph file loader
+[INFO] [1798359843.184309099] [robot6.route_server]: No graph file provided to load yet.
+[INFO] [1798359843.188057657] [robot6.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1798359843.188088959] [robot6.route_server]: Configuring distance scorer.
+[INFO] [1798359843.188528531] [robot6.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[INFO] [1798359843.188546303] [robot6.route_server]: Configuring adjust edges scorer.
+[INFO] [1798359843.200187062] [robot6.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1798359843.200220729] [robot6.route_server]: Configuring Adjust speed limit operation.
+[INFO] [1798359843.203347850] [robot6.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1798359843.203374801] [robot6.route_server]: Configuring Rerouting service operation.
+[INFO] [1798359843.217145316] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1798359843.217284173] [robot6.behavior_server]: Configuring
+[INFO] [1798359843.231374840] [robot6.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1798359843.232622136] [robot6.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1798359843.233660627] [robot6.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1798359843.234714667] [robot6.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1798359843.236386436] [robot6.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1798359843.254279302] [robot6.behavior_server]: Configuring spin
+[INFO] [1798359843.287272517] [robot6.behavior_server]: Configuring backup
+[INFO] [1798359843.331941562] [robot6.behavior_server]: Configuring drive_on_heading
+[INFO] [1798359843.373135290] [robot6.behavior_server]: Configuring assisted_teleop
+[INFO] [1798359843.425388668] [robot6.behavior_server]: Configuring wait
+[INFO] [1798359843.466909963] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_behavior_server[0m[0m
+[INFO] [1798359843.467024773] [robot6.waypoint_behavior_server]: Configuring
+[INFO] [1798359843.480207488] [robot6.waypoint_behavior_server]: Creating behavior plugin waypoint_spin of type nav2_behaviors::Spin
+[INFO] [1798359843.500045023] [robot6.waypoint_behavior_server]: Configuring waypoint_spin
+[INFO] [1798359843.547901175] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1798359843.548069862] [robot6.velocity_smoother]: Configuring velocity smoother
+[INFO] [1798359843.568685304] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1798359843.568941110] [robot6.collision_monitor]: Configuring
+[INFO] [1798359843.584158743] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1798359843.593768416] [collision_monitor]: [dummy_cloud]: Creating PointCloud
+[INFO] [1798359843.609684026] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1798359843.609833610] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1798359843.614509979] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1798359843.677870609] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1798359843.678280065] [robot6.bt_navigator]: Configuring
+[INFO] [1798359843.705931230] [robot6.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1798359843.965648638] [robot6.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1798359844.211063027] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1798359844.211264860] [robot6.waypoint_follower]: Configuring
+[INFO] [1798359844.412017604] [robot6.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1798359844.414357657] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1798359844.414642894] [robot6.docking_server]: Configuring docking_server
+[INFO] [1798359844.414732146] [robot6.docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1798359844.596183845] [robot6.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1798359844.712803852] [robot6.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1798359844.712911543] [robot6.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1798359844.724027316] [robot6.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1798359844.724347960] [robot6.controller_server]: Activating
+[INFO] [1798359844.724467780] [robot6.local_costmap.local_costmap]: Activating
+[INFO] [1798359844.724492314] [robot6.local_costmap.local_costmap]: Checking transform
+[INFO] [1798359844.724577322] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359845.224609522] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359845.724602229] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359846.210647521] [robot6.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 145 X 271 at 0.050000 m/pix
+[INFO] [1798359846.216390391] [robot6.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 145 X 271 at 0.050000 m/pix
+[INFO] [1798359846.224701930] [robot6.local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359846.724722627] [robot6.local_costmap.local_costmap]: start
+[ERROR] [1798359847.230056289] [robot6.local_costmap.local_costmap]: StaticLayer: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1798359847.259155206] [robot6.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1798359847.280940231] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359846.649 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359847.390217689] [robot6.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1798359847.390277301] [robot6.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1798359847.390689387] [robot6.smoother_server]: Activating
+[INFO] [1798359847.390730355] [robot6.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[ERROR] [1798359847.539577554] [robot6.local_costmap.local_costmap]: StaticLayer: "map" passed to lookupTransform argument target_frame does not exist. 
+[INFO] [1798359847.567887544] [robot6.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1798359847.567956343] [robot6.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1798359847.568505111] [robot6.planner_server]: Activating
+[INFO] [1798359847.568634230] [robot6.global_costmap.global_costmap]: Activating
+[INFO] [1798359847.568659628] [robot6.global_costmap.global_costmap]: Checking transform
+[INFO] [1798359847.568693733] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798359848.068943113] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1798359847.440781 but the earliest data is at time 1798359848.284592, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798359848.568835445] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1798359847.729339 but the earliest data is at time 1798359848.284592, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798359849.068793038] [robot6.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1798359848.238207 but the earliest data is at time 1798359848.284592, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798359849.568937933] [robot6.global_costmap.global_costmap]: start
+[INFO] [1798359850.274153185] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359849.618 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359850.591840910] [robot6.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1798359850.603930987] [robot6.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1798359850.745614514] [robot6.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1798359850.745724253] [robot6.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[INFO] [1798359850.746526149] [robot6.route_server]: Activating
+[INFO] [1798359850.747101492] [robot6.route_server]: Creating bond (route_server) to lifecycle manager.
+[INFO] [1798359850.877186777] [robot6.lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1798359850.877292811] [robot6.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1798359850.878019200] [robot6.behavior_server]: Activating
+[INFO] [1798359850.878079218] [robot6.behavior_server]: Activating spin
+[INFO] [1798359850.878145194] [robot6.behavior_server]: Activating backup
+[INFO] [1798359850.878176248] [robot6.behavior_server]: Activating drive_on_heading
+[INFO] [1798359850.878205894] [robot6.behavior_server]: Activating assisted_teleop
+[INFO] [1798359850.878235009] [robot6.behavior_server]: Activating wait
+[INFO] [1798359850.878274340] [robot6.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1798359851.004242835] [robot6.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1798359851.004288183] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_behavior_server[0m[0m
+[INFO] [1798359851.004691881] [robot6.waypoint_behavior_server]: Activating
+[INFO] [1798359851.004729995] [robot6.waypoint_behavior_server]: Activating waypoint_spin
+[INFO] [1798359851.004749944] [robot6.waypoint_behavior_server]: Creating bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798359851.136638337] [robot6.lifecycle_manager_navigation]: Server waypoint_behavior_server connected with bond.
+[INFO] [1798359851.136748785] [robot6.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1798359851.137469281] [robot6.velocity_smoother]: Activating
+[INFO] [1798359851.137608178] [robot6.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798359851.270810436] [robot6.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1798359851.270903628] [robot6.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[INFO] [1798359851.271351938] [robot6.collision_monitor]: Activating
+[INFO] [1798359851.271493515] [robot6.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1798359851.417988871] [robot6.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1798359851.418027408] [robot6.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1798359851.418308338] [robot6.bt_navigator]: Activating
+[INFO] [1798359852.533821825] [robot6.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1798359852.700320380] [robot6.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1798359852.700395769] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1798359852.701085514] [robot6.waypoint_follower]: Activating
+[INFO] [1798359852.701171467] [robot6.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798359852.831860026] [robot6.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1798359852.831897916] [robot6.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[INFO] [1798359852.832317511] [robot6.docking_server]: Activating docking_server
+[INFO] [1798359852.953087931] [robot6.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[INFO] [1798359853.113014076] [robot6.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[INFO] [1798359853.113085186] [robot6.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798359853.113145597] [robot6.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798359853.248182407] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359851.437 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359856.498086888] [robot6.local_costmap.local_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359852.983 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359867.873317997] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359857.839243, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359868.873800172] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359858.829335, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359869.873721074] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359859.839292, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359870.873934901] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359860.739192, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359871.873483571] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359861.839313, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359872.873526454] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359862.829184, when looking up transform from frame [base_link] to frame [map]
+
+[ERROR] [1798359873.874247495] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359856.697285 but the earliest data is at time 1798359863.840160, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359885.736985024] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359885.419 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[ERROR] [1798359885.872528554] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 1798359885.840480 but the earliest data is at time 1798359886.283741, when looking up transform from frame [base_link] to frame [map]
+
+[INFO] [1798359886.150453311] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'base_link' at time 1798359885.599 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359915.303175454] [robot6.bt_navigator]: Begin navigating from current location (0.00, -0.00) to (-0.80, 1.11)
+[INFO] [1798359915.323987499] [robot6.controller_server]: Received a goal, begin computing control effort.
+[WARN] [1798359915.324032796] [robot6.controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[WARN] [1798359915.324052425] [robot6.controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[INFO] [1798359915.403468794] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359915.403628114] [robot6.bt_navigator]: Begin navigating from current location (0.00, -0.00) to (-1.05, 1.01)
+[ERROR] [1798359915.539935416] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359915.337728 but the latest data is at time 1798359915.232409, when looking up transform from frame [odom] to frame [base_link]
+[WARN] [1798359915.539999073] [robot6.collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[INFO] [1798359915.574346969] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359915.591249787] [robot6.collision_monitor]: Robot to continue normal operation
+[INFO] [1798359915.824346650] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359916.024273296] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359916.224255114] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359916.474278729] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359916.674274627] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359916.924360087] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359917.124283351] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359917.374359249] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359917.574351262] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359917.824281664] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359918.024280458] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359918.274241472] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359918.474275407] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359918.724422741] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359918.924372562] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359919.174347633] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359919.283465212] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359919.283565500] [robot6.bt_navigator]: Begin navigating from current location (-0.80, 0.40) to (-1.26, 1.15)
+[INFO] [1798359919.374243222] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359919.583922269] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359919.584059270] [robot6.bt_navigator]: Begin navigating from current location (-0.86, 0.46) to (-1.27, 1.10)
+[INFO] [1798359919.624274245] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359919.824249641] [robot6.controller_server]: Passing new path to controller.
+[ERROR] [1798359919.903741711] [robot6.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1798359919.903910365] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359919.904041264] [robot6.bt_navigator]: Goal canceled
+[INFO] [1798359919.924368956] [robot6.controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1798359919.924402929] [robot6.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359920.182730356] [robot6.bt_navigator]: Begin navigating from current location (-0.97, 0.56) to (-1.35, 1.25)
+[INFO] [1798359920.203362783] [robot6.controller_server]: Received a goal, begin computing control effort.
+[INFO] [1798359920.392980119] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359920.393128903] [robot6.bt_navigator]: Begin navigating from current location (-0.98, 0.57) to (-1.46, 1.39)
+[INFO] [1798359920.453670709] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359920.603116861] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359920.603251407] [robot6.bt_navigator]: Begin navigating from current location (-0.99, 0.57) to (-1.59, 1.58)
+[INFO] [1798359920.703752166] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359920.903796493] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359921.153775672] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359921.353777070] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359921.383007157] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359921.383273815] [robot6.bt_navigator]: Begin navigating from current location (-1.13, 0.65) to (-1.82, 1.62)
+[INFO] [1798359921.603680184] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359921.803671367] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.053713063] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.253677098] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.333087567] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359922.333471476] [robot6.bt_navigator]: Begin navigating from current location (-1.36, 0.77) to (-1.70, 1.36)
+[INFO] [1798359922.503749521] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.703688162] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.953672173] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359922.982989557] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359922.983096967] [robot6.bt_navigator]: Begin navigating from current location (-1.49, 0.87) to (-1.74, 1.61)
+[INFO] [1798359923.153714631] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359923.183011820] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359923.183116147] [robot6.bt_navigator]: Begin navigating from current location (-1.50, 0.92) to (-1.68, 1.69)
+[INFO] [1798359923.393076990] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359923.393204688] [robot6.bt_navigator]: Begin navigating from current location (-1.53, 0.95) to (-1.67, 1.82)
+[INFO] [1798359923.403681151] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359923.603084887] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359923.603236405] [robot6.bt_navigator]: Begin navigating from current location (-1.56, 0.99) to (-1.62, 1.95)
+[INFO] [1798359923.603682662] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359923.853684928] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359924.053672964] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359924.283021779] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359924.283176524] [robot6.bt_navigator]: Begin navigating from current location (-1.63, 1.15) to (-1.49, 1.87)
+[INFO] [1798359924.303744666] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359924.503709969] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359924.753695071] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359924.953700442] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359925.203681722] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359925.403664497] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359925.653744904] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359925.853852973] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359925.883018889] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359925.883112668] [robot6.bt_navigator]: Begin navigating from current location (-1.63, 1.55) to (-0.87, 2.36)
+[INFO] [1798359926.103712974] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359926.303720141] [robot6.controller_server]: Passing new path to controller.
+[ERROR] [1798359926.493209801] [robot6.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1798359926.493272180] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359926.493361295] [robot6.bt_navigator]: Goal canceled
+[INFO] [1798359926.495301463] [robot6.behavior_server]: Running spin
+[INFO] [1798359926.495366658] [robot6.behavior_server]: Turning -0.76 for spin behavior.
+[INFO] [1798359926.503671603] [robot6.controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1798359926.503704725] [robot6.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359926.795460080] [robot6.behavior_server]: Canceling spin
+[INFO] [1798359926.795538255] [robot6.behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359926.797598132] [robot6.bt_navigator]: Begin navigating from current location (-1.55, 1.73) to (-0.57, 2.41)
+[INFO] [1798359926.818296084] [robot6.controller_server]: Received a goal, begin computing control effort.
+[INFO] [1798359927.007850196] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359927.008003016] [robot6.bt_navigator]: Begin navigating from current location (-1.55, 1.72) to (-0.63, 2.37)
+[INFO] [1798359927.068597841] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359927.207861916] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359927.208048473] [robot6.bt_navigator]: Begin navigating from current location (-1.54, 1.73) to (-0.39, 2.56)
+[INFO] [1798359927.318602092] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359927.518608586] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359927.577862794] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359927.578002605] [robot6.bt_navigator]: Begin navigating from current location (-1.47, 1.81) to (-0.65, 2.50)
+[INFO] [1798359927.768612316] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359927.968607699] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359928.187828810] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359928.187934708] [robot6.bt_navigator]: Begin navigating from current location (-1.35, 1.90) to (-0.07, 3.52)
+[INFO] [1798359928.218626903] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359928.418727440] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359928.668701325] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359928.868836793] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359929.118626988] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359929.318718284] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359929.568598303] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359929.768598913] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359930.018652549] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359930.218603924] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359930.468603877] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359930.517860424] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359930.518053845] [robot6.bt_navigator]: Begin navigating from current location (-0.82, 1.95) to (-0.82, 1.95)
+[INFO] [1798359930.668599686] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359930.918638572] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359931.118737743] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359931.368710842] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359931.568601836] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359931.818605039] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359932.018721021] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359932.268709144] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359932.468603661] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359932.517886584] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359932.518130498] [robot6.bt_navigator]: Begin navigating from current location (-0.71, 1.92) to (-0.07, 3.52)
+[INFO] [1798359932.718763314] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359932.918719702] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359933.168711256] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359933.368609907] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359933.618623864] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359933.818630324] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359934.068598871] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359934.268604962] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359934.518622287] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359934.718700657] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359934.968598161] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359935.168600991] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359935.418624706] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359935.618624669] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359935.868605364] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359936.068606964] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359936.278187522] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359936.278282294] [robot6.bt_navigator]: Begin navigating from current location (-0.37, 1.95) to (-0.32, 2.22)
+[INFO] [1798359936.318619295] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359936.477877622] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359936.478025670] [robot6.bt_navigator]: Begin navigating from current location (-0.35, 1.99) to (-0.33, 2.10)
+[INFO] [1798359936.518604541] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359936.768605276] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359936.768834659] [robot6.controller_server]: Reached the goal!
+[INFO] [1798359936.807894214] [robot6.bt_navigator]: Goal succeeded
+[INFO] [1798359937.278798455] [robot6.bt_navigator]: Begin navigating from current location (-0.32, 2.09) to (0.35, 3.14)
+[INFO] [1798359937.299625954] [robot6.controller_server]: Received a goal, begin computing control effort.
+[ERROR] [1798359937.499387311] [robot6.bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[INFO] [1798359937.499579904] [robot6.bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359937.499804906] [robot6.controller_server]: Cancellation was successful. Stopping the robot.
+[INFO] [1798359937.499849820] [robot6.controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[INFO] [1798359937.499814938] [robot6.bt_navigator]: Goal canceled
+[INFO] [1798359937.678226319] [robot6.bt_navigator]: Begin navigating from current location (-0.31, 2.10) to (0.34, 3.16)
+[INFO] [1798359937.698845910] [robot6.controller_server]: Received a goal, begin computing control effort.
+[INFO] [1798359937.949250636] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359938.149116874] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359938.188410308] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359938.188519572] [robot6.bt_navigator]: Begin navigating from current location (-0.29, 2.16) to (0.35, 3.21)
+[INFO] [1798359938.398594787] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359938.398728560] [robot6.bt_navigator]: Begin navigating from current location (-0.26, 2.21) to (0.31, 3.23)
+[INFO] [1798359938.399121881] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359938.599235173] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359938.688470411] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359938.688627173] [robot6.bt_navigator]: Begin navigating from current location (-0.23, 2.28) to (0.24, 3.23)
+[INFO] [1798359938.849159730] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359939.049147773] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359939.299160685] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359939.448576804] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359939.448678862] [robot6.bt_navigator]: Begin navigating from current location (-0.14, 2.45) to (0.19, 3.15)
+[INFO] [1798359939.499166641] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359939.749261943] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359939.949156465] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359940.199155491] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359940.399158003] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359940.599245431] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359940.849145884] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359941.049159519] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359941.128551117] [robot6.bt_navigator]: Received goal preemption request
+[INFO] [1798359941.128801323] [robot6.bt_navigator]: Begin navigating from current location (0.01, 2.82) to (0.16, 3.11)
+[INFO] [1798359941.299157367] [robot6.controller_server]: Passing new path to controller.
+[INFO] [1798359941.499180109] [robot6.controller_server]: Reached the goal!
+[INFO] [1798359941.509057613] [robot6.controller_server]: Received a goal, begin computing control effort.
+[INFO] [1798359941.509287112] [robot6.controller_server]: Reached the goal!
+[INFO] [1798359941.538636331] [robot6.bt_navigator]: Goal succeeded
+[INFO] [1798359941.889516494] [robot6.bt_navigator]: Begin navigating from current location (0.06, 2.93) to (0.13, 3.07)
+[INFO] [1798359941.910120930] [robot6.controller_server]: Received a goal, begin computing control effort.
+[INFO] [1798359941.910232103] [robot6.controller_server]: Reached the goal!
+[INFO] [1798359941.939897838] [robot6.bt_navigator]: Goal succeeded
+[INFO] [1798359947.591283422] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798359947.591339765] [robot6.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1798359947.591427332] [robot6.controller_server]: Deactivating
+[INFO] [1798359947.591485892] [robot6.local_costmap.local_costmap]: Deactivating
+[INFO] [1798359947.740348916] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798359947.751118492] [robot6.controller_server]: Cleaning up
+[INFO] [1798359947.751644248] [robot6.local_costmap.local_costmap]: Cleaning up
+[INFO] [1798359947.802794708] [robot6.global_costmap.global_costmap]: Message Filter dropping message: frame 'rplidar_link' at time 1798359947.494 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1798359947.913269539] [robot6.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[ERROR] [1798359947.913290623] [robot6.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1798359947.913315663] [robot6.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1798359947.913320634] [robot6.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1798359947.913323395] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[INFO] [1798359947.913627924] [robot6.docking_server]: Deactivating docking_server
+[ERROR] [1798359947.990211867] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359947.787725 but the latest data is at time 1798359947.633134, when looking up transform from frame [odom] to frame [base_link]
+[WARN] [1798359947.990334444] [robot6.collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[INFO] [1798359948.065089649] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[ERROR] [1798359948.194771949] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359947.992652 but the latest data is at time 1798359947.733172, when looking up transform from frame [odom] to frame [base_link]
+[INFO] [1798359948.205751946] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1798359948.205949090] [robot6.waypoint_follower]: Deactivating
+[INFO] [1798359948.205987537] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798359948.288892852] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798359948.288916057] [robot6.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1798359948.288928013] [robot6.smoother_server]: Deactivating
+[INFO] [1798359948.288935839] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798359948.299132662] [robot6.smoother_server]: Cleaning up
+[INFO] [1798359948.370975023] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1798359948.371181248] [robot6.bt_navigator]: Deactivating
+[INFO] [1798359948.371213870] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[ERROR] [1798359948.397481684] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359948.195096 but the latest data is at time 1798359947.833658, when looking up transform from frame [odom] to frame [base_link]
+[INFO] [1798359948.402858116] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798359948.402888324] [robot6.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1798359948.402907218] [robot6.planner_server]: Deactivating
+[INFO] [1798359948.402940921] [robot6.global_costmap.global_costmap]: Deactivating
+[INFO] [1798359948.520760263] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[INFO] [1798359948.569780494] [robot6.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1798359948.569896695] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798359948.580357094] [robot6.planner_server]: Cleaning up
+[ERROR] [1798359948.601682182] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359948.397685 but the latest data is at time 1798359947.833658, when looking up transform from frame [odom] to frame [base_link]
+[INFO] [1798359948.735211685] [robot6.global_costmap.global_costmap]: Cleaning up
+[ERROR] [1798359948.805208555] [getTransform]: Failed to get "rplidar_link"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1798359948.602001 but the latest data is at time 1798359948.493803, when looking up transform from frame [odom] to frame [base_link]

@@ -1,0 +1,57 @@
+{
+  "args": {
+    "data": "/home/mu-06/Downloads/combined_carcar_dataset_v2_D/data.yaml",
+    "output": "/home/mu-06/Downloads/combined_amr_d_runs",
+    "deadline": "none",
+    "max_trials": 120,
+    "screen_top": 18,
+    "final_top": 4,
+    "search_epochs": 20,
+    "screen_epochs": 60,
+    "final_epochs": 150,
+    "reserve_min": 5.0,
+    "device": "0",
+    "workers": 4,
+    "eval_imgsz": 640,
+    "confidence": 0.5,
+    "false_follow_penalty": 0.5,
+    "seed": 42,
+    "stability_penalty": 0.25,
+    "v1_weights": "/home/mu-06/Downloads/combined_amr_runs/20261224_103725_425225/trials/final_T109_seed42/weights/best.pt",
+    "skip_v1_comparison": false,
+    "reference_only": false,
+    "repeat_seeds": [
+      123,
+      2026
+    ],
+    "audit_only": false,
+    "strict_audit": false
+  },
+  "torch": "2.16.0+cu132",
+  "ultralytics": "8.4.254",
+  "deadline": null,
+  "train_cutoff": null,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "reference": {
+    "trial": "REF_T109",
+    "model": "yolov5nu.pt",
+    "mode": "matched_reference",
+    "imgsz": 640,
+    "batch": 16,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "weight_decay": 0.002,
+    "freeze": 0,
+    "cos_lr": false,
+    "aug": "light"
+  },
+  "stage_method": "independent pretrained retraining",
+  "selection": "validation only: common seeds mean score minus stability penalty times sample std; primary seed checkpoint",
+  "selection_confidence": 0.5,
+  "evaluation_imgsz": 640,
+  "test_status": "reused diagnostic; not independent"
+}

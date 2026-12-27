@@ -85,6 +85,7 @@ class RealSearchManager:
     """플로우차트(추적 -> CV/CTRV 예상 경로 이동 -> 지정 웨이포인트 좌우 스캔) 상태 관리자다."""
 
     def __init__(self, waypoint_cfg, lookahead_dist=0.35, arrival_radius=0.26):
+        self.seen_car = False  # 실행 후 처음 RC카를 발견할 때까지 탐색하지 않는다.
         self.lost = LostPath()  # 팀원의 CV/CTRV 유실 예측기 인스턴스
         self.fov_recovery = RealFovExitRecovery()  # 화각 경계로 빠르게 벗어났을 때 먼저 고개를 돌리는 복구기
         self.grid = None  # SLAM OccupancyGrid에서 변환한 StaticGrid
@@ -112,6 +113,7 @@ class RealSearchManager:
 
     def observe_car(self, now_sec, car_xy, robot_pose_rad=None, using_webcam=False):
         """카메라나 웹캠에 RC카가 보일 때마다 위치·방위각 이력을 기록해 다음 유실 대응을 준비한다."""
+        self.seen_car = True  # 추적 노드가 웹캠 시작을 확인한 뒤부터 유실 탐색을 허용한다.
         self.arrived_waypoint = False  # 추적 중이므로 웨이포인트 도착 상태 해제
         self.scan_dir = 1  # 다음 스캔은 다시 정해진 방향부터 시작
         self.fov_recovery.observe(now_sec, car_xy, robot_pose_rad, using_webcam=using_webcam)
@@ -123,6 +125,8 @@ class RealSearchManager:
 
     def step_lost(self, now_sec, robot_pose_rad):
         """양쪽 카메라에서 놓쳤을 때 수행할 행동(QUICK_PAN / HOLD / PREDICT / WAYPOINT_MOVE / WAYPOINT_SCAN / WAIT)을 고른다."""
+        if not self.seen_car:
+            return ('WAIT', None, 'first_detection')  # 처음부터 안 보인 경우는 유실이 아니다.
         rx, ry, ryaw = robot_pose_rad  # 현재 SLAM 지도 위 로봇의 (x, y, yaw_rad)
 
         # 0. 벽 가림이 아니라 좌우 화각 가장자리로 빠르게 빠져나간 직후라면 먼저 최대 45도 빠른 회전을 1회 수행한다.

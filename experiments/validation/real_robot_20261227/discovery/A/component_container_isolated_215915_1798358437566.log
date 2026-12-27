@@ -1,0 +1,347 @@
+[INFO] [1798358437.803716830] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[INFO] [1798358437.817059590] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798358437.817087235] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[INFO] [1798358437.821477892] [robot6.controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.824885866] [robot6.controller_server]: Creating controller server
+[INFO] [1798358437.828121918] [robot6.local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.828463274] [robot6.local_costmap.local_costmap]: Creating Costmap
+[INFO] [1798358437.829919347] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [1798358437.831141530] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798358437.831150999] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[INFO] [1798358437.834282487] [robot6.smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.835499799] [robot6.smoother_server]: Creating smoother server
+[INFO] [1798358437.836396572] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[INFO] [1798358437.836966449] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798358437.836976188] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[INFO] [1798358437.840157271] [robot6.planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.841334422] [robot6.planner_server]: Creating
+[INFO] [1798358437.845186571] [robot6.global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.845479845] [robot6.global_costmap.global_costmap]: Creating Costmap
+[INFO] [1798358437.846738108] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[INFO] [1798358437.847747112] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798358437.847755179] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[INFO] [1798358437.851307110] [robot6.route_server]: 
+	route_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.852239493] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[INFO] [1798358437.852861306] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358437.852869239] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358437.856595576] [robot6.behavior_server]: 
+	behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.858828848] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358437.858856529] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[INFO] [1798358437.862745775] [robot6.waypoint_behavior_server]: 
+	waypoint_behavior_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.865003057] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[INFO] [1798358437.865579443] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798358437.865587027] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[INFO] [1798358437.869843004] [robot6.velocity_smoother]: 
+	velocity_smoother lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.870749804] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[INFO] [1798358437.872659994] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798358437.872670197] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[INFO] [1798358437.880556106] [robot6.collision_monitor]: 
+	collision_monitor lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.881543108] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[INFO] [1798358437.884236214] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798358437.884255707] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[INFO] [1798358437.892385567] [robot6.bt_navigator]: 
+	bt_navigator lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.893707553] [robot6.bt_navigator]: Creating
+[INFO] [1798358437.894765226] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[INFO] [1798358437.895497564] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798358437.895507818] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[INFO] [1798358437.901787117] [robot6.waypoint_follower]: 
+	waypoint_follower lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.902180809] [robot6.waypoint_follower]: Creating
+[INFO] [1798358437.903444597] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[INFO] [1798358437.904576288] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798358437.904591315] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[INFO] [1798358437.910716151] [robot6.docking_server]: 
+	docking_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798358437.910738476] [robot6.docking_server]: Creating docking_server
+[INFO] [1798358437.911964808] [robot6.nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [1798358437.912559991] [robot6.nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358437.912578328] [robot6.nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[INFO] [1798358437.917422959] [robot6.lifecycle_manager_navigation]: Creating
+[INFO] [1798358437.919857237] [robot6.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [1798358437.927985311] [robot6.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[INFO] [1798358437.928016115] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[INFO] [1798358437.928157335] [robot6.controller_server]: Configuring controller interface
+[INFO] [1798358437.928173992] [robot6.controller_server]: getting progress checker plugins..
+[INFO] [1798358437.928297224] [robot6.controller_server]: getting goal checker plugins..
+[INFO] [1798358437.928366304] [robot6.controller_server]: Controller frequency set to 20.0000Hz
+[INFO] [1798358437.928389274] [robot6.local_costmap.local_costmap]: Configuring
+[INFO] [1798358437.931720602] [robot6.local_costmap.local_costmap]: Using plugin "static_layer"
+[INFO] [1798358437.933623998] [robot6.local_costmap.local_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798358437.934392309] [robot6.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[INFO] [1798358437.934402671] [robot6.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[INFO] [1798358437.934758625] [robot6.local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1798358437.939312836] [robot6.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[INFO] [1798358437.939326095] [robot6.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1798358437.939643021] [robot6.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798358437.939649629] [robot6.local_costmap.local_costmap]: Using plugin "dummy_layer"
+[INFO] [1798358437.940613910] [robot6.local_costmap.local_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798358437.942436961] [robot6.local_costmap.local_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798358437.950518907] [robot6.local_costmap.local_costmap]: StaticLayer: Resizing static layer to 145 X 271 at 0.050000 m/pix
+[INFO] [1798358437.950703439] [robot6.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1798358437.950934661] [robot6.controller_server]: Controller Server has progress_checker  progress checkers available.
+[INFO] [1798358437.951290568] [robot6.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[INFO] [1798358437.951565373] [robot6.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[INFO] [1798358437.952998103] [robot6.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[INFO] [1798358437.953515836] [robot6.controller_server]: Setting transform_tolerance to 0.100000
+[INFO] [1798358437.959220722] [robot6.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[INFO] [1798358437.959560488] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.959625741] [robot6.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1798358437.959901758] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.959967302] [robot6.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1798358437.960069193] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.960131272] [robot6.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1798358437.960313932] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.960376686] [robot6.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1798358437.960570299] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.960631318] [robot6.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1798358437.960752188] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.960812142] [robot6.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1798358437.960929415] [robot6.controller_server]: Critic plugin initialized
+[INFO] [1798358437.960936863] [robot6.controller_server]: Controller Server has FollowPath  controllers available.
+[INFO] [1798358437.965019337] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[INFO] [1798358437.965113433] [robot6.smoother_server]: Configuring smoother server
+[INFO] [1798358437.967846417] [robot6.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[INFO] [1798358437.968242334] [robot6.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[INFO] [1798358437.970651992] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[INFO] [1798358437.970759256] [robot6.planner_server]: Configuring
+[INFO] [1798358437.970794052] [robot6.global_costmap.global_costmap]: Configuring
+[INFO] [1798358437.975362977] [robot6.global_costmap.global_costmap]: Using plugin "static_layer"
+[INFO] [1798358437.976312306] [robot6.global_costmap.global_costmap]: Subscribing to the map topic (/robot6/map) with transient local durability
+[INFO] [1798358437.976715265] [robot6.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[INFO] [1798358437.976728147] [robot6.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[INFO] [1798358437.977110121] [robot6.global_costmap.global_costmap]: Subscribed to Topics: scan
+[INFO] [1798358437.978888429] [robot6.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1798358437.978900124] [robot6.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1798358437.979245473] [robot6.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1798358437.979251666] [robot6.global_costmap.global_costmap]: Using plugin "dummy_layer"
+[INFO] [1798358437.980207028] [robot6.global_costmap.global_costmap]: Subscribed to Topics: dummy_points
+[INFO] [1798358437.982310738] [robot6.global_costmap.global_costmap]: Initialized plugin "dummy_layer"
+[INFO] [1798358437.989477239] [robot6.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 145 X 271 at 0.050000 m/pix
+[INFO] [1798358437.989875623] [robot6.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[INFO] [1798358437.989896529] [robot6.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[INFO] [1798358437.990308860] [robot6.planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1798358437.994505379] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[INFO] [1798358437.994601587] [robot6.route_server]: Configuring
+[INFO] [1798358438.002616994] [robot6.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[INFO] [1798358438.002637306] [robot6.route_server]: Configuring geojson graph file loader
+[INFO] [1798358438.002641609] [robot6.route_server]: No graph file provided to load yet.
+[INFO] [1798358438.004189000] [robot6.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[INFO] [1798358438.004204538] [robot6.route_server]: Configuring distance scorer.
+[INFO] [1798358438.004362167] [robot6.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[INFO] [1798358438.004368255] [robot6.route_server]: Configuring adjust edges scorer.
+[INFO] [1798358438.006389541] [robot6.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[INFO] [1798358438.006411986] [robot6.route_server]: Configuring Adjust speed limit operation.
+[INFO] [1798358438.006955443] [robot6.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[INFO] [1798358438.006966581] [robot6.route_server]: Configuring Rerouting service operation.
+[INFO] [1798358438.008063981] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[INFO] [1798358438.008156201] [robot6.behavior_server]: Configuring
+[INFO] [1798358438.009947679] [robot6.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[INFO] [1798358438.010968803] [robot6.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[INFO] [1798358438.011918515] [robot6.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[INFO] [1798358438.012850058] [robot6.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[INFO] [1798358438.014307455] [robot6.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[INFO] [1798358438.016620233] [robot6.behavior_server]: Configuring spin
+[INFO] [1798358438.019596829] [robot6.behavior_server]: Configuring backup
+[INFO] [1798358438.021812672] [robot6.behavior_server]: Configuring drive_on_heading
+[INFO] [1798358438.023708490] [robot6.behavior_server]: Configuring assisted_teleop
+[INFO] [1798358438.027046685] [robot6.behavior_server]: Configuring wait
+[INFO] [1798358438.029665934] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_behavior_server[0m[0m
+[INFO] [1798358438.029778773] [robot6.waypoint_behavior_server]: Configuring
+[INFO] [1798358438.031684330] [robot6.waypoint_behavior_server]: Creating behavior plugin waypoint_spin of type nav2_behaviors::Spin
+[INFO] [1798358438.033267139] [robot6.waypoint_behavior_server]: Configuring waypoint_spin
+[INFO] [1798358438.036302129] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[INFO] [1798358438.036390234] [robot6.velocity_smoother]: Configuring velocity smoother
+[INFO] [1798358438.038287110] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[INFO] [1798358438.038356961] [robot6.collision_monitor]: Configuring
+[INFO] [1798358438.040421826] [collision_monitor]: [scan]: Creating Scan
+[INFO] [1798358438.041161807] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[INFO] [1798358438.041269019] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[INFO] [1798358438.041912186] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[INFO] [1798358438.044591404] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[INFO] [1798358438.044682391] [robot6.bt_navigator]: Configuring
+[INFO] [1798358438.046416290] [robot6.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [1798358438.082868400] [robot6.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[INFO] [1798358438.095666697] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[INFO] [1798358438.095765648] [robot6.waypoint_follower]: Configuring
+[INFO] [1798358438.102976386] [robot6.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[INFO] [1798358438.103418567] [robot6.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[INFO] [1798358438.103507321] [robot6.docking_server]: Configuring docking_server
+[INFO] [1798358438.103551944] [robot6.docking_server]: Controller frequency set to 50.0000Hz
+[INFO] [1798358438.119902104] [robot6.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[WARN] [1798358438.124609806] [robot6.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [1798358438.124668046] [robot6.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[INFO] [1798358438.126106483] [robot6.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[INFO] [1798358438.126223376] [robot6.controller_server]: Activating
+[INFO] [1798358438.126258590] [robot6.local_costmap.local_costmap]: Activating
+[INFO] [1798358438.126269361] [robot6.local_costmap.local_costmap]: Checking transform
+[INFO] [1798358438.126364196] [robot6.local_costmap.local_costmap]: start
+[INFO] [1798358438.327787707] [robot6.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1798358438.432535440] [robot6.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[INFO] [1798358438.432569394] [robot6.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[INFO] [1798358438.432818750] [robot6.smoother_server]: Activating
+[INFO] [1798358438.432844732] [robot6.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1798358438.536382934] [robot6.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[INFO] [1798358438.536416633] [robot6.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[INFO] [1798358438.536706591] [robot6.planner_server]: Activating
+[INFO] [1798358438.536738888] [robot6.global_costmap.global_costmap]: Activating
+[INFO] [1798358438.536743683] [robot6.global_costmap.global_costmap]: Checking transform
+[INFO] [1798358438.536809212] [robot6.global_costmap.global_costmap]: start
+[INFO] [1798358439.588013122] [robot6.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[INFO] [1798358439.591171004] [robot6.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[INFO] [1798358439.696256031] [robot6.lifecycle_manager_navigation]: Server planner_server connected with bond.
+[INFO] [1798358439.696440062] [robot6.lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[INFO] [1798358439.697438393] [robot6.route_server]: Activating
+[INFO] [1798358439.697866417] [robot6.route_server]: Creating bond (route_server) to lifecycle manager.
+[INFO] [1798358439.806105772] [robot6.lifecycle_manager_navigation]: Server route_server connected with bond.
+[INFO] [1798358439.806206364] [robot6.lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[INFO] [1798358439.807017027] [robot6.behavior_server]: Activating
+[INFO] [1798358439.807077879] [robot6.behavior_server]: Activating spin
+[INFO] [1798358439.807112017] [robot6.behavior_server]: Activating backup
+[INFO] [1798358439.807129503] [robot6.behavior_server]: Activating drive_on_heading
+[INFO] [1798358439.807146282] [robot6.behavior_server]: Activating assisted_teleop
+[INFO] [1798358439.807162087] [robot6.behavior_server]: Activating wait
+[INFO] [1798358439.807186586] [robot6.behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[INFO] [1798358439.918225725] [robot6.lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[INFO] [1798358439.918260873] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_behavior_server[0m[0m
+[INFO] [1798358439.918536246] [robot6.waypoint_behavior_server]: Activating
+[INFO] [1798358439.918555541] [robot6.waypoint_behavior_server]: Activating waypoint_spin
+[INFO] [1798358439.918565293] [robot6.waypoint_behavior_server]: Creating bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358440.023751526] [robot6.lifecycle_manager_navigation]: Server waypoint_behavior_server connected with bond.
+[INFO] [1798358440.023782504] [robot6.lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[INFO] [1798358440.024042535] [robot6.velocity_smoother]: Activating
+[INFO] [1798358440.024079571] [robot6.velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358440.127892960] [robot6.lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[INFO] [1798358440.127952039] [robot6.lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[INFO] [1798358440.128184300] [robot6.collision_monitor]: Activating
+[INFO] [1798358440.128241516] [robot6.collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358440.233512622] [robot6.lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[INFO] [1798358440.233596204] [robot6.lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[INFO] [1798358440.234248293] [robot6.bt_navigator]: Activating
+[INFO] [1798358440.270968753] [robot6.bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358440.373965898] [robot6.lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[INFO] [1798358440.374043655] [robot6.lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[INFO] [1798358440.374610737] [robot6.waypoint_follower]: Activating
+[INFO] [1798358440.374713274] [robot6.waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798358440.487713639] [robot6.lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[INFO] [1798358440.487813568] [robot6.lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[INFO] [1798358440.488687074] [robot6.docking_server]: Activating docking_server
+[INFO] [1798358440.508144323] [robot6.docking_server]: Creating bond (docking_server) to lifecycle manager.
+[INFO] [1798358440.612833891] [robot6.lifecycle_manager_navigation]: Server docking_server connected with bond.
+[INFO] [1798358440.612941629] [robot6.lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[INFO] [1798358440.612997979] [robot6.lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [1798358464.944330164] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798358464.944567059] [robot6.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1798358464.944746218] [robot6.controller_server]: Deactivating
+[INFO] [1798358464.944862068] [robot6.local_costmap.local_costmap]: Deactivating
+[INFO] [1798358465.126584185] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358465.136777806] [robot6.controller_server]: Cleaning up
+[INFO] [1798358465.137167459] [robot6.local_costmap.local_costmap]: Cleaning up
+[WARN] [1798358465.174318652] [robot6.collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[INFO] [1798358465.185062630] [robot6.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1798358465.185082176] [robot6.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1798358465.185093139] [robot6.smoother_server]: Deactivating
+[INFO] [1798358465.185099952] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358465.195274140] [robot6.smoother_server]: Cleaning up
+[INFO] [1798358465.204817073] [robot6.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1798358465.204833069] [robot6.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1798358465.204844153] [robot6.planner_server]: Deactivating
+[INFO] [1798358465.204858843] [robot6.global_costmap.global_costmap]: Deactivating
+[INFO] [1798358465.213090285] [robot6.lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[ERROR] [1798358465.213116631] [robot6.lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[INFO] [1798358465.213161360] [robot6.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [1798358465.213170633] [robot6.lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[INFO] [1798358465.213178124] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[INFO] [1798358465.213402048] [robot6.docking_server]: Deactivating docking_server
+[INFO] [1798358465.220444247] [robot6.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[INFO] [1798358465.337062994] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[INFO] [1798358465.337972721] [robot6.waypoint_follower]: Deactivating
+[INFO] [1798358465.338102542] [robot6.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[INFO] [1798358465.456274577] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[INFO] [1798358465.456926263] [robot6.bt_navigator]: Deactivating
+[INFO] [1798358465.456998236] [robot6.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [1798358465.537624046] [robot6.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[INFO] [1798358465.537745344] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798358465.548303696] [robot6.planner_server]: Cleaning up
+[INFO] [1798358465.567001434] [robot6.global_costmap.global_costmap]: Cleaning up
+[INFO] [1798358465.572894911] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[INFO] [1798358465.573141107] [robot6.collision_monitor]: Deactivating
+[INFO] [1798358465.573169199] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358465.580371273] [robot6.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[INFO] [1798358465.580447856] [robot6.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[INFO] [1798358465.604970960] [robot6.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798358465.604994649] [robot6.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[INFO] [1798358465.605012043] [robot6.route_server]: Deactivating
+[INFO] [1798358465.605024262] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798358465.615142605] [robot6.route_server]: Cleaning up
+[INFO] [1798358465.628911963] [robot6.route_server]: Destroying bond (route_server) to lifecycle manager.
+[INFO] [1798358465.628930219] [robot6.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[INFO] [1798358465.628939913] [robot6.behavior_server]: Deactivating
+[INFO] [1798358465.628954885] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798358465.639145590] [robot6.behavior_server]: Cleaning up
+[INFO] [1798358465.640821853] [robot6.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[INFO] [1798358465.640829022] [robot6.waypoint_behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_behavior_server)
+[INFO] [1798358465.640837942] [robot6.waypoint_behavior_server]: Deactivating
+[INFO] [1798358465.640841788] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358465.650994597] [robot6.waypoint_behavior_server]: Cleaning up
+[INFO] [1798358465.654758980] [robot6.waypoint_behavior_server]: Destroying bond (waypoint_behavior_server) to lifecycle manager.
+[INFO] [1798358465.654769892] [robot6.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[INFO] [1798358465.654779020] [robot6.velocity_smoother]: Deactivating
+[INFO] [1798358465.654791467] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358465.664961166] [robot6.velocity_smoother]: Cleaning up
+[INFO] [1798358465.664974901] [robot6.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798358465.664983384] [robot6.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[INFO] [1798358465.665005987] [robot6.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[INFO] [1798358465.665008868] [robot6.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[INFO] [1798358465.665015583] [robot6.bt_navigator]: Cleaning up
+[INFO] [1798358465.687905264] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[WARN] [1798358465.692676712] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358465.692683892] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358465.692688714] [robot6.velocity_smoother]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358465.692943716] [robot6.lifecycle_manager_navigation]: Failed to change state for node: velocity_smoother
+[INFO] [1798358465.692960693] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_behavior_server[0m[0m
+[WARN] [1798358465.713758893] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358465.713772283] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358465.713774897] [robot6.waypoint_behavior_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358465.714052999] [robot6.lifecycle_manager_navigation]: Failed to change state for node: waypoint_behavior_server
+[INFO] [1798358465.714070579] [robot6.lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[WARN] [1798358465.714185480] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[WARN] [1798358465.714194178] [rcl_lifecycle]: No transition matching 4 found for current state unconfigured
+[ERROR] [1798358465.714197795] [robot6.behavior_server]: Unable to start transition 4 from current state unconfigured: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[ERROR] [1798358465.714269628] [robot6.lifecycle_manager_navigation]: Failed to change state for node: behavior_server

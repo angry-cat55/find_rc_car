@@ -16,7 +16,7 @@ class StaticGrid:
                 or len(self.origin)!=3 or not all(math.isfinite(v) for v in self.origin)):
             raise ValueError("invalid occupancy grid")
         self._free_cache={}
-        self._start=None; self._distance={};self._parent={}
+        self._start=None; self._distance={}
         r=math.ceil(self.clearance/self.resolution)
         # Cell center to nearest edge of neighbouring occupied cell, conservative margin.
         self._offsets=[(dx,dy) for dx in range(-r-1,r+2) for dy in range(-r-1,r+2)
@@ -71,7 +71,7 @@ class StaticGrid:
     def _paths(self,robot):
         start=self.cell(robot)
         if start==self._start:return
-        self._start=start; self._distance={};self._parent={}
+        self._start=start; self._distance={}
         if not self.safe_cell(start):return
         self._distance[start]=0
         queue=deque([start])
@@ -81,25 +81,8 @@ class StaticGrid:
             for nxt in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
                 if nxt not in self._distance and self.safe_cell(nxt):
                     self._distance[nxt]=self._distance[cell]+1
-                    self._parent[nxt]=cell;queue.append(nxt)
+                    queue.append(nxt)
 
     def path_distance(self,robot,point):
         self._paths(robot)
         return self._distance.get(self.cell(point),math.inf)*self.resolution
-
-    def route(self,start,end):
-        """Four-connected path + safe line simplification, used by fake only."""
-        self._paths(start);c=self.cell(end)
-        if c not in self._distance:return []
-        cells=[c]
-        while cells[-1]!=self._start:cells.append(self._parent[cells[-1]])
-        points=[tuple(start[:2])]+[self.center(c) for c in reversed(cells[1:-1])]+[tuple(end[:2])]
-        if len(points)<2:return points
-        out=[];i=0
-        while i<len(points)-1:
-            j=len(points)-1
-            while j>i+1 and not self.line_free(points[i],points[j],True):j-=1
-            if not self.line_free(points[i],points[j],True):return []
-            out.append(points[j]);i=j
-        return out
-

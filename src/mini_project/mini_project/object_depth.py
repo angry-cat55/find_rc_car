@@ -1,6 +1,6 @@
 """카메라 영상에서 물체를 찾고, 물체까지의 거리를 화면에 보여준다.
 
-RC카를 찾으면 RC카의 방향과 거리를 follow_car 노드에 알려준다.
+RC카와 더미를 찾으면 카메라 기준 3D 위치를 추적 노드와 더미 노드에 알려준다.
 이 노드는 로봇을 움직이지 않는다.
 """
 
@@ -19,7 +19,11 @@ from rclpy.executors import ExternalShutdownException  # 밖에서 ROS를 껐다
 from rclpy.node import Node  # ROS 노드의 기본 틀
 from rclpy.qos import qos_profile_sensor_data  # 카메라 영상에 맞는 통신 설정
 from sensor_msgs.msg import CameraInfo, CompressedImage  # 카메라 보정값과 압축 영상
+from std_msgs.msg import Bool  # 더미가 보이지만 거리를 모르는 경우를 알린다.
 from ultralytics import YOLO  # 물체를 찾는 인공지능
+
+
+from mini_project.dummy_tracker import filter_duplicate_dummies  # 같은 화면에서 중복된 더미 제거
 
 
 class ObjectDepth(Node):
@@ -76,10 +80,10 @@ class ObjectDepth(Node):
         self.result_pub = self.create_publisher(
             CompressedImage, '/object_depth/image/compressed', 10)
         # RC카의 위치. 오래된 값은 필요 없으므로 가장 새로운 1개만 보관한다.
-        self.target_pub = self.create_publisher(PointStamped, '/object_depth/target', 1)
         self.target_3d_pub = self.create_publisher(PointStamped, 'object_depth/target_3d', 1)
         # 같은 프레임에서 찾은 모든 dummy 블록의 카메라 3D 좌표를 보낸다.
         self.dummies_pub = self.create_publisher(PoseArray, 'object_depth/dummies_3d', 1)
+        self.depth_blocked_pub = self.create_publisher(Bool, 'object_depth/dummy_unresolved', 1)
         self.dummy_class = self.declare_parameter('dummy_class', 'dummy').value  # 회피할 장애물 이름
 
         self.get_logger().info(f'모델: {model_path}')
@@ -181,7 +185,7 @@ class ObjectDepth(Node):
             if point is None:
                 point = PointStamped(header=rgb_msg.header)  # 깊이 0은 이 영상에서 차 위치를 잃었다는 뜻이다.
             self.target_3d_pub.publish(point)  # 차를 놓친 경우에도 바로 추적 노드에 알린다.
-            self.send_dummies(objects, image.shape[:2], rgb_msg.header)  # 더미 목록(없으면 빈 목록)도 매 프레임 알린다.
+            self.send_dummies(objects, image.shape[:2], rgb_msg.header, depth is not None)
 
         # 4. 결과를 그려서 보여준다.
         self.draw_objects(image, objects, status)
@@ -204,7 +208,9 @@ class ObjectDepth(Node):
                 'box': (x1, y1, x2, y2),
                 'distance': distance,
             })
-        return objects
+        # RC카만 신뢰도 75% 이상일 때 표시하고 추적한다.
+        objects = [o for o in objects if o['name'] != 'rc_car' or o['confidence'] >= 0.75]
+        return filter_duplicate_dummies(objects, self.dummy_class)  # 화면 표시와 장애물 발행에 같은 결과를 쓴다.
 
     def project_box_to_3d(self, box, distance, image_shape, header):
         """수업 3_3 예제와 같은 카메라 보정값(fx, fy, cx, cy)으로 상자 중심의 3D 좌표를 구한다."""
@@ -227,7 +233,7 @@ class ObjectDepth(Node):
         return (x, y, z)  # 카메라 광학 좌표계 기준 3차원 위치를 돌려준다.
 
     def send_target(self, objects, image_shape, header):
-        """기존 추적용 방향·거리와 Nav2용 카메라 3D 좌표를 각각 보낸다."""
+        """가장 확실한 RC카의 카메라 기준 3D 좌표를 돌려준다."""
         cars = [item for item in objects if item['name'] == self.target_class]
         if not cars:
             return
@@ -237,16 +243,6 @@ class ObjectDepth(Node):
         if car['distance'] is None:
             return
 
-        x1, y1, x2, y2 = car['box']
-        car_center = (x1 + x2) / 2
-        half_width = image_shape[1] / 2
-        msg = PointStamped()
-        msg.header = header
-        # 방향: -1은 화면 왼쪽 끝, 0은 가운데, 1은 오른쪽 끝
-        msg.point.x = (car_center - half_width) / half_width
-        msg.point.z = car['distance']  # 카메라에서 RC카까지의 거리(m)
-        self.target_pub.publish(msg)
-
         xyz = self.project_box_to_3d(car['box'], car['distance'], image_shape, header)  # 카메라 3D 좌표 계산
         if xyz is None:  # CameraInfo가 아직 없으면 종료한다.
             return
@@ -255,21 +251,30 @@ class ObjectDepth(Node):
         point.point.x, point.point.y, point.point.z = xyz  # 계산한 3차원 좌표를 담는다.
         return point  # 이번 영상의 RC카 위치를 돌려준다.
 
-    def send_dummies(self, objects, image_shape, header):
+    def send_dummies(self, objects, image_shape, header, depth_ready):
         """탐지된 모든 dummy 블록의 카메라 3D 좌표를 모아 발행한다(없으면 빈 목록 발행)."""
         msg = PoseArray()  # 여러 개의 더미 위치를 한 번에 담을 메시지
         msg.header = header  # 촬영 시각과 카메라 좌표계 이름을 그대로 붙인다.
+        blocked = not depth_ready  # 깊이 영상이 없으면 바닥이 비었다고 판단할 수 없다.
         for item in objects:  # 이번 프레임에서 찾은 물체들을 확인한다.
-            if item['name'] != self.dummy_class or item['distance'] is None:  # dummy가 아니거나 깊이가 없으면 제외
-                continue  # 유효한 거리가 있는 dummy만 처리한다.
+            if item['name'] != self.dummy_class:
+                continue  # RC카는 장애물에 포함하지 않는다.
+            distance = item['distance']
+            if distance is None or not np.isfinite(distance) or distance <= 0:
+                blocked = True  # 검은 블록의 깊이를 읽지 못하면 주행을 보류한다.
+                continue  # 다른 더미의 유효한 위치는 계속 처리한다.
             xyz = self.project_box_to_3d(item['box'], item['distance'], image_shape, header)  # 3D 좌표 계산
             if xyz is None:  # 아직 CameraInfo가 준비되지 않았으면
-                return  # 보정값이 들어온 뒤부터 발행한다.
+                blocked = True
+                continue  # 보정값이 들어오기 전까지 위치를 임의로 만들지 않는다.
             pose = Pose()  # 더미 한 개의 3D 위치를 담을 그릇
             pose.position.x, pose.position.y, pose.position.z = xyz  # 카메라 기준 (X, Y, Z) 저장
             pose.orientation.w = 1.0  # 방향은 사용하지 않으므로 기본값으로 둔다.
             msg.poses.append(pose)  # 목록에 추가한다.
-        self.dummies_pub.publish(msg)  # 더미가 0개일 때도 빈 목록을 보내 시야 비움 판정을 돕는다.
+        self.depth_blocked_pub.publish(Bool(data=blocked))  # 거리 확인 전까지 추적 목표를 취소한다.
+        if blocked and not msg.poses:
+            return  # 거리 측정 실패를 빈 바닥으로 보내지 않는다.
+        self.dummies_pub.publish(msg)  # 정상 영상이면 더미가 없어도 최신 관측을 알린다.
 
     @staticmethod
     def draw_objects(image, objects, status):

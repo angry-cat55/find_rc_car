@@ -1,0 +1,1 @@
+[WARN] [1798358068.478712520] [robot6.dummy_obstacle]: 더미 좌표 변환 대기 중 Lookup would require extrapolation into the future.  Requested time 1798358068.408619 but the latest data is at time 1798358068.378823, when looking up transform from frame [base_link] to frame [odom]

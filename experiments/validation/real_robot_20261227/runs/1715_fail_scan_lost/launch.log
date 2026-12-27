@@ -1,0 +1,38 @@
+1798359348.2902050 [INFO] [launch]: All log files can be found below /home/hv-06/.ros/log/2026-12-27-17-15-48-289598-hv-06-219160
+1798359348.2902899 [INFO] [launch]: Default logging verbosity is set to INFO
+1798359348.4982505 [INFO] [component_container_isolated-1]: process started with pid [219176]
+1798359350.2885928 [INFO] [mini_project.components]: /robot6/map_server 로드 확인
+1798359350.3307610 [INFO] [mini_project.components]: /robot6/amcl 로드 확인
+1798359350.3843925 [INFO] [mini_project.components]: /robot6/lifecycle_manager_localization 로드 확인
+1798359354.5098932 [INFO] [prepare_robot-2]: process started with pid [219213]
+1798359356.5056374 [INFO] [rviz2-3]: process started with pid [219255]
+1798359367.3590677 [INFO] [prepare_robot-2]: process has finished cleanly [pid 219213]
+1798359367.5634506 [INFO] [component_container_isolated-4]: process started with pid [219285]
+1798359374.4709883 [INFO] [mini_project.components]: /robot6/controller_server 로드 확인
+1798359374.5248446 [INFO] [mini_project.components]: /robot6/smoother_server 로드 확인
+1798359374.7116747 [INFO] [mini_project.components]: /robot6/planner_server 로드 확인
+1798359374.8559980 [INFO] [mini_project.components]: /robot6/route_server 로드 확인
+1798359375.0380752 [INFO] [mini_project.components]: /robot6/behavior_server 로드 확인
+1798359375.1747181 [INFO] [mini_project.components]: /robot6/waypoint_behavior_server 로드 확인
+1798359375.3609738 [INFO] [mini_project.components]: /robot6/velocity_smoother 로드 확인
+1798359375.6031756 [INFO] [mini_project.components]: /robot6/collision_monitor 로드 확인
+1798359375.7786155 [INFO] [mini_project.components]: /robot6/bt_navigator 로드 확인
+1798359375.9820030 [INFO] [mini_project.components]: /robot6/waypoint_follower 로드 확인
+1798359376.2204654 [INFO] [mini_project.components]: /robot6/docking_server 로드 확인
+1798359376.4281702 [INFO] [mini_project.components]: /robot6/lifecycle_manager_navigation 로드 확인
+1798359376.4440353 [INFO] [webcam_target-5]: process started with pid [219314]
+1798359376.4441249 [INFO] [object_depth-6]: process started with pid [219315]
+1798359376.4441605 [INFO] [dummy_obstacle-7]: process started with pid [219316]
+1798359376.4441886 [INFO] [pick_waypoint-8]: process started with pid [219317]
+1798359376.4442148 [INFO] [nav_follow_car-9]: process started with pid [219318]
+1798359376.9140067 [INFO] [pick_waypoint-8]: process has finished cleanly [pid 219317]
+1798359468.1096661 [ERROR] [nav_follow_car-9]: process has died [pid 219318, exit code 1, cmd '/home/hv-06/cobot3/install/mini_project/lib/mini_project/nav_follow_car --ros-args -r __node:=nav_follow_car -r __ns:=/robot6 --params-file /tmp/launch_params_4ea33pfi -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798359489.3650763 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1798359489.5403965 [INFO] [dummy_obstacle-7]: process has finished cleanly [pid 219316]
+1798359489.9378123 [INFO] [webcam_target-5]: process has finished cleanly [pid 219314]
+1798359490.0563648 [INFO] [object_depth-6]: process has finished cleanly [pid 219315]
+1798359490.5255909 [ERROR] [rviz2-3]: process has died [pid 219255, exit code -6, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /tmp/tmpx6nozf7u.rviz --ros-args -r __node:=rviz2 -r __ns:=/robot6 --params-file /tmp/launch_params_cg3b9dlk -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798359491.4986641 [ERROR] [component_container_isolated-1]: process has died [pid 219176, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=localization_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmpznvgruuk -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798359494.4856906 [ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1798359494.4869733 [INFO] [component_container_isolated-4]: sending signal 'SIGTERM' to process[component_container_isolated-4]
+1798359495.9919939 [ERROR] [component_container_isolated-4]: process has died [pid 219285, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=nav2_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmpxl2z428g -r /robot6/global_costmap/scan:=/robot6/scan -r /robot6/local_costmap/scan:=/robot6/scan -r /robot6/global_costmap/dummy/points:=/robot6/dummy/points -r /robot6/local_costmap/dummy/points:=/robot6/dummy/points -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].

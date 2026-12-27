@@ -1,0 +1,38 @@
+1798357948.1417298 [INFO] [launch]: All log files can be found below /home/hv-06/.ros/log/2026-12-27-16-52-28-141126-hv-06-213466
+1798357948.1418376 [INFO] [launch]: Default logging verbosity is set to INFO
+1798357948.3474627 [INFO] [component_container_isolated-1]: process started with pid [213482]
+1798357949.8803258 [INFO] [mini_project.components]: /robot6/map_server 로드 확인
+1798357949.9546599 [INFO] [mini_project.components]: /robot6/amcl 로드 확인
+1798357950.0132122 [INFO] [mini_project.components]: /robot6/lifecycle_manager_localization 로드 확인
+1798357954.3585360 [INFO] [prepare_robot-2]: process started with pid [213562]
+1798357956.3544514 [INFO] [rviz2-3]: process started with pid [213599]
+1798357966.8184221 [INFO] [prepare_robot-2]: process has finished cleanly [pid 213562]
+1798357967.0132933 [INFO] [component_container_isolated-4]: process started with pid [213632]
+1798357973.1338394 [INFO] [mini_project.components]: /robot6/controller_server 로드 확인
+1798357973.2154357 [INFO] [mini_project.components]: /robot6/smoother_server 로드 확인
+1798357973.3897281 [INFO] [mini_project.components]: /robot6/planner_server 로드 확인
+1798357973.4931266 [INFO] [mini_project.components]: /robot6/route_server 로드 확인
+1798357973.6574707 [INFO] [mini_project.components]: /robot6/behavior_server 로드 확인
+1798357973.8388186 [INFO] [mini_project.components]: /robot6/waypoint_behavior_server 로드 확인
+1798357974.0344365 [INFO] [mini_project.components]: /robot6/velocity_smoother 로드 확인
+1798357974.2111127 [INFO] [mini_project.components]: /robot6/collision_monitor 로드 확인
+1798357974.4117219 [INFO] [mini_project.components]: /robot6/bt_navigator 로드 확인
+1798357974.6752241 [INFO] [mini_project.components]: /robot6/waypoint_follower 로드 확인
+1798357974.9199004 [INFO] [mini_project.components]: /robot6/docking_server 로드 확인
+1798357975.0846002 [INFO] [mini_project.components]: /robot6/lifecycle_manager_navigation 로드 확인
+1798357975.1062534 [INFO] [webcam_target-5]: process started with pid [213659]
+1798357975.1063657 [INFO] [object_depth-6]: process started with pid [213660]
+1798357975.1064222 [INFO] [dummy_obstacle-7]: process started with pid [213661]
+1798357975.1064587 [INFO] [pick_waypoint-8]: process started with pid [213662]
+1798357975.1064909 [INFO] [nav_follow_car-9]: process started with pid [213663]
+1798357975.5553846 [INFO] [pick_waypoint-8]: process has finished cleanly [pid 213662]
+1798358080.6123891 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1798358081.1578794 [INFO] [dummy_obstacle-7]: process has finished cleanly [pid 213661]
+1798358081.1763430 [INFO] [webcam_target-5]: process has finished cleanly [pid 213659]
+1798358081.2266221 [INFO] [nav_follow_car-9]: process has finished cleanly [pid 213663]
+1798358081.3044395 [INFO] [object_depth-6]: process has finished cleanly [pid 213660]
+1798358081.7525344 [ERROR] [rviz2-3]: process has died [pid 213599, exit code -6, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /tmp/tmp8b7qdkio.rviz --ros-args -r __node:=rviz2 -r __ns:=/robot6 --params-file /tmp/launch_params_yes9xpuk -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798358082.7426708 [ERROR] [component_container_isolated-1]: process has died [pid 213482, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=localization_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmpaf0xo_zk -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].
+1798358086.1595762 [ERROR] [component_container_isolated-4]: process[component_container_isolated-4] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1798358086.1609066 [INFO] [component_container_isolated-4]: sending signal 'SIGTERM' to process[component_container_isolated-4]
+1798358088.9339893 [ERROR] [component_container_isolated-4]: process has died [pid 213632, exit code -11, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args -r __node:=nav2_container -r __ns:=/robot6 -p use_sim_time:=False --params-file /tmp/tmpg0aauobz -r /robot6/global_costmap/scan:=/robot6/scan -r /robot6/local_costmap/scan:=/robot6/scan -r /robot6/global_costmap/dummy/points:=/robot6/dummy/points -r /robot6/local_costmap/dummy/points:=/robot6/dummy/points -r /tf:=/robot6/tf -r /tf_static:=/robot6/tf_static'].

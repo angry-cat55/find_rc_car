@@ -1,12 +1,13 @@
 """전방 카메라가 찾은 더미 3D 좌표를 단기 기억으로 관리해 Nav2 코스트맵과 RViz에 보낸다."""
 
+from collections import deque  # 영상보다 늦게 도착하는 좌표 변환을 잠깐 기다린다.
 import math  # 쿼터니언에서 로봇 회전각(yaw)을 구하는 데 쓴다.
 
 from geometry_msgs.msg import PointStamped, PoseArray  # 카메라에서 온 3D 좌표 메시지
 import rclpy  # ROS 2 파이썬 기본 라이브러리
 from rclpy.executors import ExternalShutdownException  # 종료 신호 예외 처리용
 from rclpy.node import Node  # ROS 2 노드 기본 클래스
-from rclpy.time import Time  # 메시지 촬영 시각과 최신 TF를 다루는 도구
+from rclpy.time import Time  # 영상 촬영 시각을 읽는다.
 from sensor_msgs.msg import PointCloud2  # Nav2 ObstacleLayer에 넣을 점군 메시지
 from sensor_msgs_py import point_cloud2  # ROS 2 표준 점군 생성 도우미 API
 from std_msgs.msg import Header  # 메시지에 시각과 좌표계 이름을 붙이는 헤더
@@ -31,96 +32,63 @@ class DummyObstacleNode(Node):
         # ---------- 바꿀 수 있는 설정 ----------
         self.global_frame = self.declare_parameter('global_frame', 'odom').value  # 로컬 코스트맵과 같은 기준 좌표계
         self.robot_frame = self.declare_parameter('robot_frame', 'base_link').value  # 로봇 몸체 중심 좌표계
-        min_dist = self.declare_parameter('min_distance', 0.25).value  # OAK-D 최소 유효 거리(m)
-        max_dist = self.declare_parameter('max_distance', 2.00).value  # 로컬 코스트맵 대응 최대 유효 거리(m)
-        confirm_hits = self.declare_parameter('confirm_hits', 2).value  # 확정까지 필요한 연속 탐지 프레임 수
-        ttl_sec = self.declare_parameter('ttl_sec', 10.0).value  # 시야 밖으로 나간 더미를 기억할 수명(초)
-        clear_sec = self.declare_parameter('clear_missing_sec', 0.9).value  # 정면 시야에서 사라졌을 때 지울 시간(초)
-
-        # ---------- 단기 기억과 TF 준비 ----------
         self.tracker = DummyTracker(
-            min_distance=min_dist,
-            max_distance=max_dist,
-            confirm_hits=confirm_hits,
-            ttl_sec=ttl_sec,
-            clear_missing_sec=clear_sec,
-        )  # 더미 클러스터링·시야 소멸·TTL 만료를 담당하는 객체
-        self.tf_buffer = Buffer(node=self)  # 과거·현재 좌표 변환 정보를 담는 통
-        self.tf_listener = TransformListener(self.tf_buffer, self)  # 로봇의 TF 토픽을 자동으로 받아온다.
-        self.latest_car_xy = None  # 가장 최근에 확인된 RC카의 기준 좌표계 위치
-        self.latest_car_time = -math.inf  # RC카 위치가 갱신된 시각(초)
+            ttl_sec=self.declare_parameter('ttl_sec', 10.0).value,  # 가려진 더미를 기억할 시간
+            max_distance=self.declare_parameter('max_distance', 2.0).value,  # 기존 최대 거리 유지
+        )
+        self.tf_buffer = Buffer(node=self)  # 촬영 당시 로봇과 카메라의 위치를 찾는다.
+        self.tf_listener = TransformListener(self.tf_buffer, self)
+        self.create_subscription(PoseArray, 'object_depth/dummies_3d', self.receive_dummies, 1)  # 최신 영상만 받는다.
+        self.cloud_pub = self.create_publisher(PointCloud2, 'dummy/points', 1)  # Nav2 장애물 위치
+        self.marker_pub = self.create_publisher(MarkerArray, 'dummy/markers', 1)  # RViz 주황색 상자
+        self.last_stamp = 0  # 늦게 도착한 예전 위치는 사용하지 않는다.
+        self.last_count = 0  # 더미 수가 바뀔 때만 로그를 남긴다.
+        self.pending = deque(maxlen=16)  # 좌표 변환을 기다리는 최근 영상만 보관한다.
+        self.create_timer(0.05, self.retry_transform)  # 같은 위치를 새 관측으로 재발행하지 않는다.
 
-        # ---------- 받을 토픽 ----------
-        self.create_subscription(PoseArray, 'object_depth/dummies_3d', self.receive_dummies, 5)  # 매 프레임 더미 3D 목록
-        self.create_subscription(PointStamped, 'object_depth/target_3d', self.receive_car, 1)  # RC카와 더미 겹침 방지용
-
-        # ---------- 보낼 토픽 ----------
-        self.cloud_pub = self.create_publisher(PointCloud2, 'dummy/points', 5)  # Nav2 local_costmap에 전달할 점군
-        self.marker_pub = self.create_publisher(MarkerArray, 'dummy/markers', 5)  # RViz에서 더미 상자를 보여줄 마커
-        self.create_timer(0.2, self.publish_obstacles)  # 로컬 코스트맵 갱신 주기(5Hz)에 맞춰 점군을 보낸다.
-
-    def now_sec(self):
-        """현재 ROS 시계의 시각을 초 단위 실수로 돌려준다."""
-        return self.get_clock().now().nanoseconds / 1e9
-
-    def lookup_robot_pose(self, stamp=None):
-        """지정한 시각(없으면 최신)에 global_frame 기준 로봇의 (x, y, yaw)를 구한다."""
-        query_time = Time() if stamp is None else stamp  # 시각 지정이 없으면 최신 TF를 찾는다.
-        tf_msg = self.tf_buffer.lookup_transform(self.global_frame, self.robot_frame, query_time)  # 로봇 자세 조회
-        trans = tf_msg.transform.translation  # 로봇 중심의 위치
-        yaw = yaw_from_quaternion(tf_msg.transform.rotation)  # 로봇이 바라보는 방향(rad)
-        return (trans.x, trans.y, yaw)  # (가로, 세로, 회전각)으로 묶어 돌려준다.
-
-    def receive_car(self, msg):
-        """추적 중인 RC카 위치를 global_frame으로 변환해 더미 오탐 제외에 사용한다."""
-        if not msg.header.frame_id or msg.point.z <= 0.0:  # 이번 프레임에 RC카를 못 찾았으면
-            return  # 이전 기록만 두고 넘어간다.
-        try:
-            car_pt = self.tf_buffer.transform(msg, self.global_frame)  # 카메라 기준 RC카 좌표를 odom으로 변환
-            self.latest_car_xy = (car_pt.point.x, car_pt.point.y)  # 변환된 RC카 평면 위치 저장
-            self.latest_car_time = self.now_sec()  # 방금 확인한 시각 기록
-        except TransformException:  # 아직 TF가 준비되지 않았으면
-            return  # 다음 프레임을 기다린다.
+    def retry_transform(self):
+        """TF가 늦으면 촬영 시각에 맞는 변환이 생겼을 때 처리한다."""
+        while self.pending:
+            msg = self.pending[0]
+            if not self.try_frame(msg):
+                break  # 아직 TF가 없으면 다음 주기에 다시 확인한다.
+            self.pending.popleft()
 
     def receive_dummies(self, msg):
-        """카메라 프레임마다 들어오는 더미 3D 점들을 변환해 단기 기억을 갱신한다."""
-        if not msg.header.frame_id:  # 좌표계 이름이 비어 있으면 변환할 수 없다.
-            return  # 무시하고 돌아간다.
+        """유효한 영상 하나를 받으면 타이머를 기다리지 않고 바로 반영한다."""
+        self.retry_transform()  # 먼저 온 더미의 위치를 놓치지 않는다.
+        if not self.try_frame(msg):
+            self.pending.append(msg)
+
+    def try_frame(self, msg):
+        """TF를 기다려야 할 때만 False를 반환한다."""
+        stamp = Time.from_msg(msg.header.stamp)  # PC 수신 시각 대신 카메라 촬영 시각을 사용한다.
+        age = (self.get_clock().now() - stamp).nanoseconds / 1e9
+        if not msg.header.frame_id or stamp.nanoseconds <= self.last_stamp or not -0.1 <= age <= 0.5:
+            return True  # 오래된 영상은 버리고 다음 영상을 받는다.
         try:
-            # 촬영 시각의 TF가 아직 안 들어왔으면 최신 TF로 대체해 지연을 막는다.
-            stamp = Time.from_msg(msg.header.stamp)  # 영상을 찍은 시각
-            use_stamp = stamp if self.tf_buffer.can_transform(self.global_frame, msg.header.frame_id, stamp) else Time()
-            robot_pose = self.lookup_robot_pose(use_stamp if use_stamp.nanoseconds else None)  # 로봇 자세 조회
-        except TransformException:  # 아직 로봇 TF가 연결되지 않았으면
-            return  # 준비될 때까지 기다린다.
+            # 같은 촬영 시각을 사용해야 로봇이 회전해도 더미가 따라 움직이지 않는다.
+            tf = self.tf_buffer.lookup_transform(self.global_frame, self.robot_frame, stamp).transform
+            robot_pose = (tf.translation.x, tf.translation.y, yaw_from_quaternion(tf.rotation))
+            observed = []  # 카메라 기준 위치를 바닥의 odom 좌표로 변환한다.
+            for pose in msg.poses:
+                point = PointStamped(header=msg.header, point=pose.position)
+                p = self.tf_buffer.transform(point, self.global_frame).point
+                observed.append((p.x, p.y))
+        except TransformException as error:
+            self.get_logger().warning(f'더미 좌표 변환 대기 중 {error}', throttle_duration_sec=3.0)
+            return False  # 좌표 변환 실패를 빈 바닥으로 처리하지 않는다.
 
-        observed = []  # global_frame으로 변환된 이번 프레임 더미 (x, y) 목록
-        for pose in msg.poses:  # 탐지된 각 더미의 카메라 3D 좌표를 순회한다.
-            pt = PointStamped()  # TF 변환 함수에 넣을 점 메시지 생성
-            pt.header.frame_id = msg.header.frame_id  # 카메라 광학 좌표계 이름 복사
-            pt.header.stamp = use_stamp.to_msg()  # 변환 가능한 시각 설정
-            pt.point = pose.position  # 카메라 기준 (X, Y, Z) 대입
-            try:
-                world_pt = self.tf_buffer.transform(pt, self.global_frame)  # odom 좌표계로 변환
-                observed.append((world_pt.point.x, world_pt.point.y))  # 바닥 평면 (x, y) 저장
-            except TransformException:  # 변환 중 순간 오류가 나면
-                continue  # 해당 점만 건너뛴다.
+        self.last_stamp = stamp.nanoseconds  # 같은 관측을 중복 처리하지 않는다.
+        active = self.tracker.update(self.last_stamp / 1e9, robot_pose, observed)
+        self.publish_obstacles(robot_pose, active, msg.header.stamp)  # 첫 관측부터 바로 전달한다.
+        if len(active) != self.last_count:
+            self.last_count = len(active)
+            self.get_logger().info(f'더미 {len(active)}개 등록, Nav2 점군과 RViz 마커 발행')
+        return True
 
-        now = self.now_sec()  # 현재 시각(초)
-        car_xy = self.latest_car_xy if (now - self.latest_car_time) <= 1.0 else None  # 1초 이내의 RC카 위치만 참조
-        self.tracker.update(now, robot_pose, observed, car_xy=car_xy)  # 단기 기억 갱신(클러스터링·소멸 판정)
-
-    def publish_obstacles(self):
-        """확정된 더미들을 base_link 점군과 RViz 마커로 주기적으로 발행한다."""
-        try:
-            robot_pose = self.lookup_robot_pose()  # 현재 최신 로봇 위치를 가져온다.
-        except TransformException:  # 아직 TF 준비 전이면
-            return  # 발행하지 않고 다음 주기를 기다린다.
-
-        now = self.now_sec()  # 현재 시각(초)
-        active_dummies = self.tracker.active(now)  # 살아 있는 확정 더미 좌표 목록 조회
-        stamp_msg = self.get_clock().now().to_msg()  # 발행 메시지에 찍을 현재 시각
-
+    def publish_obstacles(self, robot_pose, active_dummies, stamp_msg):
+        """동일한 위치와 시각으로 Nav2 점군과 RViz 상자를 발행한다."""
         # 1. Nav2 local_costmap의 dummy_layer가 읽을 PointCloud2 발행
         points = build_costmap_points(robot_pose, active_dummies)  # 비움용 원 + 활성 더미 점 생성
         cloud_header = Header(stamp=stamp_msg, frame_id=self.robot_frame)  # base_link 기준 헤더 작성
@@ -139,6 +107,7 @@ class DummyObstacleNode(Node):
             box.header = Header(stamp=stamp_msg, frame_id=self.global_frame)  # odom 기준 위치로 표시
             box.ns = 'dummy_blocks'  # 마커 묶음 이름
             box.id = index + 1  # 각 더미마다 고유 번호 부여
+            box.lifetime.sec = 1  # 영상이 끊기면 오래된 표시를 지운다.
             box.type = Marker.CUBE  # 네모 블록 모양 선택
             box.action = Marker.ADD  # 화면에 추가
             box.pose.position.x = dx  # 더미 가로 위치(m)
