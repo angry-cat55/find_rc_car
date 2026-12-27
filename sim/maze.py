@@ -58,7 +58,7 @@ def box(name, xyz, size, color, solid=False):
 
 def camera(name, pose, fov):
     # 렌즈는 로컬 +X 방향을 바라보고 양의 pitch만큼 아래로 기울어진다.
-    return f"""<sensor name="{name}" type="camera"><pose>{pose}</pose>
+    return f"""<sensor name="{name}" type="rgbd_camera"><pose>{pose}</pose>
     <topic>/{name}</topic><always_on>true</always_on><update_rate>15</update_rate>
     <camera><horizontal_fov>{fov}</horizontal_fov><image><width>400</width><height>300</height>
     <format>R8G8B8</format></image><clip><near>0.03</near><far>15</far></clip></camera></sensor>"""

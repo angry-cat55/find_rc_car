@@ -1,0 +1,7 @@
+test_center_depth_and_robot_rotation (test_vision.VisionTest.test_center_depth_and_robot_rotation) ... ok
+test_depth_ignores_invalid_samples (test_vision.VisionTest.test_depth_ignores_invalid_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
